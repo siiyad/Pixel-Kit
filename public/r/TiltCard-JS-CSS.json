@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "TiltCard-JS-CSS",
+  "type": "registry:component",
+  "title": "Tilt Card (JS-CSS)",
+  "description": "Applies physically damped 3D perspective tilt with an optional specular glare layer reacting to pointer angle.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/TiltCard.jsx",
+      "content": "'use client';\n\nimport { useRef, useState } from 'react';\nimport './TiltCard.css';\n\nexport function TiltCard({\n  children,\n  maxTilt = 14,\n  scaleOnHover = 1.03,\n  glare = true,\n  className = '',\n}) {\n  const ref = useRef(null);\n  const [state, setState] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, hover: false });\n\n  const handleMove = (event) => {\n    const el = ref.current;\n    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;\n    const rect = el.getBoundingClientRect();\n    const px = (event.clientX - rect.left) / rect.width;\n    const py = (event.clientY - rect.top) / rect.height;\n    setState({ rx: (0.5 - py) * maxTilt * 2, ry: (px - 0.5) * maxTilt * 2, gx: px * 100, gy: py * 100, hover: true });\n  };\n\n  return (\n    <div className={`pk-tilt-perspective ${className}`.trim()}>\n      <div\n        ref={ref}\n        onMouseMove={handleMove}\n        onMouseLeave={() => setState({ rx: 0, ry: 0, gx: 50, gy: 50, hover: false })}\n        className={`pk-tilt-card ${state.hover ? 'is-hover' : ''}`}\n        style={{\n          transform: `rotateX(${state.rx.toFixed(2)}deg) rotateY(${state.ry.toFixed(2)}deg) scale(${state.hover ? scaleOnHover : 1})`,\n        }}\n      >\n        {glare && (\n          <div\n            aria-hidden=\"true\"\n            className=\"pk-tilt-glare\"\n            style={{\n              opacity: state.hover ? 0.38 : 0,\n              background: `radial-gradient(240px circle at ${state.gx}% ${state.gy}%, rgba(255,255,255,0.45), transparent 65%)`,\n            }}\n          />\n        )}\n        <div className=\"pk-tilt-content\">{children}</div>\n      </div>\n    </div>\n  );\n}\n\nexport default TiltCard;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/TiltCard.jsx"
+    },
+    {
+      "path": "components/pixel-kit/TiltCard.css",
+      "content": ".pk-tilt-perspective {\n  display: inline-block;\n  perspective: 950px;\n}\n\n.pk-tilt-card {\n  position: relative;\n  overflow: hidden;\n  border-radius: 16px;\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  background: linear-gradient(135deg, #19132e 0%, #0f0c1a 55%, #080512 100%);\n  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);\n  will-change: transform;\n  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.pk-tilt-card.is-hover {\n  transition: transform 110ms ease-out;\n}\n\n.pk-tilt-glare {\n  pointer-events: none;\n  position: absolute;\n  inset: 0;\n  transition: opacity 240ms ease;\n}\n\n.pk-tilt-content {\n  position: relative;\n  z-index: 1;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/TiltCard.css"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "tilt-card",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/tilt-card"
+  }
+}

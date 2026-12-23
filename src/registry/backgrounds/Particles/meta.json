@@ -1,0 +1,33 @@
+{
+  "name": "Particles",
+  "slug": "particles",
+  "category": "backgrounds",
+  "title": "Particles",
+  "description": "Drifting constellation particle field with distance-linked hairline edges and smooth ambient motion.",
+  "dependencies": [],
+  "stageHint": "fill",
+  "featured": false,
+  "defaults": {
+    "count": 64,
+    "speed": 0.6,
+    "particleColor": "#c4b5fd",
+    "linkDistance": 110,
+    "showLinks": true
+  },
+  "controls": [
+    { "key": "count", "label": "Node Count", "type": "range", "min": 20, "max": 120, "step": 4 },
+    { "key": "speed", "label": "Drift Speed", "type": "range", "min": 0.2, "max": 2, "step": 0.1 },
+    { "key": "particleColor", "label": "Node Color", "type": "color" },
+    { "key": "linkDistance", "label": "Link Radius", "type": "range", "min": 60, "max": 180, "step": 10, "unit": "px" },
+    { "key": "showLinks", "label": "Connect Edges", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "count", "type": "number", "defaultValue": "64", "description": "Number of floating particles." },
+    { "name": "speed", "type": "number", "defaultValue": "0.6", "description": "Velocity scalar." },
+    { "name": "particleColor", "type": "string", "defaultValue": "\"#c4b5fd\"", "description": "Particle dot and edge color." },
+    { "name": "linkDistance", "type": "number", "defaultValue": "110", "description": "Maximum edge link distance in pixels." },
+    { "name": "showLinks", "type": "boolean", "defaultValue": "true", "description": "Draw hairline links between nearby particles." }
+  ],
+  "usageTemplate": "import { Particles } from '@/components/pixel-kit/Particles';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[420px] w-full overflow-hidden rounded-3xl\">\n      <Particles count={{{count}}} speed={{{speed}}} particleColor={{particleColor}} linkDistance={{{linkDistance}}} showLinks={{{showLinks}}} />\n    </div>\n  );\n}",
+  "promptNotes": "Pure Canvas2D deterministic seeding so hydration never flickers, plus automatic ResizeObserver scaling."
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "AnimatedContent-JS-CSS",
+  "type": "registry:component",
+  "title": "Animated Content (JS-CSS)",
+  "description": "Directional spring entrance wrapper for sections, cards, and callouts with configurable distance and scale.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/AnimatedContent.jsx",
+      "content": "'use client';\n\nimport { motion, useReducedMotion } from 'motion/react';\nimport './AnimatedContent.css';\n\nexport function AnimatedContent({\n  children,\n  direction = 'vertical',\n  distance = 42,\n  duration = 0.6,\n  delay = 0,\n  initialScale = 0.96,\n  reverse = false,\n  className = '',\n}) {\n  const prefersReduced = useReducedMotion();\n  const signed = reverse ? -distance : distance;\n  const initialOffset = direction === 'vertical' ? { y: signed } : { x: signed };\n\n  return (\n    <motion.div\n      className={`pk-animated-content ${className}`.trim()}\n      initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: initialScale, ...initialOffset }}\n      animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1, x: 0, y: 0 }}\n      transition={{ duration: prefersReduced ? 0.2 : duration, delay, ease: [0.22, 1, 0.36, 1] }}\n    >\n      {children ?? (\n        <div className=\"pk-animated-card\">\n          <div className=\"pk-animated-title\">Choreographed Module</div>\n          <p className=\"pk-animated-desc\">\n            GPU-composited entrance wrapper built for cards, metrics, and section blocks.\n          </p>\n        </div>\n      )}\n    </motion.div>\n  );\n}\n\nexport default AnimatedContent;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/AnimatedContent.jsx"
+    },
+    {
+      "path": "components/pixel-kit/AnimatedContent.css",
+      "content": ".pk-animated-content {\n  will-change: transform, opacity;\n}\n\n.pk-animated-card {\n  max-width: 24rem;\n  border-radius: 16px;\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  background: rgba(255, 255, 255, 0.04);\n  padding: 1.5rem;\n  text-align: left;\n  backdrop-filter: blur(12px);\n}\n\n.pk-animated-title {\n  margin-bottom: 0.5rem;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: #ffffff;\n}\n\n.pk-animated-desc {\n  margin: 0;\n  font-size: 0.875rem;\n  color: #a19cb8;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/AnimatedContent.css"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "animated-content",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/animated-content"
+  }
+}

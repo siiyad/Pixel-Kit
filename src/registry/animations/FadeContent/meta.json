@@ -1,0 +1,31 @@
+{
+  "name": "FadeContent",
+  "slug": "fade-content",
+  "category": "animations",
+  "title": "Fade Content",
+  "description": "Soft opacity and optional optical-blur dissolve tailored for quiet editorial transitions.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "blur": true,
+    "duration": 0.8,
+    "delay": 0.1,
+    "initialOpacity": 0
+  },
+  "controls": [
+    { "key": "blur", "label": "Optical Blur", "type": "boolean" },
+    { "key": "duration", "label": "Duration", "type": "range", "min": 0.25, "max": 2, "step": 0.05, "unit": "s" },
+    { "key": "delay", "label": "Delay", "type": "range", "min": 0, "max": 1, "step": 0.05, "unit": "s" },
+    { "key": "initialOpacity", "label": "Start Opacity", "type": "range", "min": 0, "max": 0.6, "step": 0.05 }
+  ],
+  "props": [
+    { "name": "children", "type": "React.ReactNode", "defaultValue": "—", "description": "Element tree to dissolve into view." },
+    { "name": "blur", "type": "boolean", "defaultValue": "true", "description": "Interpolate from a soft 10px blur to crisp focus." },
+    { "name": "duration", "type": "number", "defaultValue": "0.8", "description": "Reveal length in seconds." },
+    { "name": "delay", "type": "number", "defaultValue": "0.1", "description": "Initial delay in seconds." },
+    { "name": "initialOpacity", "type": "number", "defaultValue": "0", "description": "Opacity at frame zero." }
+  ],
+  "usageTemplate": "import { FadeContent } from '@/components/pixel-kit/FadeContent';\n\nexport function Example() {\n  return (\n    <FadeContent blur={{{blur}}} duration={{{duration}}} delay={{{delay}}} initialOpacity={{{initialOpacity}}}>\n      <div className=\"rounded-2xl border border-white/10 bg-white/5 p-6 text-white\">\n        Gentle optical reveal for editorial surfaces.\n      </div>\n    </FadeContent>\n  );\n}",
+  "promptNotes": "Disables filter animation when prefers-reduced-motion is active, keeping a smooth short opacity fade."
+}

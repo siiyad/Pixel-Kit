@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Particles-TS-TW",
+  "type": "registry:component",
+  "title": "Particles (TS-TW)",
+  "description": "Drifting constellation particle field with distance-linked hairline edges and smooth ambient motion.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/Particles.tsx",
+      "content": "'use client';\n\nimport { useEffect, useRef } from 'react';\n\nexport interface ParticlesProps {\n  count?: number;\n  speed?: number;\n  particleColor?: string;\n  linkDistance?: number;\n  showLinks?: boolean;\n  className?: string;\n}\n\nexport function Particles({\n  count = 64,\n  speed = 0.6,\n  particleColor = '#c4b5fd',\n  linkDistance = 110,\n  showLinks = true,\n  className = '',\n}: ParticlesProps) {\n  const canvasRef = useRef<HTMLCanvasElement | null>(null);\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    if (!canvas) return;\n    const ctx = canvas.getContext('2d');\n    if (!ctx) return;\n\n    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n    let rafId = 0;\n    let width = 0;\n    let height = 0;\n    let seed = 1337;\n    const rand = () => {\n      seed = (seed * 16807) % 2147483647;\n      return (seed - 1) / 2147483646;\n    };\n\n    const nodes = Array.from({ length: count }, () => ({\n      x: rand(),\n      y: rand(),\n      vx: (rand() - 0.5) * 0.0012,\n      vy: (rand() - 0.5) * 0.0012,\n      r: 1.2 + rand() * 2,\n    }));\n\n    const resize = () => {\n      const parent = canvas.parentElement;\n      const dpr = Math.min(window.devicePixelRatio || 1, 2);\n      width = parent?.clientWidth || window.innerWidth;\n      height = parent?.clientHeight || 400;\n      canvas.width = Math.max(1, Math.floor(width * dpr));\n      canvas.height = Math.max(1, Math.floor(height * dpr));\n      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    };\n\n    const render = () => {\n      ctx.fillStyle = '#060010';\n      ctx.fillRect(0, 0, width, height);\n\n      for (const n of nodes) {\n        if (!prefersReduced) {\n          n.x += n.vx * speed;\n          n.y += n.vy * speed;\n          if (n.x < 0 || n.x > 1) n.vx *= -1;\n          if (n.y < 0 || n.y > 1) n.vy *= -1;\n        }\n      }\n\n      if (showLinks) {\n        ctx.strokeStyle = particleColor;\n        for (let i = 0; i < nodes.length; i++) {\n          const ax = nodes[i].x * width;\n          const ay = nodes[i].y * height;\n          for (let j = i + 1; j < nodes.length; j++) {\n            const bx = nodes[j].x * width;\n            const by = nodes[j].y * height;\n            const dist = Math.hypot(ax - bx, ay - by);\n            if (dist < linkDistance) {\n              ctx.globalAlpha = (1 - dist / linkDistance) * 0.24;\n              ctx.beginPath();\n              ctx.moveTo(ax, ay);\n              ctx.lineTo(bx, by);\n              ctx.stroke();\n            }\n          }\n        }\n      }\n\n      ctx.fillStyle = particleColor;\n      for (const n of nodes) {\n        ctx.globalAlpha = 0.72;\n        ctx.beginPath();\n        ctx.arc(n.x * width, n.y * height, n.r, 0, Math.PI * 2);\n        ctx.fill();\n      }\n      ctx.globalAlpha = 1;\n\n      if (!prefersReduced) {\n        rafId = window.requestAnimationFrame(render);\n      }\n    };\n\n    resize();\n    render();\n    const ro = new ResizeObserver(resize);\n    if (canvas.parentElement) ro.observe(canvas.parentElement);\n\n    return () => {\n      window.cancelAnimationFrame(rafId);\n      ro.disconnect();\n    };\n  }, [count, speed, particleColor, linkDistance, showLinks]);\n\n  return <canvas ref={canvasRef} className={`block h-full w-full ${className}`} aria-hidden=\"true\" />;\n}\n\nexport default Particles;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Particles.tsx"
+    }
+  ],
+  "meta": {
+    "category": "backgrounds",
+    "slug": "particles",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/backgrounds/particles"
+  }
+}

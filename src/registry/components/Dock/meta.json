@@ -1,0 +1,28 @@
+{
+  "name": "Dock",
+  "slug": "dock",
+  "category": "components",
+  "title": "Dock",
+  "description": "Floating glass launcher dock with continuous Gaussian cursor magnification and accessible hover tooltips.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "baseItemSize": 46,
+    "magnification": 68,
+    "distance": 130
+  },
+  "controls": [
+    { "key": "baseItemSize", "label": "Base Size", "type": "range", "min": 36, "max": 58, "step": 2, "unit": "px" },
+    { "key": "magnification", "label": "Peak Size", "type": "range", "min": 52, "max": 86, "step": 2, "unit": "px" },
+    { "key": "distance", "label": "Influence Radius", "type": "range", "min": 80, "max": 220, "step": 10, "unit": "px" }
+  ],
+  "props": [
+    { "name": "items", "type": "DockItem[]", "defaultValue": "defaultItems", "description": "Array of { label, icon, onClick } actions." },
+    { "name": "baseItemSize", "type": "number", "defaultValue": "46", "description": "Resting tile size in pixels." },
+    { "name": "magnification", "type": "number", "defaultValue": "68", "description": "Peak tile size directly beneath cursor." },
+    { "name": "distance", "type": "number", "defaultValue": "130", "description": "Falloff radius in pixels." }
+  ],
+  "usageTemplate": "import { Dock } from '@/components/pixel-kit/Dock';\n\nexport function Example() {\n  return <Dock baseItemSize={{{baseItemSize}}} magnification={{{magnification}}} distance={{{distance}}} />;\n}",
+  "promptNotes": "Uses motion/react useMotionValue + useTransform + useSpring so scaling runs outside React re-render loops."
+}

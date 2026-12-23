@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "DotGrid-JS-TW",
+  "type": "registry:component",
+  "title": "Dot Grid (JS-TW)",
+  "description": "Precision interactive dot matrix that illuminates and scales smoothly near the cursor position.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/DotGrid.jsx",
+      "content": "'use client';\n\nimport { useEffect, useRef } from 'react';\n\nexport function DotGrid({ baseColor = '#2c2444', activeColor = '#8b5cf6', gap = 28, dotSize = 2.4, proximity = 130, className = '' }) {\n  const canvasRef = useRef(null);\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    if (!canvas) return;\n    const ctx = canvas.getContext('2d');\n    if (!ctx) return;\n    let rafId = 0; let width = 0; let height = 0; let px = -9999; let py = -9999; let t = 0;\n    const resize = () => {\n      const parent = canvas.parentElement;\n      const dpr = Math.min(window.devicePixelRatio || 1, 2);\n      width = parent?.clientWidth || window.innerWidth;\n      height = parent?.clientHeight || 400;\n      canvas.width = Math.max(1, Math.floor(width * dpr));\n      canvas.height = Math.max(1, Math.floor(height * dpr));\n      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    };\n    const handleMove = (e) => { const r = canvas.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; };\n    const handleLeave = () => { px = -9999; py = -9999; };\n    const render = () => {\n      ctx.fillStyle = '#060010';\n      ctx.fillRect(0, 0, width, height);\n      for (let x = gap / 2; x < width; x += gap) {\n        for (let y = gap / 2; y < height; y += gap) {\n          const influence = Math.max(0, 1 - Math.hypot(x - px, y - py) / proximity);\n          ctx.beginPath();\n          ctx.arc(x, y, Math.max(0.8, dotSize + influence * dotSize * 1.45 + 0.08 * Math.sin(t + (x + y) * 0.015)), 0, Math.PI * 2);\n          ctx.fillStyle = influence > 0.08 ? activeColor : baseColor;\n          ctx.globalAlpha = influence > 0.08 ? 0.35 + influence * 0.65 : 0.72;\n          ctx.fill();\n        }\n      }\n      ctx.globalAlpha = 1; t += 0.02; rafId = window.requestAnimationFrame(render);\n    };\n    resize(); render();\n    canvas.addEventListener('pointermove', handleMove);\n    canvas.addEventListener('pointerleave', handleLeave);\n    const ro = new ResizeObserver(resize);\n    if (canvas.parentElement) ro.observe(canvas.parentElement);\n    return () => { window.cancelAnimationFrame(rafId); canvas.removeEventListener('pointermove', handleMove); canvas.removeEventListener('pointerleave', handleLeave); ro.disconnect(); };\n  }, [baseColor, activeColor, gap, dotSize, proximity]);\n\n  return <canvas ref={canvasRef} className={`block h-full w-full ${className}`} aria-hidden=\"true\" />;\n}\n\nexport default DotGrid;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/DotGrid.jsx"
+    }
+  ],
+  "meta": {
+    "category": "backgrounds",
+    "slug": "dot-grid",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/backgrounds/dot-grid"
+  }
+}

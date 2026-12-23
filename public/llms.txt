@@ -1,0 +1,267 @@
+# Pixel-Kit
+
+> Animated React components, interactive browser studios, website templates, and an AI-ready 4-variant shadcn-compatible registry.
+
+Homepage: https://pixel-kit.pages.dev
+Master Registry JSON: https://pixel-kit.pages.dev/r/registry.json
+Search Index JSON: https://pixel-kit.pages.dev/search-index.json
+
+## Registry Configuration (components.json)
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "registries": {
+    "@pixel-kit": "https://pixel-kit.pages.dev/r/{name}.json"
+  }
+}
+```
+
+## Flavors Available Per Component
+- `TS-TW` — TypeScript + Tailwind CSS v4
+- `TS-CSS` — TypeScript + standalone CSS stylesheet
+- `JS-TW` — JavaScript + Tailwind CSS v4
+- `JS-CSS` — JavaScript + standalone CSS stylesheet
+
+## Tools & Templates
+- Background Studio: https://pixel-kit.pages.dev/tools/background-studio
+- Center Stage (3D Screenshot Mockups): https://pixel-kit.pages.dev/tools/center-stage
+- Visual Landing Builder: https://pixel-kit.pages.dev/builder
+- Obsidian AI SaaS Template: https://pixel-kit.pages.dev/templates/obsidian-ai (https://pixel-kit.pages.dev/downloads/obsidian-ai.zip)
+- Kinetix Creative Studio Template: https://pixel-kit.pages.dev/templates/kinetix-studio (https://pixel-kit.pages.dev/downloads/kinetix-studio.zip)
+- MCP & Agent Setup Guide: https://pixel-kit.pages.dev/docs/mcp
+
+## Components
+
+### BlurText (text-animations)
+Resolves words or letters from a soft optical blur into crisp focus with gentle directional drift.
+- Docs: https://pixel-kit.pages.dev/docs/text-animations/blur-text
+- Install (shadcn): npx shadcn@latest add @pixel-kit/BlurText-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/BlurText-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/BlurText-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: text: string, animateBy: "words" | "chars", direction: "up" | "down", delay: number, blurAmount: number, className: string
+
+### DecryptedText (text-animations)
+Scrambles glyphs through a configurable cipher alphabet before locking cleanly onto the target copy.
+- Docs: https://pixel-kit.pages.dev/docs/text-animations/decrypted-text
+- Install (shadcn): npx shadcn@latest add @pixel-kit/DecryptedText-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/DecryptedText-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/DecryptedText-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: none
+- Props: text: string, speed: number, sequential: boolean, animateOnHover: boolean, characters: string, className: string
+
+### RotatingText (text-animations)
+Cycles a list of phrases inside a smooth spring-masked slot with zero layout jumping.
+- Docs: https://pixel-kit.pages.dev/docs/text-animations/rotating-text
+- Install (shadcn): npx shadcn@latest add @pixel-kit/RotatingText-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/RotatingText-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/RotatingText-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: texts: string[], prefix: string, interval: number, accentColor: string, pauseOnHover: boolean
+
+### ShinyText (text-animations)
+Sweeps a soft specular light band across display text or release pills using GPU-composited gradients.
+- Docs: https://pixel-kit.pages.dev/docs/text-animations/shiny-text
+- Install (shadcn): npx shadcn@latest add @pixel-kit/ShinyText-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/ShinyText-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/ShinyText-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: none
+- Props: text: string, speed: number, baseColor: string, shineColor: string, disabled: boolean, className: string
+
+### SplitText (text-animations)
+Staggers characters or words into view with spring-tuned vertical motion and opacity reveal.
+- Docs: https://pixel-kit.pages.dev/docs/text-animations/split-text
+- Install (shadcn): npx shadcn@latest add @pixel-kit/SplitText-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/SplitText-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/SplitText-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: text: string, splitBy: "chars" | "words", delay: number, duration: number, yOffset: number, className: string, onComplete: () => void
+
+### AnimatedContent (animations)
+Directional spring entrance wrapper for sections, cards, and callouts with configurable distance and scale.
+- Docs: https://pixel-kit.pages.dev/docs/animations/animated-content
+- Install (shadcn): npx shadcn@latest add @pixel-kit/AnimatedContent-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/AnimatedContent-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/AnimatedContent-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: children: React.ReactNode, direction: "vertical" | "horizontal", distance: number, duration: number, initialScale: number, reverse: boolean
+
+### FadeContent (animations)
+Soft opacity and optional optical-blur dissolve tailored for quiet editorial transitions.
+- Docs: https://pixel-kit.pages.dev/docs/animations/fade-content
+- Install (shadcn): npx shadcn@latest add @pixel-kit/FadeContent-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/FadeContent-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/FadeContent-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: children: React.ReactNode, blur: boolean, duration: number, delay: number, initialOpacity: number
+
+### Magnet (animations)
+Pulls any wrapped element toward the pointer within a configurable proximity radius, snapping back smoothly.
+- Docs: https://pixel-kit.pages.dev/docs/animations/magnet
+- Install (shadcn): npx shadcn@latest add @pixel-kit/Magnet-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/Magnet-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/Magnet-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: none
+- Props: children: React.ReactNode, padding: number, strength: number, disabled: boolean
+
+### SpotlightCard (animations)
+Projects a subtle cursor-tracking radial light across a dark translucent glass card surface.
+- Docs: https://pixel-kit.pages.dev/docs/animations/spotlight-card
+- Install (shadcn): npx shadcn@latest add @pixel-kit/SpotlightCard-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/SpotlightCard-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/SpotlightCard-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: none
+- Props: children: React.ReactNode, spotlightColor: string, radius: number, intensity: number, className: string
+
+### TiltCard (animations)
+Applies physically damped 3D perspective tilt with an optional specular glare layer reacting to pointer angle.
+- Docs: https://pixel-kit.pages.dev/docs/animations/tilt-card
+- Install (shadcn): npx shadcn@latest add @pixel-kit/TiltCard-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/TiltCard-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/TiltCard-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: none
+- Props: children: React.ReactNode, maxTilt: number, scaleOnHover: number, glare: boolean
+
+### AnimatedTabs (components)
+Segmented pill tabs with a shared-layout spring indicator gliding cleanly across active states.
+- Docs: https://pixel-kit.pages.dev/docs/components/animated-tabs
+- Install (shadcn): npx shadcn@latest add @pixel-kit/AnimatedTabs-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/AnimatedTabs-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/AnimatedTabs-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: tabs: TabItem[], accentColor: string, layoutGroupId: string
+
+### BounceCards (components)
+Fanned deck of tilted preview cards that gently separate and straighten when hovered.
+- Docs: https://pixel-kit.pages.dev/docs/components/bounce-cards
+- Install (shadcn): npx shadcn@latest add @pixel-kit/BounceCards-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/BounceCards-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/BounceCards-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: cards: BounceCardItem[], spread: number, tiltStep: number, enableHover: boolean
+
+### Carousel (components)
+Keyboard-accessible spring slide carousel with smooth directional transitions, dot pagination, and optional autoplay.
+- Docs: https://pixel-kit.pages.dev/docs/components/carousel
+- Install (shadcn): npx shadcn@latest add @pixel-kit/Carousel-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/Carousel-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/Carousel-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: slides: CarouselSlide[], autoplay: boolean, interval: number, loop: boolean
+
+### Dock (components)
+Floating glass launcher dock with continuous Gaussian cursor magnification and accessible hover tooltips.
+- Docs: https://pixel-kit.pages.dev/docs/components/dock
+- Install (shadcn): npx shadcn@latest add @pixel-kit/Dock-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/Dock-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/Dock-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: items: DockItem[], baseItemSize: number, magnification: number, distance: number
+
+### Folder (components)
+Interactive 3D glass folder that fans three inner document sheets open on click or keyboard activation.
+- Docs: https://pixel-kit.pages.dev/docs/components/folder
+- Install (shadcn): npx shadcn@latest add @pixel-kit/Folder-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/Folder-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/Folder-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: color: string, size: number, label: string
+
+### MagicBento (components)
+Responsive dark-glass bento grid featuring shared pointer-tracked border luminescence and subtle surface spotlight.
+- Docs: https://pixel-kit.pages.dev/docs/components/magic-bento
+- Install (shadcn): npx shadcn@latest add @pixel-kit/MagicBento-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/MagicBento-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/MagicBento-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: none
+- Props: items: BentoItem[], glowColor: string, spotlightRadius: number, columns: number
+
+### CopyCommandPill (micro)
+Translucent CLI pill with one-click clipboard copy, animated check confirmation, and crisp monospaced layout.
+- Docs: https://pixel-kit.pages.dev/docs/micro/copy-command-pill
+- Install (shadcn): npx shadcn@latest add @pixel-kit/CopyCommandPill-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/CopyCommandPill-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/CopyCommandPill-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: lucide-react, motion
+- Props: command: string, prefix: string
+
+### ElasticToggle (micro)
+Accessible spring-driven switch with subtle thumb stretch on press and crisp state contrast.
+- Docs: https://pixel-kit.pages.dev/docs/micro/elastic-toggle
+- Install (shadcn): npx shadcn@latest add @pixel-kit/ElasticToggle-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/ElasticToggle-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/ElasticToggle-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: label: string, defaultChecked: boolean, accentColor: string, onChange: (checked: boolean) => void
+
+### MagneticButton (micro)
+Primary pill button with spring-damped pointer drift and crisp pressed-state feedback.
+- Docs: https://pixel-kit.pages.dev/docs/micro/magnetic-button
+- Install (shadcn): npx shadcn@latest add @pixel-kit/MagneticButton-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/MagneticButton-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/MagneticButton-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: label: string, strength: number, variant: "primary" | "violet" | "glass", onClick: () => void
+
+### OrbitalLoader (micro)
+Counter-rotating concentric ring indicator rendered purely with lightweight CSS transforms.
+- Docs: https://pixel-kit.pages.dev/docs/micro/orbital-loader
+- Install (shadcn): npx shadcn@latest add @pixel-kit/OrbitalLoader-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/OrbitalLoader-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/OrbitalLoader-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: none
+- Props: size: number, speed: number, color: string, label: string
+
+### Aurora (backgrounds)
+Flowing multi-band polar aurora canvas with smooth sinusoidal color curtains tuned for obsidian hero stages.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/aurora
+- Install (shadcn): npx shadcn@latest add @pixel-kit/Aurora-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/Aurora-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/Aurora-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: none
+- Props: colorA: string, colorB: string, colorC: string, speed: number, amplitude: number
+
+### DotGrid (backgrounds)
+Precision interactive dot matrix that illuminates and scales smoothly near the cursor position.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/dot-grid
+- Install (shadcn): npx shadcn@latest add @pixel-kit/DotGrid-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/DotGrid-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/DotGrid-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: none
+- Props: baseColor: string, activeColor: string, gap: number, dotSize: number, proximity: number
+
+### Iridescence (backgrounds)
+Liquid spectral interference field blending prismatic violet, cyan, and obsidian tones with mouse ripple response.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/iridescence
+- Install (shadcn): npx shadcn@latest add @pixel-kit/Iridescence-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/Iridescence-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/Iridescence-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: none
+- Props: speed: number, scale: number, tintColor: string
+
+### LightRays (backgrounds)
+Atmospheric volumetric beams fanning slowly from an overhead source with additive optical glow.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/light-rays
+- Install (shadcn): npx shadcn@latest add @pixel-kit/LightRays-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/LightRays-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/LightRays-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: none
+- Props: rayColor: string, rayCount: number, speed: number, spread: number
+
+### Particles (backgrounds)
+Drifting constellation particle field with distance-linked hairline edges and smooth ambient motion.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/particles
+- Install (shadcn): npx shadcn@latest add @pixel-kit/Particles-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/Particles-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/Particles-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: none
+- Props: count: number, speed: number, particleColor: string, linkDistance: number, showLinks: boolean
+
+### Silk (backgrounds)
+Layered diagonal liquid-silk wave field with soft specular crests and fine grain sheen.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/silk
+- Install (shadcn): npx shadcn@latest add @pixel-kit/Silk-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/Silk-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/Silk-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: none
+- Props: color: string, speed: number, scale: number, noiseIntensity: number

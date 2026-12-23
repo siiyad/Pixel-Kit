@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Carousel-JS-TW",
+  "type": "registry:component",
+  "title": "Carousel (JS-TW)",
+  "description": "Keyboard-accessible spring slide carousel with smooth directional transitions, dot pagination, and optional autoplay.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/Carousel.jsx",
+      "content": "'use client';\n\nimport { ChevronLeft, ChevronRight } from 'lucide-react';\nimport { AnimatePresence, motion } from 'motion/react';\nimport { useCallback, useEffect, useState } from 'react';\n\nconst DEFAULT_SLIDES = [\n  { tag: '01 / Shaders', title: 'GPU-tuned canvas backdrops', description: 'Aurora, Silk, Iridescence, and LightRays engineered for dark-glass interfaces.' },\n  { tag: '02 / Registry', title: 'Single source of truth', description: 'Every component builds cleanly into JS/TS and CSS/Tailwind shadcn registry JSON.' },\n  { tag: '03 / Studio', title: 'Browser-native creator tools', description: 'Tune backgrounds live or stage 3D device mockups without uploading to any server.' },\n];\n\nexport function Carousel({ slides = DEFAULT_SLIDES, autoplay = false, interval = 3600, loop = true, className = '' }) {\n  const [[index, direction], setPage] = useState([0, 0]);\n  const count = slides.length;\n  const go = useCallback((delta) => {\n    setPage(([curr]) => {\n      const next = curr + delta;\n      if (next < 0) return [loop ? count - 1 : 0, delta];\n      if (next >= count) return [loop ? 0 : count - 1, delta];\n      return [next, delta];\n    });\n  }, [count, loop]);\n\n  useEffect(() => {\n    if (!autoplay || count < 2) return;\n    const id = window.setInterval(() => go(1), interval);\n    return () => window.clearInterval(id);\n  }, [autoplay, interval, count, go]);\n\n  const current = slides[index];\n  return (\n    <div className={`w-full max-w-md rounded-2xl border border-white/10 bg-[#0d0919]/85 p-6 backdrop-blur-xl ${className}`}>\n      <div className=\"relative min-h-[132px] overflow-hidden\">\n        <AnimatePresence mode=\"wait\" initial={false}>\n          <motion.div\n            key={index}\n            initial={{ opacity: 0, x: direction >= 0 ? 36 : -36 }}\n            animate={{ opacity: 1, x: 0 }}\n            exit={{ opacity: 0, x: direction >= 0 ? -36 : 36 }}\n            transition={{ duration: 0.28 }}\n            className=\"space-y-2\"\n          >\n            <div className=\"font-mono text-xs text-[#b794ff]\">{current.tag}</div>\n            <h3 className=\"text-xl font-semibold text-white\">{current.title}</h3>\n            <p className=\"text-sm text-[#a19cb8]\">{current.description}</p>\n          </motion.div>\n        </AnimatePresence>\n      </div>\n      <div className=\"mt-5 flex items-center justify-between border-t border-white/10 pt-4\">\n        <div className=\"flex items-center gap-1.5\">\n          {slides.map((s, i) => (\n            <button\n              key={s.title}\n              type=\"button\"\n              aria-label={`Slide ${i + 1}`}\n              onClick={() => setPage([i, i > index ? 1 : -1])}\n              className={`h-1.5 cursor-pointer rounded-full transition-all ${i === index ? 'w-6 bg-[#8b5cf6]' : 'w-1.5 bg-white/25'}`}\n            />\n          ))}\n        </div>\n        <div className=\"flex items-center gap-1.5\">\n          <button type=\"button\" onClick={() => go(-1)} aria-label=\"Previous slide\" className=\"flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-white\"><ChevronLeft className=\"h-4 w-4\" /></button>\n          <button type=\"button\" onClick={() => go(1)} aria-label=\"Next slide\" className=\"flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-white\"><ChevronRight className=\"h-4 w-4\" /></button>\n        </div>\n      </div>\n    </div>\n  );\n}\n\nexport default Carousel;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Carousel.jsx"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "carousel",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/carousel"
+  }
+}

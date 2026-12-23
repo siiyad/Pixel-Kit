@@ -1,0 +1,30 @@
+{
+  "name": "OrbitalLoader",
+  "slug": "orbital-loader",
+  "category": "micro",
+  "title": "Orbital Loader",
+  "description": "Counter-rotating concentric ring indicator rendered purely with lightweight CSS transforms.",
+  "dependencies": [],
+  "stageHint": "light-safe",
+  "featured": false,
+  "defaults": {
+    "size": 52,
+    "speed": 1.1,
+    "color": "#8b5cf6",
+    "label": "Compiling shaders"
+  },
+  "controls": [
+    { "key": "size", "label": "Diameter", "type": "range", "min": 28, "max": 96, "step": 4, "unit": "px" },
+    { "key": "speed", "label": "Rotation Period", "type": "range", "min": 0.5, "max": 2.4, "step": 0.1, "unit": "s" },
+    { "key": "color", "label": "Accent Color", "type": "color" },
+    { "key": "label", "label": "Status Caption", "type": "text" }
+  ],
+  "props": [
+    { "name": "size", "type": "number", "defaultValue": "52", "description": "Outer ring diameter in pixels." },
+    { "name": "speed", "type": "number", "defaultValue": "1.1", "description": "Rotation cycle in seconds." },
+    { "name": "color", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Primary ring stroke color." },
+    { "name": "label", "type": "string", "defaultValue": "\"Compiling shaders\"", "description": "Optional status text beneath the spinner." }
+  ],
+  "usageTemplate": "import { OrbitalLoader } from '@/components/pixel-kit/OrbitalLoader';\n\nexport function Example() {\n  return <OrbitalLoader size={{{size}}} speed={{{speed}}} color={{color}} label={{label}} />;\n}",
+  "promptNotes": "Zero dependencies. Uses role='status' and aria-live='polite' with pure CSS transform rotations."
+}

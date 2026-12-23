@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "SplitText-JS-TW",
+  "type": "registry:component",
+  "title": "Split Text (JS-TW)",
+  "description": "Staggers characters or words into view with spring-tuned vertical motion and opacity reveal.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/SplitText.jsx",
+      "content": "'use client';\n\nimport { motion, useReducedMotion } from 'motion/react';\nimport { useMemo } from 'react';\n\nexport function SplitText({\n  text,\n  splitBy = 'chars',\n  delay = 35,\n  duration = 0.55,\n  yOffset = 28,\n  className = '',\n  onComplete,\n}) {\n  const prefersReduced = useReducedMotion();\n\n  const units = useMemo(() => {\n    if (splitBy === 'words') {\n      return text.split(' ').map((word, idx, arr) => (idx < arr.length - 1 ? `${word}\\u00A0` : word));\n    }\n    return Array.from(text).map((ch) => (ch === ' ' ? '\\u00A0' : ch));\n  }, [text, splitBy]);\n\n  return (\n    <span className={`inline-flex flex-wrap items-baseline ${className}`} aria-label={text}>\n      {units.map((unit, index) => (\n        <span key={`${unit}-${index}`} className=\"inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] align-bottom\" aria-hidden=\"true\">\n          <motion.span\n            className=\"inline-block will-change-transform\"\n            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: yOffset }}\n            animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}\n            transition={{\n              duration: prefersReduced ? 0.2 : duration,\n              delay: (index * delay) / 1000,\n              ease: [0.22, 1, 0.36, 1],\n            }}\n            onAnimationComplete={index === units.length - 1 ? onComplete : undefined}\n          >\n            {unit}\n          </motion.span>\n        </span>\n      ))}\n    </span>\n  );\n}\n\nexport default SplitText;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/SplitText.jsx"
+    }
+  ],
+  "meta": {
+    "category": "text-animations",
+    "slug": "split-text",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/text-animations/split-text"
+  }
+}

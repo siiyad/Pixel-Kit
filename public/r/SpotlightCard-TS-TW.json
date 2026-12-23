@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "SpotlightCard-TS-TW",
+  "type": "registry:component",
+  "title": "Spotlight Card (TS-TW)",
+  "description": "Projects a subtle cursor-tracking radial light across a dark translucent glass card surface.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/SpotlightCard.tsx",
+      "content": "'use client';\n\nimport { useRef, useState, type MouseEvent, type ReactNode } from 'react';\n\nexport interface SpotlightCardProps {\n  children?: ReactNode;\n  spotlightColor?: string;\n  radius?: number;\n  intensity?: number;\n  className?: string;\n}\n\nfunction hexToRgba(hex: string, alpha: number): string {\n  const clean = hex.replace('#', '');\n  const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;\n  const num = Number.parseInt(full, 16);\n  if (Number.isNaN(num)) return `rgba(139, 92, 246, ${alpha})`;\n  const r = (num >> 16) & 255;\n  const g = (num >> 8) & 255;\n  const b = num & 255;\n  return `rgba(${r}, ${g}, ${b}, ${alpha})`;\n}\n\nexport function SpotlightCard({\n  children,\n  spotlightColor = '#8b5cf6',\n  radius = 280,\n  intensity = 0.28,\n  className = '',\n}: SpotlightCardProps) {\n  const cardRef = useRef<HTMLDivElement | null>(null);\n  const [pos, setPos] = useState({ x: 0, y: 0 });\n  const [opacity, setOpacity] = useState(0);\n\n  const handleMove = (event: MouseEvent<HTMLDivElement>) => {\n    const el = cardRef.current;\n    if (!el) return;\n    const rect = el.getBoundingClientRect();\n    setPos({ x: event.clientX - rect.left, y: event.clientY - rect.top });\n  };\n\n  return (\n    <div\n      ref={cardRef}\n      onMouseMove={handleMove}\n      onMouseEnter={() => setOpacity(1)}\n      onMouseLeave={() => setOpacity(0)}\n      className={`relative overflow-hidden rounded-2xl border border-white/10 bg-[#0f0c1a]/80 p-7 backdrop-blur-xl transition-colors hover:border-white/20 ${className}`}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 transition-opacity duration-300\"\n        style={{\n          opacity,\n          background: `radial-gradient(${radius}px circle at ${pos.x}px ${pos.y}px, ${hexToRgba(spotlightColor, intensity)}, transparent 70%)`,\n        }}\n      />\n      <div className=\"relative z-10\">\n        {children ?? (\n          <>\n            <h3 className=\"text-lg font-semibold tracking-tight text-white\">Ambient Glass Surface</h3>\n            <p className=\"mt-2 text-sm leading-relaxed text-[#a19cb8]\">\n              Sweep your pointer across this card to reveal a crisp radial illumination anchored to cursor coordinates.\n            </p>\n            <div className=\"mt-5 flex items-center gap-3 text-xs font-mono text-[#c4b5fd]\">\n              <span className=\"h-2 w-2 rounded-full bg-[#8b5cf6]\" />\n              Zero canvas overhead\n            </div>\n          </>\n        )}\n      </div>\n    </div>\n  );\n}\n\nexport default SpotlightCard;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/SpotlightCard.tsx"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "spotlight-card",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/spotlight-card"
+  }
+}

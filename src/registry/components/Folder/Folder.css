@@ -1,0 +1,84 @@
+.pk-folder-stage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+}
+
+.pk-folder-btn {
+  position: relative;
+  width: 8rem;
+  height: 6rem;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+}
+
+.pk-folder-tab {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 3rem;
+  height: 1.25rem;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  filter: brightness(0.75);
+}
+
+.pk-folder-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 0 12px 12px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  filter: brightness(0.72);
+}
+
+.pk-folder-sheet {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  right: 12px;
+  height: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #f6f4ff;
+  padding: 0.5rem;
+  font-family: ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 600;
+  color: #160f2d;
+}
+
+.pk-folder-line {
+  display: block;
+  width: 2rem;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(139, 92, 246, 0.6);
+}
+
+.pk-folder-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  height: 72px;
+  align-items: flex-end;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.75rem;
+}
+
+.pk-folder-label {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}

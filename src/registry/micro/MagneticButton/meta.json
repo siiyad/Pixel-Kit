@@ -1,0 +1,28 @@
+{
+  "name": "MagneticButton",
+  "slug": "magnetic-button",
+  "category": "micro",
+  "title": "Magnetic Button",
+  "description": "Primary pill button with spring-damped pointer drift and crisp pressed-state feedback.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": true,
+  "defaults": {
+    "label": "Launch Studio",
+    "strength": 0.28,
+    "variant": "primary"
+  },
+  "controls": [
+    { "key": "label", "label": "Label", "type": "text" },
+    { "key": "strength", "label": "Magnetic Pull", "type": "range", "min": 0.1, "max": 0.6, "step": 0.05 },
+    { "key": "variant", "label": "Surface", "type": "select", "options": ["primary", "violet", "glass"] }
+  ],
+  "props": [
+    { "name": "label", "type": "string", "defaultValue": "\"Launch Studio\"", "description": "Button label text." },
+    { "name": "strength", "type": "number", "defaultValue": "0.28", "description": "Multiplier applied to pointer offset inside the button." },
+    { "name": "variant", "type": "\"primary\" | \"violet\" | \"glass\"", "defaultValue": "\"primary\"", "description": "Surface treatment." },
+    { "name": "onClick", "type": "() => void", "defaultValue": "undefined", "description": "Click handler." }
+  ],
+  "usageTemplate": "import { MagneticButton } from '@/components/pixel-kit/MagneticButton';\n\nexport function Example() {\n  return (\n    <MagneticButton\n      label={{label}}\n      strength={{{strength}}}\n      variant={{variant}}\n    />\n  );\n}",
+  "promptNotes": "Uses motion springs (useMotionValue + useSpring) for 60fps compositor-only motion with tactile tap compression."
+}

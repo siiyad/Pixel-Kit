@@ -1,7 +1,33 @@
-node_modules
-.next
-.playwright-mcp
-.reanimate
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Generated internal cache
+src/generated/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Debug & Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
 *.log
-.awwwards
+
+# TypeScript
 *.tsbuildinfo
+next-env.d.ts
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

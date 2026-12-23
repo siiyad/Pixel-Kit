@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "CopyCommandPill-TS-CSS",
+  "type": "registry:component",
+  "title": "Copy Command Pill (TS-CSS)",
+  "description": "Translucent CLI pill with one-click clipboard copy, animated check confirmation, and crisp monospaced layout.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/CopyCommandPill.tsx",
+      "content": "'use client';\n\nimport { Check, Copy } from 'lucide-react';\nimport { AnimatePresence, motion } from 'motion/react';\nimport { useState } from 'react';\nimport './CopyCommandPill.css';\n\nexport interface CopyCommandPillProps {\n  command?: string;\n  prefix?: string;\n  className?: string;\n}\n\nexport function CopyCommandPill({\n  command = 'npx shadcn@latest add @pixel-kit/SplitText-TS-TW',\n  prefix = '$',\n  className = '',\n}: CopyCommandPillProps) {\n  const [copied, setCopied] = useState(false);\n\n  const handleCopy = async () => {\n    try {\n      await navigator.clipboard.writeText(command);\n      setCopied(true);\n      window.setTimeout(() => setCopied(false), 1800);\n    } catch {\n      setCopied(false);\n    }\n  };\n\n  return (\n    <button type=\"button\" onClick={handleCopy} aria-label={`Copy command ${command}`} className={`pk-cmd-pill ${className}`.trim()}>\n      {prefix ? <span className=\"pk-cmd-prefix\">{prefix}</span> : null}\n      <span className=\"pk-cmd-text\">{command}</span>\n      <span className=\"pk-cmd-icon\">\n        <AnimatePresence mode=\"wait\" initial={false}>\n          {copied ? (\n            <motion.span key=\"done\" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }}>\n              <Check size={14} color=\"#34d399\" />\n            </motion.span>\n          ) : (\n            <motion.span key=\"copy\" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }}>\n              <Copy size={14} />\n            </motion.span>\n          )}\n        </AnimatePresence>\n      </span>\n    </button>\n  );\n}\n\nexport default CopyCommandPill;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/CopyCommandPill.tsx"
+    },
+    {
+      "path": "components/pixel-kit/CopyCommandPill.css",
+      "content": ".pk-cmd-pill {\n  display: inline-flex;\n  max-width: 100%;\n  cursor: pointer;\n  align-items: center;\n  gap: 0.75rem;\n  border-radius: 9999px;\n  border: 1px solid rgba(255, 255, 255, 0.14);\n  background: rgba(15, 12, 26, 0.8);\n  padding: 0.625rem 1rem;\n  font-family: ui-monospace, monospace;\n  font-size: 0.8125rem;\n  color: #e6e1f7;\n  backdrop-filter: blur(18px);\n  transition: border-color 160ms ease, background-color 160ms ease;\n}\n\n.pk-cmd-pill:hover {\n  border-color: rgba(139, 92, 246, 0.6);\n  background: #161226;\n}\n\n.pk-cmd-prefix {\n  color: #8b5cf6;\n  user-select: none;\n}\n\n.pk-cmd-text {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.pk-cmd-icon {\n  display: inline-flex;\n  height: 1.5rem;\n  width: 1.5rem;\n  flex-shrink: 0;\n  align-items: center;\n  justify-content: center;\n  border-radius: 9999px;\n  border: 1px solid rgba(255, 255, 255, 0.1);\n  background: rgba(255, 255, 255, 0.05);\n  color: #a19cb8;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/CopyCommandPill.css"
+    }
+  ],
+  "meta": {
+    "category": "micro",
+    "slug": "copy-command-pill",
+    "flavor": "TS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/micro/copy-command-pill"
+  }
+}

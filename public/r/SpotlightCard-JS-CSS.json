@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "SpotlightCard-JS-CSS",
+  "type": "registry:component",
+  "title": "Spotlight Card (JS-CSS)",
+  "description": "Projects a subtle cursor-tracking radial light across a dark translucent glass card surface.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/SpotlightCard.jsx",
+      "content": "'use client';\n\nimport { useRef, useState } from 'react';\nimport './SpotlightCard.css';\n\nfunction hexToRgba(hex, alpha) {\n  const clean = hex.replace('#', '');\n  const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;\n  const num = Number.parseInt(full, 16);\n  if (Number.isNaN(num)) return `rgba(139, 92, 246, ${alpha})`;\n  return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;\n}\n\nexport function SpotlightCard({\n  children,\n  spotlightColor = '#8b5cf6',\n  radius = 280,\n  intensity = 0.28,\n  className = '',\n}) {\n  const cardRef = useRef(null);\n  const [pos, setPos] = useState({ x: 0, y: 0 });\n  const [opacity, setOpacity] = useState(0);\n\n  const handleMove = (event) => {\n    const el = cardRef.current;\n    if (!el) return;\n    const rect = el.getBoundingClientRect();\n    setPos({ x: event.clientX - rect.left, y: event.clientY - rect.top });\n  };\n\n  return (\n    <div\n      ref={cardRef}\n      onMouseMove={handleMove}\n      onMouseEnter={() => setOpacity(1)}\n      onMouseLeave={() => setOpacity(0)}\n      className={`pk-spotlight-card ${className}`.trim()}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pk-spotlight-beam\"\n        style={{\n          opacity,\n          background: `radial-gradient(${radius}px circle at ${pos.x}px ${pos.y}px, ${hexToRgba(spotlightColor, intensity)}, transparent 70%)`,\n        }}\n      />\n      <div className=\"pk-spotlight-body\">{children}</div>\n    </div>\n  );\n}\n\nexport default SpotlightCard;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/SpotlightCard.jsx"
+    },
+    {
+      "path": "components/pixel-kit/SpotlightCard.css",
+      "content": ".pk-spotlight-card {\n  position: relative;\n  overflow: hidden;\n  border-radius: 16px;\n  border: 1px solid rgba(255, 255, 255, 0.1);\n  background: rgba(15, 12, 26, 0.8);\n  padding: 1.75rem;\n  backdrop-filter: blur(20px);\n  transition: border-color 200ms ease;\n}\n\n.pk-spotlight-card:hover {\n  border-color: rgba(255, 255, 255, 0.2);\n}\n\n.pk-spotlight-beam {\n  pointer-events: none;\n  position: absolute;\n  inset: 0;\n  transition: opacity 280ms ease;\n}\n\n.pk-spotlight-body {\n  position: relative;\n  z-index: 1;\n}\n\n.pk-spotlight-title {\n  margin: 0;\n  font-size: 1.125rem;\n  font-weight: 600;\n  color: #ffffff;\n}\n\n.pk-spotlight-desc {\n  margin: 0.5rem 0 0;\n  font-size: 0.875rem;\n  color: #a19cb8;\n  line-height: 1.55;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/SpotlightCard.css"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "spotlight-card",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/spotlight-card"
+  }
+}

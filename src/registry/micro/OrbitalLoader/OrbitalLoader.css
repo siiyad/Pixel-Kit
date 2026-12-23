@@ -1,0 +1,50 @@
+.pk-orbital {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pk-orbital-rings {
+  position: relative;
+}
+
+.pk-orbital-outer,
+.pk-orbital-inner {
+  position: absolute;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.pk-orbital-outer {
+  inset: 0;
+  animation: pk-orbital-spin 1.1s linear infinite;
+}
+
+.pk-orbital-inner {
+  inset: 18%;
+  opacity: 0.72;
+  animation: pk-orbital-spin 1.6s linear infinite reverse;
+}
+
+.pk-orbital-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+
+.pk-orbital-label {
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: #a19cb8;
+}
+
+@keyframes pk-orbital-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

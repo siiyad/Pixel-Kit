@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Silk-TS-TW",
+  "type": "registry:component",
+  "title": "Silk (TS-TW)",
+  "description": "Layered diagonal liquid-silk wave field with soft specular crests and fine grain sheen.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/Silk.tsx",
+      "content": "'use client';\n\nimport { useEffect, useRef } from 'react';\n\nexport interface SilkProps {\n  color?: string;\n  speed?: number;\n  scale?: number;\n  noiseIntensity?: number;\n  className?: string;\n}\n\nfunction parseHex(hex: string): [number, number, number] {\n  const c = hex.replace('#', '');\n  const full = c.length === 3 ? c.split('').map((x) => x + x).join('') : c;\n  const n = Number.parseInt(full, 16);\n  if (Number.isNaN(n)) return [123, 77, 255];\n  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];\n}\n\nexport function Silk({\n  color = '#7b4dff',\n  speed = 0.9,\n  scale = 1.1,\n  noiseIntensity = 0.14,\n  className = '',\n}: SilkProps) {\n  const canvasRef = useRef<HTMLCanvasElement | null>(null);\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    if (!canvas) return;\n    const ctx = canvas.getContext('2d');\n    if (!ctx) return;\n\n    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n    const [cr, cg, cb] = parseHex(color);\n    const rw = 160;\n    const rh = 100;\n    const off = document.createElement('canvas');\n    off.width = rw;\n    off.height = rh;\n    const octx = off.getContext('2d');\n    if (!octx) return;\n    const img = octx.createImageData(rw, rh);\n\n    let rafId = 0;\n    let width = 0;\n    let height = 0;\n    let t = 0;\n\n    const resize = () => {\n      const parent = canvas.parentElement;\n      const dpr = Math.min(window.devicePixelRatio || 1, 2);\n      width = parent?.clientWidth || window.innerWidth;\n      height = parent?.clientHeight || 400;\n      canvas.width = Math.max(1, Math.floor(width * dpr));\n      canvas.height = Math.max(1, Math.floor(height * dpr));\n      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n      ctx.imageSmoothingEnabled = true;\n    };\n\n    const render = () => {\n      const data = img.data;\n      const time = t * speed;\n      for (let y = 0; y < rh; y++) {\n        const v = (y / rh) * 4.2 * scale;\n        for (let x = 0; x < rw; x++) {\n          const u = (x / rw) * 5.2 * scale;\n          const rotU = u * 0.85 - v * 0.52;\n          const rotV = u * 0.52 + v * 0.85;\n          const tx = rotU + 0.35 * Math.sin(rotV * 1.4 + time * 0.65);\n          const fold =\n            0.5 +\n            0.5 *\n              Math.sin(\n                tx * 2.1 +\n                  Math.sin(rotV * 1.9 - time * 0.48) * 1.25 +\n                  Math.cos(rotU * 1.3 + time * 0.3) * 0.6\n              );\n          const sheen = Math.pow(fold, 1.55);\n          const grain = (((Math.sin(x * 12.9898 + y * 78.233 + time) * 43758.5453) % 1) - 0.5) * noiseIntensity * 42;\n          const idx = (y * rw + x) * 4;\n          data[idx] = Math.max(0, Math.min(255, Math.floor(6 + cr * sheen * 0.92 + grain)));\n          data[idx + 1] = Math.max(0, Math.min(255, Math.floor(2 + cg * sheen * 0.88 + grain)));\n          data[idx + 2] = Math.max(0, Math.min(255, Math.floor(16 + cb * sheen * 1.05 + grain)));\n          data[idx + 3] = 255;\n        }\n      }\n      octx.putImageData(img, 0, 0);\n      ctx.drawImage(off, 0, 0, width, height);\n\n      if (!prefersReduced) {\n        t += 0.018;\n        rafId = window.requestAnimationFrame(render);\n      }\n    };\n\n    resize();\n    render();\n    const ro = new ResizeObserver(resize);\n    if (canvas.parentElement) ro.observe(canvas.parentElement);\n\n    return () => {\n      window.cancelAnimationFrame(rafId);\n      ro.disconnect();\n    };\n  }, [color, speed, scale, noiseIntensity]);\n\n  return <canvas ref={canvasRef} className={`block h-full w-full ${className}`} aria-hidden=\"true\" />;\n}\n\nexport default Silk;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Silk.tsx"
+    }
+  ],
+  "meta": {
+    "category": "backgrounds",
+    "slug": "silk",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/backgrounds/silk"
+  }
+}

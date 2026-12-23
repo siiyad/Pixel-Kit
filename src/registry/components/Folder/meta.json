@@ -1,0 +1,27 @@
+{
+  "name": "Folder",
+  "slug": "folder",
+  "category": "components",
+  "title": "Folder",
+  "description": "Interactive 3D glass folder that fans three inner document sheets open on click or keyboard activation.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "color": "#6d3dff",
+    "size": 1.15,
+    "label": "Registry"
+  },
+  "controls": [
+    { "key": "color", "label": "Folder Accent", "type": "color" },
+    { "key": "size", "label": "Scale", "type": "range", "min": 0.85, "max": 1.5, "step": 0.05 },
+    { "key": "label", "label": "Label", "type": "text" }
+  ],
+  "props": [
+    { "name": "color", "type": "string", "defaultValue": "\"#6d3dff\"", "description": "Accent color for the folder jacket." },
+    { "name": "size", "type": "number", "defaultValue": "1.15", "description": "Uniform scale factor." },
+    { "name": "label", "type": "string", "defaultValue": "\"Registry\"", "description": "Short caption printed on the front flap." }
+  ],
+  "usageTemplate": "import { Folder } from '@/components/pixel-kit/Folder';\n\nexport function Example() {\n  return <Folder color={{color}} size={{{size}}} label={{label}} />;\n}",
+  "promptNotes": "Uses a native button container with aria-expanded and spring-animated paper sheets that fan cleanly along X/Y/rotate transforms."
+}

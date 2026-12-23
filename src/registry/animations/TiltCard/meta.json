@@ -1,0 +1,28 @@
+{
+  "name": "TiltCard",
+  "slug": "tilt-card",
+  "category": "animations",
+  "title": "Tilt Card",
+  "description": "Applies physically damped 3D perspective tilt with an optional specular glare layer reacting to pointer angle.",
+  "dependencies": [],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "maxTilt": 14,
+    "scaleOnHover": 1.03,
+    "glare": true
+  },
+  "controls": [
+    { "key": "maxTilt", "label": "Max Tilt", "type": "range", "min": 4, "max": 26, "step": 2, "unit": "deg" },
+    { "key": "scaleOnHover", "label": "Hover Scale", "type": "range", "min": 1, "max": 1.1, "step": 0.01 },
+    { "key": "glare", "label": "Specular Glare", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "children", "type": "React.ReactNode", "defaultValue": "—", "description": "Inner card artwork or UI." },
+    { "name": "maxTilt", "type": "number", "defaultValue": "14", "description": "Maximum rotation angle in degrees." },
+    { "name": "scaleOnHover", "type": "number", "defaultValue": "1.03", "description": "Scale factor while hovered." },
+    { "name": "glare", "type": "boolean", "defaultValue": "true", "description": "Toggle subtle angled specular highlight." }
+  ],
+  "usageTemplate": "import { TiltCard } from '@/components/pixel-kit/TiltCard';\n\nexport function Example() {\n  return (\n    <TiltCard maxTilt={{{maxTilt}}} scaleOnHover={{{scaleOnHover}}} glare={{{glare}}}>\n      <div className=\"p-7 text-white\">3D Perspective Surface</div>\n    </TiltCard>\n  );\n}",
+  "promptNotes": "Uses CSS perspective(900px) with rotateX/rotateY transforms and disables rotation when prefers-reduced-motion is enabled."
+}

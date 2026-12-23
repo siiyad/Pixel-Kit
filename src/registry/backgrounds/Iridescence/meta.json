@@ -1,0 +1,27 @@
+{
+  "name": "Iridescence",
+  "slug": "iridescence",
+  "category": "backgrounds",
+  "title": "Iridescence",
+  "description": "Liquid spectral interference field blending prismatic violet, cyan, and obsidian tones with mouse ripple response.",
+  "dependencies": [],
+  "stageHint": "fill",
+  "featured": false,
+  "defaults": {
+    "speed": 0.9,
+    "scale": 1.2,
+    "tintColor": "#8b5cf6"
+  },
+  "controls": [
+    { "key": "speed", "label": "Flow Speed", "type": "range", "min": 0.2, "max": 2.4, "step": 0.1 },
+    { "key": "scale", "label": "Wave Scale", "type": "range", "min": 0.6, "max": 2.4, "step": 0.1 },
+    { "key": "tintColor", "label": "Dominant Hue", "type": "color" }
+  ],
+  "props": [
+    { "name": "speed", "type": "number", "defaultValue": "0.9", "description": "Temporal modulation speed." },
+    { "name": "scale", "type": "number", "defaultValue": "1.2", "description": "Spatial frequency of interference bands." },
+    { "name": "tintColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Primary spectrum tint blended into the field." }
+  ],
+  "usageTemplate": "import { Iridescence } from '@/components/pixel-kit/Iridescence';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[420px] w-full overflow-hidden rounded-3xl\">\n      <Iridescence speed={{{speed}}} scale={{{scale}}} tintColor={{tintColor}} />\n    </div>\n  );\n}",
+  "promptNotes": "Pure Canvas2D low-resolution buffer upscaled smoothly for silky liquid interference at zero WebGL failure risk and instant PNG export."
+}

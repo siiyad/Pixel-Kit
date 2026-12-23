@@ -1,0 +1,42 @@
+.pk-bounce-deck {
+  position: relative;
+  display: flex;
+  height: 14rem;
+  width: 100%;
+  max-width: 28rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.pk-bounce-card {
+  position: absolute;
+  display: flex;
+  height: 11rem;
+  width: 8rem;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 1rem;
+  text-align: left;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.48);
+}
+
+.pk-bounce-pip {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.pk-bounce-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pk-bounce-sub {
+  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.72);
+}

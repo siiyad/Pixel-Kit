@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ShinyText-TS-CSS",
+  "type": "registry:component",
+  "title": "Shiny Text (TS-CSS)",
+  "description": "Sweeps a soft specular light band across display text or release pills using GPU-composited gradients.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/ShinyText.tsx",
+      "content": "'use client';\n\nimport type { CSSProperties } from 'react';\nimport './ShinyText.css';\n\nexport interface ShinyTextProps {\n  text: string;\n  speed?: number;\n  disabled?: boolean;\n  baseColor?: string;\n  shineColor?: string;\n  className?: string;\n}\n\nexport function ShinyText({\n  text,\n  speed = 4,\n  disabled = false,\n  baseColor = '#9d96b8',\n  shineColor = '#ffffff',\n  className = '',\n}: ShinyTextProps) {\n  const style = {\n    '--pk-shiny-base': baseColor,\n    '--pk-shiny-peak': shineColor,\n    '--pk-shiny-speed': `${speed}s`,\n  } as CSSProperties;\n\n  return (\n    <span\n      className={`pk-shiny-text ${disabled ? 'pk-shiny-paused' : ''} ${className}`.trim()}\n      style={style}\n    >\n      {text}\n    </span>\n  );\n}\n\nexport default ShinyText;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/ShinyText.tsx"
+    },
+    {
+      "path": "components/pixel-kit/ShinyText.css",
+      "content": ".pk-shiny-text {\n  display: inline-block;\n  font-weight: 500;\n  background-image: linear-gradient(\n    120deg,\n    var(--pk-shiny-base, #9d96b8) 35%,\n    var(--pk-shiny-peak, #ffffff) 50%,\n    var(--pk-shiny-base, #9d96b8) 65%\n  );\n  background-size: 220% 100%;\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n  animation: pk-shiny-sweep var(--pk-shiny-speed, 4s) linear infinite;\n}\n\n.pk-shiny-paused {\n  animation: none;\n}\n\n@keyframes pk-shiny-sweep {\n  0% {\n    background-position: 100% 0;\n  }\n  100% {\n    background-position: -100% 0;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .pk-shiny-text {\n    animation: none;\n    color: var(--pk-shiny-peak, #ffffff);\n  }\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/ShinyText.css"
+    }
+  ],
+  "meta": {
+    "category": "text-animations",
+    "slug": "shiny-text",
+    "flavor": "TS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/text-animations/shiny-text"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "LightRays",
+  "slug": "light-rays",
+  "category": "backgrounds",
+  "title": "Light Rays",
+  "description": "Atmospheric volumetric beams fanning slowly from an overhead source with additive optical glow.",
+  "dependencies": [],
+  "stageHint": "fill",
+  "featured": false,
+  "defaults": {
+    "rayColor": "#9d7aff",
+    "rayCount": 9,
+    "speed": 0.7,
+    "spread": 0.9
+  },
+  "controls": [
+    { "key": "rayColor", "label": "Beam Color", "type": "color" },
+    { "key": "rayCount", "label": "Ray Count", "type": "range", "min": 4, "max": 16, "step": 1 },
+    { "key": "speed", "label": "Sway Speed", "type": "range", "min": 0.2, "max": 2, "step": 0.1 },
+    { "key": "spread", "label": "Fan Spread", "type": "range", "min": 0.4, "max": 1.4, "step": 0.05 }
+  ],
+  "props": [
+    { "name": "rayColor", "type": "string", "defaultValue": "\"#9d7aff\"", "description": "Color of the descending volumetric shafts." },
+    { "name": "rayCount", "type": "number", "defaultValue": "9", "description": "Number of distinct light cones." },
+    { "name": "speed", "type": "number", "defaultValue": "0.7", "description": "Oscillation speed multiplier." },
+    { "name": "spread", "type": "number", "defaultValue": "0.9", "description": "Horizontal spread of rays across viewport." }
+  ],
+  "usageTemplate": "import { LightRays } from '@/components/pixel-kit/LightRays';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[420px] w-full overflow-hidden rounded-3xl\">\n      <LightRays rayColor={{rayColor}} rayCount={{{rayCount}}} speed={{{speed}}} spread={{{spread}}} />\n    </div>\n  );\n}",
+  "promptNotes": "Pure Canvas2D additive screen gradients ideal for atmospheric hero sections and PNG export."
+}

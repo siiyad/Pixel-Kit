@@ -1,0 +1,28 @@
+{
+  "name": "BounceCards",
+  "slug": "bounce-cards",
+  "category": "components",
+  "title": "Bounce Cards",
+  "description": "Fanned deck of tilted preview cards that gently separate and straighten when hovered.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "spread": 56,
+    "tiltStep": 7,
+    "enableHover": true
+  },
+  "controls": [
+    { "key": "spread", "label": "Horizontal Spread", "type": "range", "min": 28, "max": 86, "step": 4, "unit": "px" },
+    { "key": "tiltStep", "label": "Fan Angle", "type": "range", "min": 3, "max": 14, "step": 1, "unit": "deg" },
+    { "key": "enableHover", "label": "Interactive Hover", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "cards", "type": "BounceCardItem[]", "defaultValue": "defaultCards", "description": "Deck cards with title, subtitle, and gradient stops." },
+    { "name": "spread", "type": "number", "defaultValue": "56", "description": "Horizontal spacing between fanned cards." },
+    { "name": "tiltStep", "type": "number", "defaultValue": "7", "description": "Rotation step in degrees per slot." },
+    { "name": "enableHover", "type": "boolean", "defaultValue": "true", "description": "Spread neighbors away from the hovered card." }
+  ],
+  "usageTemplate": "import { BounceCards } from '@/components/pixel-kit/BounceCards';\n\nexport function Example() {\n  return <BounceCards spread={{{spread}}} tiltStep={{{tiltStep}}} enableHover={{{enableHover}}} />;\n}",
+  "promptNotes": "Pure motion spring fanning around the midpoint index with zero external image assets required."
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "AnimatedContent-JS-TW",
+  "type": "registry:component",
+  "title": "Animated Content (JS-TW)",
+  "description": "Directional spring entrance wrapper for sections, cards, and callouts with configurable distance and scale.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/AnimatedContent.jsx",
+      "content": "'use client';\n\nimport { motion, useReducedMotion } from 'motion/react';\n\nexport function AnimatedContent({\n  children,\n  direction = 'vertical',\n  distance = 42,\n  duration = 0.6,\n  delay = 0,\n  initialScale = 0.96,\n  reverse = false,\n  className = '',\n}) {\n  const prefersReduced = useReducedMotion();\n  const signed = reverse ? -distance : distance;\n  const initialOffset = direction === 'vertical' ? { y: signed } : { x: signed };\n\n  return (\n    <motion.div\n      className={className}\n      initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: initialScale, ...initialOffset }}\n      animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1, x: 0, y: 0 }}\n      transition={{ duration: prefersReduced ? 0.2 : duration, delay, ease: [0.22, 1, 0.36, 1] }}\n    >\n      {children ?? (\n        <div className=\"max-w-sm rounded-2xl border border-white/12 bg-white/[0.04] p-6 text-left backdrop-blur-md\">\n          <div className=\"mb-2 text-sm font-semibold text-white\">Choreographed Module</div>\n          <p className=\"text-sm text-[#a19cb8]\">\n            GPU-composited entrance wrapper built for cards, metrics, and section blocks.\n          </p>\n        </div>\n      )}\n    </motion.div>\n  );\n}\n\nexport default AnimatedContent;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/AnimatedContent.jsx"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "animated-content",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/animated-content"
+  }
+}

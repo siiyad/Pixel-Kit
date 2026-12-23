@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Dock-JS-TW",
+  "type": "registry:component",
+  "title": "Dock (JS-TW)",
+  "description": "Floating glass launcher dock with continuous Gaussian cursor magnification and accessible hover tooltips.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/Dock.jsx",
+      "content": "'use client';\n\nimport { Compass, Home, Layers, Search, Settings, Terminal } from 'lucide-react';\nimport { motion, useMotionValue, useSpring, useTransform } from 'motion/react';\nimport { useRef, useState } from 'react';\n\nconst DEFAULT_ITEMS = [\n  { label: 'Home', icon: <Home className=\"h-5 w-5\" /> },\n  { label: 'Explore', icon: <Compass className=\"h-5 w-5\" /> },\n  { label: 'Layers', icon: <Layers className=\"h-5 w-5\" /> },\n  { label: 'Search', icon: <Search className=\"h-5 w-5\" /> },\n  { label: 'CLI', icon: <Terminal className=\"h-5 w-5\" /> },\n  { label: 'Settings', icon: <Settings className=\"h-5 w-5\" /> },\n];\n\nfunction DockTile({ item, mouseX, baseItemSize, magnification, distance }) {\n  const ref = useRef(null);\n  const [hovered, setHovered] = useState(false);\n\n  const delta = useTransform(mouseX, (val) => {\n    const rect = ref.current?.getBoundingClientRect();\n    if (!rect) return distance + 1;\n    return val - (rect.left + rect.width / 2);\n  });\n\n  const targetSize = useTransform(delta, [-distance, 0, distance], [baseItemSize, magnification, baseItemSize]);\n  const size = useSpring(targetSize, { mass: 0.14, stiffness: 220, damping: 16 });\n\n  return (\n    <motion.button\n      ref={ref}\n      type=\"button\"\n      onClick={item.onClick}\n      onMouseEnter={() => setHovered(true)}\n      onMouseLeave={() => setHovered(false)}\n      aria-label={item.label}\n      style={{ width: size, height: size }}\n      className=\"relative flex cursor-pointer items-center justify-center rounded-2xl border border-white/12 bg-white/[0.06] text-white/90 hover:border-[#8b5cf6]/60 hover:bg-[#8b5cf6]/20\"\n    >\n      {item.icon}\n      {hovered && (\n        <span className=\"pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/12 bg-[#0b0716]/95 px-2.5 py-1 text-[11px] font-medium text-white\">\n          {item.label}\n        </span>\n      )}\n    </motion.button>\n  );\n}\n\nexport function Dock({ items = DEFAULT_ITEMS, baseItemSize = 46, magnification = 68, distance = 130, className = '' }) {\n  const mouseX = useMotionValue(Number.POSITIVE_INFINITY);\n  return (\n    <div\n      onMouseMove={(e) => mouseX.set(e.clientX)}\n      onMouseLeave={() => mouseX.set(Number.POSITIVE_INFINITY)}\n      className={`inline-flex items-end gap-2.5 rounded-3xl border border-white/12 bg-[#0c0818]/80 px-3.5 py-2.5 backdrop-blur-xl ${className}`}\n      style={{ minHeight: baseItemSize + 22 }}\n    >\n      {items.map((item) => (\n        <DockTile key={item.label} item={item} mouseX={mouseX} baseItemSize={baseItemSize} magnification={magnification} distance={distance} />\n      ))}\n    </div>\n  );\n}\n\nexport default Dock;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Dock.jsx"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "dock",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/dock"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "RotatingText-JS-CSS",
+  "type": "registry:component",
+  "title": "Rotating Text (JS-CSS)",
+  "description": "Cycles a list of phrases inside a smooth spring-masked slot with zero layout jumping.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/RotatingText.jsx",
+      "content": "'use client';\n\nimport { AnimatePresence, motion, useReducedMotion } from 'motion/react';\nimport { useEffect, useState } from 'react';\nimport './RotatingText.css';\n\nconst DEFAULT_TEXTS = ['interfaces', 'shaders', 'systems', 'experiences'];\n\nexport function RotatingText({\n  texts = DEFAULT_TEXTS,\n  prefix = 'Build',\n  interval = 2400,\n  accentColor = '#8b5cf6',\n  pauseOnHover = true,\n  className = '',\n}) {\n  const [index, setIndex] = useState(0);\n  const [paused, setPaused] = useState(false);\n  const prefersReduced = useReducedMotion();\n  const safeTexts = texts.length > 0 ? texts : DEFAULT_TEXTS;\n\n  useEffect(() => {\n    if (paused || safeTexts.length < 2) return;\n    const id = window.setInterval(() => {\n      setIndex((prev) => (prev + 1) % safeTexts.length);\n    }, interval);\n    return () => window.clearInterval(id);\n  }, [paused, interval, safeTexts.length]);\n\n  const current = safeTexts[index % safeTexts.length];\n\n  return (\n    <span\n      className={`pk-rotating-wrap ${className}`.trim()}\n      onMouseEnter={() => pauseOnHover && setPaused(true)}\n      onMouseLeave={() => pauseOnHover && setPaused(false)}\n    >\n      {prefix ? <span>{prefix}</span> : null}\n      <span className=\"pk-rotating-pill\" style={{ backgroundColor: accentColor }}>\n        <AnimatePresence mode=\"wait\" initial={false}>\n          <motion.span\n            key={current}\n            className=\"pk-rotating-item\"\n            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: '105%' }}\n            animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: '0%' }}\n            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: '-105%' }}\n            transition={{ duration: prefersReduced ? 0.16 : 0.36, ease: [0.22, 1, 0.36, 1] }}\n          >\n            {current}\n          </motion.span>\n        </AnimatePresence>\n      </span>\n    </span>\n  );\n}\n\nexport default RotatingText;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/RotatingText.jsx"
+    },
+    {
+      "path": "components/pixel-kit/RotatingText.css",
+      "content": ".pk-rotating-wrap {\n  display: inline-flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 0.625rem;\n  font-size: clamp(1.75rem, 4vw, 2.25rem);\n  font-weight: 600;\n  letter-spacing: -0.025em;\n}\n\n.pk-rotating-pill {\n  position: relative;\n  display: inline-flex;\n  height: 1.35em;\n  min-width: 7ch;\n  align-items: center;\n  justify-content: center;\n  overflow: hidden;\n  border-radius: 12px;\n  padding: 0 0.85rem;\n  color: #ffffff;\n}\n\n.pk-rotating-item {\n  display: inline-block;\n  white-space: nowrap;\n  will-change: transform, opacity;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/RotatingText.css"
+    }
+  ],
+  "meta": {
+    "category": "text-animations",
+    "slug": "rotating-text",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/text-animations/rotating-text"
+  }
+}

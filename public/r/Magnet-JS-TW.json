@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Magnet-JS-TW",
+  "type": "registry:component",
+  "title": "Magnet (JS-TW)",
+  "description": "Pulls any wrapped element toward the pointer within a configurable proximity radius, snapping back smoothly.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/Magnet.jsx",
+      "content": "'use client';\n\nimport { useEffect, useRef, useState } from 'react';\n\nexport function Magnet({\n  children,\n  padding = 72,\n  strength = 3,\n  disabled = false,\n  className = '',\n}) {\n  const wrapperRef = useRef(null);\n  const [active, setActive] = useState(false);\n  const [offset, setOffset] = useState({ x: 0, y: 0 });\n\n  useEffect(() => {\n    if (disabled || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {\n      setActive(false);\n      setOffset({ x: 0, y: 0 });\n      return;\n    }\n\n    const handleMove = (event) => {\n      const el = wrapperRef.current;\n      if (!el) return;\n      const rect = el.getBoundingClientRect();\n      const dx = event.clientX - (rect.left + rect.width / 2);\n      const dy = event.clientY - (rect.top + rect.height / 2);\n\n      if (Math.abs(dx) < rect.width / 2 + padding && Math.abs(dy) < rect.height / 2 + padding) {\n        setActive(true);\n        setOffset({ x: dx / strength, y: dy / strength });\n      } else {\n        setActive(false);\n        setOffset({ x: 0, y: 0 });\n      }\n    };\n\n    window.addEventListener('mousemove', handleMove);\n    return () => window.removeEventListener('mousemove', handleMove);\n  }, [padding, strength, disabled]);\n\n  return (\n    <div ref={wrapperRef} className={`inline-block ${className}`}>\n      <div\n        className=\"will-change-transform\"\n        style={{\n          transform: `translate3d(${offset.x.toFixed(1)}px, ${offset.y.toFixed(1)}px, 0)`,\n          transition: active ? 'transform 140ms ease-out' : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',\n        }}\n      >\n        {children ?? (\n          <button\n            type=\"button\"\n            className=\"rounded-full border border-white/15 bg-white px-6 py-3 text-sm font-semibold text-[#060010]\"\n          >\n            Move cursor close\n          </button>\n        )}\n      </div>\n    </div>\n  );\n}\n\nexport default Magnet;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Magnet.jsx"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "magnet",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/magnet"
+  }
+}

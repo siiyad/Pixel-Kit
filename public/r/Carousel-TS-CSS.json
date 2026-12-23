@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Carousel-TS-CSS",
+  "type": "registry:component",
+  "title": "Carousel (TS-CSS)",
+  "description": "Keyboard-accessible spring slide carousel with smooth directional transitions, dot pagination, and optional autoplay.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/Carousel.tsx",
+      "content": "'use client';\n\nimport { ChevronLeft, ChevronRight } from 'lucide-react';\nimport { AnimatePresence, motion } from 'motion/react';\nimport { useCallback, useEffect, useState } from 'react';\nimport './Carousel.css';\n\nexport interface CarouselSlide {\n  tag: string;\n  title: string;\n  description: string;\n}\n\nexport interface CarouselProps {\n  slides?: CarouselSlide[];\n  autoplay?: boolean;\n  interval?: number;\n  loop?: boolean;\n  className?: string;\n}\n\nconst DEFAULT_SLIDES: CarouselSlide[] = [\n  { tag: '01 / Shaders', title: 'GPU-tuned canvas backdrops', description: 'Aurora, Silk, Iridescence, and LightRays engineered for dark-glass interfaces.' },\n  { tag: '02 / Registry', title: 'Single source of truth', description: 'Every component builds cleanly into JS/TS and CSS/Tailwind shadcn registry JSON.' },\n  { tag: '03 / Studio', title: 'Browser-native creator tools', description: 'Tune backgrounds live or stage 3D device mockups without uploading to any server.' },\n];\n\nexport function Carousel({ slides = DEFAULT_SLIDES, autoplay = false, interval = 3600, loop = true, className = '' }: CarouselProps) {\n  const [[index, direction], setPage] = useState<[number, number]>([0, 0]);\n  const count = slides.length;\n  const go = useCallback((delta: number) => {\n    setPage(([curr]) => {\n      const next = curr + delta;\n      if (next < 0) return [loop ? count - 1 : 0, delta];\n      if (next >= count) return [loop ? 0 : count - 1, delta];\n      return [next, delta];\n    });\n  }, [count, loop]);\n\n  useEffect(() => {\n    if (!autoplay || count < 2) return;\n    const id = window.setInterval(() => go(1), interval);\n    return () => window.clearInterval(id);\n  }, [autoplay, interval, count, go]);\n\n  const current = slides[index];\n  return (\n    <div className={`pk-carousel ${className}`.trim()}>\n      <div className=\"pk-carousel-stage\">\n        <AnimatePresence mode=\"wait\" initial={false}>\n          <motion.div\n            key={index}\n            initial={{ opacity: 0, x: direction >= 0 ? 36 : -36 }}\n            animate={{ opacity: 1, x: 0 }}\n            exit={{ opacity: 0, x: direction >= 0 ? -36 : 36 }}\n            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}\n          >\n            <div className=\"pk-carousel-tag\">{current.tag}</div>\n            <h3 className=\"pk-carousel-title\">{current.title}</h3>\n            <p className=\"pk-carousel-desc\">{current.description}</p>\n          </motion.div>\n        </AnimatePresence>\n      </div>\n      <div className=\"pk-carousel-bar\">\n        <div className=\"pk-carousel-dots\">\n          {slides.map((s, i) => (\n            <button\n              key={s.title}\n              type=\"button\"\n              aria-label={`Slide ${i + 1}`}\n              onClick={() => setPage([i, i > index ? 1 : -1])}\n              className={`pk-carousel-dot ${i === index ? 'is-active' : ''}`}\n            />\n          ))}\n        </div>\n        <div className=\"pk-carousel-arrows\">\n          <button type=\"button\" onClick={() => go(-1)} aria-label=\"Previous slide\" className=\"pk-carousel-arrow\"><ChevronLeft size={16} /></button>\n          <button type=\"button\" onClick={() => go(1)} aria-label=\"Next slide\" className=\"pk-carousel-arrow\"><ChevronRight size={16} /></button>\n        </div>\n      </div>\n    </div>\n  );\n}\n\nexport default Carousel;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Carousel.tsx"
+    },
+    {
+      "path": "components/pixel-kit/Carousel.css",
+      "content": ".pk-carousel {\n  width: 100%;\n  max-width: 28rem;\n  border-radius: 16px;\n  border: 1px solid rgba(255, 255, 255, 0.1);\n  background: rgba(13, 9, 25, 0.85);\n  padding: 1.5rem;\n  backdrop-filter: blur(18px);\n}\n\n.pk-carousel-stage {\n  min-height: 132px;\n  overflow: hidden;\n}\n\n.pk-carousel-tag {\n  font-family: ui-monospace, monospace;\n  font-size: 0.75rem;\n  color: #b794ff;\n}\n\n.pk-carousel-title {\n  margin: 0.5rem 0 0;\n  font-size: 1.25rem;\n  font-weight: 600;\n  color: #ffffff;\n}\n\n.pk-carousel-desc {\n  margin: 0.5rem 0 0;\n  font-size: 0.875rem;\n  color: #a19cb8;\n  line-height: 1.55;\n}\n\n.pk-carousel-bar {\n  margin-top: 1.25rem;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  border-top: 1px solid rgba(255, 255, 255, 0.1);\n  padding-top: 1rem;\n}\n\n.pk-carousel-dots {\n  display: flex;\n  gap: 0.375rem;\n}\n\n.pk-carousel-dot {\n  height: 6px;\n  width: 6px;\n  border: 0;\n  border-radius: 9999px;\n  background: rgba(255, 255, 255, 0.25);\n  cursor: pointer;\n  transition: width 180ms ease, background-color 180ms ease;\n}\n\n.pk-carousel-dot.is-active {\n  width: 24px;\n  background: #8b5cf6;\n}\n\n.pk-carousel-arrows {\n  display: flex;\n  gap: 0.375rem;\n}\n\n.pk-carousel-arrow {\n  display: flex;\n  height: 2rem;\n  width: 2rem;\n  cursor: pointer;\n  align-items: center;\n  justify-content: center;\n  border-radius: 9999px;\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  background: rgba(255, 255, 255, 0.04);\n  color: #ffffff;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Carousel.css"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "carousel",
+    "flavor": "TS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/carousel"
+  }
+}

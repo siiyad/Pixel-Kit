@@ -1,0 +1,35 @@
+{
+  "name": "ShinyText",
+  "slug": "shiny-text",
+  "category": "text-animations",
+  "title": "Shiny Text",
+  "description": "Sweeps a soft specular light band across display text or release pills using GPU-composited gradients.",
+  "dependencies": [],
+  "stageHint": "default",
+  "previewText": "Specular glass shimmer",
+  "featured": false,
+  "defaults": {
+    "text": "Specular glass shimmer",
+    "speed": 4,
+    "disabled": false,
+    "baseColor": "#9d96b8",
+    "shineColor": "#ffffff"
+  },
+  "controls": [
+    { "key": "text", "label": "Text", "type": "text" },
+    { "key": "speed", "label": "Cycle Duration", "type": "range", "min": 1.5, "max": 10, "step": 0.5, "unit": "s" },
+    { "key": "baseColor", "label": "Base Color", "type": "color" },
+    { "key": "shineColor", "label": "Shine Color", "type": "color" },
+    { "key": "disabled", "label": "Pause Shimmer", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "text", "type": "string", "defaultValue": "\"Specular glass shimmer\"", "description": "Label text to sweep light across." },
+    { "name": "speed", "type": "number", "defaultValue": "4", "description": "Full sweep duration in seconds." },
+    { "name": "baseColor", "type": "string", "defaultValue": "\"#9d96b8\"", "description": "Resting text tint." },
+    { "name": "shineColor", "type": "string", "defaultValue": "\"#ffffff\"", "description": "Highlight band color." },
+    { "name": "disabled", "type": "boolean", "defaultValue": "false", "description": "Pause the animated sweep." },
+    { "name": "className", "type": "string", "defaultValue": "\"\"", "description": "Optional CSS class names." }
+  ],
+  "usageTemplate": "import { ShinyText } from '@/components/pixel-kit/ShinyText';\n\nexport function Example() {\n  return (\n    <ShinyText\n      text={{text}}\n      speed={{{speed}}}\n      baseColor={{baseColor}}\n      shineColor={{shineColor}}\n      disabled={{{disabled}}}\n      className=\"text-3xl font-semibold tracking-tight\"\n    />\n  );\n}",
+  "promptNotes": "Pure CSS background-clip text animation with inline style variables so both base and highlight colors remain configurable at runtime."
+}

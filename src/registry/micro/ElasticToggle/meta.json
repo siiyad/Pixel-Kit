@@ -1,0 +1,28 @@
+{
+  "name": "ElasticToggle",
+  "slug": "elastic-toggle",
+  "category": "micro",
+  "title": "Elastic Toggle",
+  "description": "Accessible spring-driven switch with subtle thumb stretch on press and crisp state contrast.",
+  "dependencies": ["motion"],
+  "stageHint": "light-safe",
+  "featured": false,
+  "defaults": {
+    "label": "Hardware shaders",
+    "defaultChecked": true,
+    "accentColor": "#8b5cf6"
+  },
+  "controls": [
+    { "key": "label", "label": "Label", "type": "text" },
+    { "key": "defaultChecked", "label": "Initial Checked", "type": "boolean" },
+    { "key": "accentColor", "label": "Active Track", "type": "color" }
+  ],
+  "props": [
+    { "name": "label", "type": "string", "defaultValue": "\"Hardware shaders\"", "description": "Visible accessible switch label." },
+    { "name": "defaultChecked", "type": "boolean", "defaultValue": "true", "description": "Initial uncontrolled state." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Background color when toggled on." },
+    { "name": "onChange", "type": "(checked: boolean) => void", "defaultValue": "undefined", "description": "Callback invoked on toggle." }
+  ],
+  "usageTemplate": "import { ElasticToggle } from '@/components/pixel-kit/ElasticToggle';\n\nexport function Example() {\n  return (\n    <ElasticToggle label={{label}} defaultChecked={{{defaultChecked}}} accentColor={{accentColor}} />\n  );\n}",
+  "promptNotes": "Uses native button role='switch' with aria-checked, spring thumb glide, and tactile horizontal squeeze while active."
+}

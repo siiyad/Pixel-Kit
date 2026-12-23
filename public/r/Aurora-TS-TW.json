@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Aurora-TS-TW",
+  "type": "registry:component",
+  "title": "Aurora (TS-TW)",
+  "description": "Flowing multi-band polar aurora canvas with smooth sinusoidal color curtains tuned for obsidian hero stages.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/Aurora.tsx",
+      "content": "'use client';\n\nimport { useEffect, useRef } from 'react';\n\nexport interface AuroraProps {\n  colorA?: string;\n  colorB?: string;\n  colorC?: string;\n  speed?: number;\n  amplitude?: number;\n  className?: string;\n}\n\nexport function Aurora({\n  colorA = '#5227ff',\n  colorB = '#8b5cf6',\n  colorC = '#38bdf8',\n  speed = 0.9,\n  amplitude = 0.65,\n  className = '',\n}: AuroraProps) {\n  const canvasRef = useRef<HTMLCanvasElement | null>(null);\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    if (!canvas) return;\n    const ctx = canvas.getContext('2d');\n    if (!ctx) return;\n\n    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n    let rafId = 0;\n    let width = 0;\n    let height = 0;\n    let t = 0;\n\n    const resize = () => {\n      const parent = canvas.parentElement;\n      const dpr = Math.min(window.devicePixelRatio || 1, 2);\n      width = parent?.clientWidth || window.innerWidth;\n      height = parent?.clientHeight || 400;\n      canvas.width = Math.max(1, Math.floor(width * dpr));\n      canvas.height = Math.max(1, Math.floor(height * dpr));\n      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    };\n\n    const drawRibbon = (color: string, phase: number, yBase: number, spread: number, alpha: number) => {\n      ctx.save();\n      ctx.globalCompositeOperation = 'screen';\n      ctx.globalAlpha = alpha;\n      const grad = ctx.createLinearGradient(0, height * (yBase - 0.35), width, height * (yBase + 0.35));\n      grad.addColorStop(0, 'transparent');\n      grad.addColorStop(0.28, color);\n      grad.addColorStop(0.72, color);\n      grad.addColorStop(1, 'transparent');\n      ctx.fillStyle = grad;\n\n      ctx.beginPath();\n      const steps = 40;\n      for (let i = 0; i <= steps; i++) {\n        const px = (i / steps) * width;\n        const wave =\n          Math.sin(i * 0.24 + t * speed + phase) * height * 0.14 * amplitude +\n          Math.cos(i * 0.11 - t * speed * 0.7 + phase * 1.4) * height * 0.08 * amplitude;\n        const py = height * yBase + wave - spread;\n        if (i === 0) ctx.moveTo(px, py);\n        else ctx.lineTo(px, py);\n      }\n      for (let i = steps; i >= 0; i--) {\n        const px = (i / steps) * width;\n        const wave =\n          Math.sin(i * 0.24 + t * speed + phase) * height * 0.11 * amplitude +\n          Math.cos(i * 0.11 - t * speed * 0.7 + phase * 1.4) * height * 0.06 * amplitude;\n        const py = height * yBase + wave + spread;\n        ctx.lineTo(px, py);\n      }\n      ctx.closePath();\n      ctx.filter = `blur(${Math.max(24, Math.min(68, width * 0.05))}px)`;\n      ctx.fill();\n      ctx.restore();\n    };\n\n    const render = () => {\n      ctx.clearRect(0, 0, width, height);\n      ctx.fillStyle = '#060010';\n      ctx.fillRect(0, 0, width, height);\n\n      drawRibbon(colorA, 0.2, 0.34, height * 0.22, 0.72);\n      drawRibbon(colorB, 2.1, 0.44, height * 0.18, 0.6);\n      drawRibbon(colorC, 4.3, 0.28, height * 0.12, 0.36);\n\n      // Soft bottom vignette\n      const vig = ctx.createLinearGradient(0, height * 0.55, 0, height);\n      vig.addColorStop(0, 'rgba(6, 0, 16, 0)');\n      vig.addColorStop(1, 'rgba(6, 0, 16, 0.88)');\n      ctx.fillStyle = vig;\n      ctx.fillRect(0, height * 0.55, width, height * 0.45);\n\n      if (!prefersReduced) {\n        t += 0.012;\n        rafId = window.requestAnimationFrame(render);\n      }\n    };\n\n    resize();\n    render();\n    const ro = new ResizeObserver(resize);\n    if (canvas.parentElement) ro.observe(canvas.parentElement);\n\n    return () => {\n      window.cancelAnimationFrame(rafId);\n      ro.disconnect();\n    };\n  }, [colorA, colorB, colorC, speed, amplitude]);\n\n  return <canvas ref={canvasRef} className={`block h-full w-full ${className}`} aria-hidden=\"true\" />;\n}\n\nexport default Aurora;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Aurora.tsx"
+    }
+  ],
+  "meta": {
+    "category": "backgrounds",
+    "slug": "aurora",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/backgrounds/aurora"
+  }
+}

@@ -1,0 +1,374 @@
+[
+  {
+    "title": "Introduction",
+    "href": "/docs",
+    "group": "Get Started",
+    "description": "Pixel-Kit overview, philosophy, and component categories.",
+    "keywords": [
+      "docs",
+      "start",
+      "overview"
+    ]
+  },
+  {
+    "title": "Installation",
+    "href": "/docs/get-started/installation",
+    "group": "Get Started",
+    "description": "Install via shadcn CLI, jsrepo, or manual copy.",
+    "keywords": [
+      "cli",
+      "npm",
+      "pnpm",
+      "install"
+    ]
+  },
+  {
+    "title": "MCP & AI Agents",
+    "href": "/docs/mcp",
+    "group": "Get Started",
+    "description": "Configure components.json and MCP server for coding agents.",
+    "keywords": [
+      "mcp",
+      "agent",
+      "cursor",
+      "claude",
+      "llms"
+    ]
+  },
+  {
+    "title": "Background Studio",
+    "href": "/tools/background-studio",
+    "group": "Tools",
+    "description": "Tune animated shader backgrounds live and export TSX or PNG.",
+    "keywords": [
+      "shader",
+      "studio",
+      "aurora",
+      "silk",
+      "png"
+    ]
+  },
+  {
+    "title": "Center Stage",
+    "href": "/tools/center-stage",
+    "group": "Tools",
+    "description": "Stage screenshots in 3D browser, laptop, or phone frames.",
+    "keywords": [
+      "mockup",
+      "screenshot",
+      "3d",
+      "png"
+    ]
+  },
+  {
+    "title": "Landing Builder",
+    "href": "/builder",
+    "group": "Builder",
+    "description": "Drag and reorder blocks to export full-page TSX or AI prompts.",
+    "keywords": [
+      "builder",
+      "blocks",
+      "landing",
+      "compose"
+    ]
+  },
+  {
+    "title": "Obsidian AI SaaS",
+    "href": "/templates/obsidian-ai",
+    "group": "Templates",
+    "description": "Dark-glass AI SaaS starter site with X-Ray copy and ZIP export.",
+    "keywords": [
+      "template",
+      "saas",
+      "obsidian"
+    ]
+  },
+  {
+    "title": "Kinetix Creative Studio",
+    "href": "/templates/kinetix-studio",
+    "group": "Templates",
+    "description": "Motion-forward agency template with Silk hero and case studies.",
+    "keywords": [
+      "template",
+      "agency",
+      "kinetix",
+      "studio"
+    ]
+  },
+  {
+    "title": "BlurText",
+    "href": "/docs/text-animations/blur-text",
+    "group": "text animations",
+    "description": "Resolves words or letters from a soft optical blur into crisp focus with gentle directional drift.",
+    "keywords": [
+      "blur text",
+      "blur-text",
+      "motion"
+    ]
+  },
+  {
+    "title": "DecryptedText",
+    "href": "/docs/text-animations/decrypted-text",
+    "group": "text animations",
+    "description": "Scrambles glyphs through a configurable cipher alphabet before locking cleanly onto the target copy.",
+    "keywords": [
+      "decrypted text",
+      "decrypted-text"
+    ]
+  },
+  {
+    "title": "RotatingText",
+    "href": "/docs/text-animations/rotating-text",
+    "group": "text animations",
+    "description": "Cycles a list of phrases inside a smooth spring-masked slot with zero layout jumping.",
+    "keywords": [
+      "rotating text",
+      "rotating-text",
+      "motion"
+    ]
+  },
+  {
+    "title": "ShinyText",
+    "href": "/docs/text-animations/shiny-text",
+    "group": "text animations",
+    "description": "Sweeps a soft specular light band across display text or release pills using GPU-composited gradients.",
+    "keywords": [
+      "shiny text",
+      "shiny-text"
+    ]
+  },
+  {
+    "title": "SplitText",
+    "href": "/docs/text-animations/split-text",
+    "group": "text animations",
+    "description": "Staggers characters or words into view with spring-tuned vertical motion and opacity reveal.",
+    "keywords": [
+      "split text",
+      "split-text",
+      "motion"
+    ]
+  },
+  {
+    "title": "AnimatedContent",
+    "href": "/docs/animations/animated-content",
+    "group": "animations",
+    "description": "Directional spring entrance wrapper for sections, cards, and callouts with configurable distance and scale.",
+    "keywords": [
+      "animated content",
+      "animated-content",
+      "motion"
+    ]
+  },
+  {
+    "title": "FadeContent",
+    "href": "/docs/animations/fade-content",
+    "group": "animations",
+    "description": "Soft opacity and optional optical-blur dissolve tailored for quiet editorial transitions.",
+    "keywords": [
+      "fade content",
+      "fade-content",
+      "motion"
+    ]
+  },
+  {
+    "title": "Magnet",
+    "href": "/docs/animations/magnet",
+    "group": "animations",
+    "description": "Pulls any wrapped element toward the pointer within a configurable proximity radius, snapping back smoothly.",
+    "keywords": [
+      "magnet",
+      "magnet"
+    ]
+  },
+  {
+    "title": "SpotlightCard",
+    "href": "/docs/animations/spotlight-card",
+    "group": "animations",
+    "description": "Projects a subtle cursor-tracking radial light across a dark translucent glass card surface.",
+    "keywords": [
+      "spotlight card",
+      "spotlight-card"
+    ]
+  },
+  {
+    "title": "TiltCard",
+    "href": "/docs/animations/tilt-card",
+    "group": "animations",
+    "description": "Applies physically damped 3D perspective tilt with an optional specular glare layer reacting to pointer angle.",
+    "keywords": [
+      "tilt card",
+      "tilt-card"
+    ]
+  },
+  {
+    "title": "AnimatedTabs",
+    "href": "/docs/components/animated-tabs",
+    "group": "components",
+    "description": "Segmented pill tabs with a shared-layout spring indicator gliding cleanly across active states.",
+    "keywords": [
+      "animated tabs",
+      "animated-tabs",
+      "motion"
+    ]
+  },
+  {
+    "title": "BounceCards",
+    "href": "/docs/components/bounce-cards",
+    "group": "components",
+    "description": "Fanned deck of tilted preview cards that gently separate and straighten when hovered.",
+    "keywords": [
+      "bounce cards",
+      "bounce-cards",
+      "motion"
+    ]
+  },
+  {
+    "title": "Carousel",
+    "href": "/docs/components/carousel",
+    "group": "components",
+    "description": "Keyboard-accessible spring slide carousel with smooth directional transitions, dot pagination, and optional autoplay.",
+    "keywords": [
+      "carousel",
+      "carousel",
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "title": "Dock",
+    "href": "/docs/components/dock",
+    "group": "components",
+    "description": "Floating glass launcher dock with continuous Gaussian cursor magnification and accessible hover tooltips.",
+    "keywords": [
+      "dock",
+      "dock",
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "title": "Folder",
+    "href": "/docs/components/folder",
+    "group": "components",
+    "description": "Interactive 3D glass folder that fans three inner document sheets open on click or keyboard activation.",
+    "keywords": [
+      "folder",
+      "folder",
+      "motion"
+    ]
+  },
+  {
+    "title": "MagicBento",
+    "href": "/docs/components/magic-bento",
+    "group": "components",
+    "description": "Responsive dark-glass bento grid featuring shared pointer-tracked border luminescence and subtle surface spotlight.",
+    "keywords": [
+      "magic bento",
+      "magic-bento"
+    ]
+  },
+  {
+    "title": "CopyCommandPill",
+    "href": "/docs/micro/copy-command-pill",
+    "group": "micro",
+    "description": "Translucent CLI pill with one-click clipboard copy, animated check confirmation, and crisp monospaced layout.",
+    "keywords": [
+      "copy command pill",
+      "copy-command-pill",
+      "lucide-react",
+      "motion"
+    ]
+  },
+  {
+    "title": "ElasticToggle",
+    "href": "/docs/micro/elastic-toggle",
+    "group": "micro",
+    "description": "Accessible spring-driven switch with subtle thumb stretch on press and crisp state contrast.",
+    "keywords": [
+      "elastic toggle",
+      "elastic-toggle",
+      "motion"
+    ]
+  },
+  {
+    "title": "MagneticButton",
+    "href": "/docs/micro/magnetic-button",
+    "group": "micro",
+    "description": "Primary pill button with spring-damped pointer drift and crisp pressed-state feedback.",
+    "keywords": [
+      "magnetic button",
+      "magnetic-button",
+      "motion"
+    ]
+  },
+  {
+    "title": "OrbitalLoader",
+    "href": "/docs/micro/orbital-loader",
+    "group": "micro",
+    "description": "Counter-rotating concentric ring indicator rendered purely with lightweight CSS transforms.",
+    "keywords": [
+      "orbital loader",
+      "orbital-loader"
+    ]
+  },
+  {
+    "title": "Aurora",
+    "href": "/docs/backgrounds/aurora",
+    "group": "backgrounds",
+    "description": "Flowing multi-band polar aurora canvas with smooth sinusoidal color curtains tuned for obsidian hero stages.",
+    "keywords": [
+      "aurora",
+      "aurora"
+    ]
+  },
+  {
+    "title": "DotGrid",
+    "href": "/docs/backgrounds/dot-grid",
+    "group": "backgrounds",
+    "description": "Precision interactive dot matrix that illuminates and scales smoothly near the cursor position.",
+    "keywords": [
+      "dot grid",
+      "dot-grid"
+    ]
+  },
+  {
+    "title": "Iridescence",
+    "href": "/docs/backgrounds/iridescence",
+    "group": "backgrounds",
+    "description": "Liquid spectral interference field blending prismatic violet, cyan, and obsidian tones with mouse ripple response.",
+    "keywords": [
+      "iridescence",
+      "iridescence"
+    ]
+  },
+  {
+    "title": "LightRays",
+    "href": "/docs/backgrounds/light-rays",
+    "group": "backgrounds",
+    "description": "Atmospheric volumetric beams fanning slowly from an overhead source with additive optical glow.",
+    "keywords": [
+      "light rays",
+      "light-rays"
+    ]
+  },
+  {
+    "title": "Particles",
+    "href": "/docs/backgrounds/particles",
+    "group": "backgrounds",
+    "description": "Drifting constellation particle field with distance-linked hairline edges and smooth ambient motion.",
+    "keywords": [
+      "particles",
+      "particles"
+    ]
+  },
+  {
+    "title": "Silk",
+    "href": "/docs/backgrounds/silk",
+    "group": "backgrounds",
+    "description": "Layered diagonal liquid-silk wave field with soft specular crests and fine grain sheen.",
+    "keywords": [
+      "silk",
+      "silk"
+    ]
+  }
+]

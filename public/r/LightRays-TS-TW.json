@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "LightRays-TS-TW",
+  "type": "registry:component",
+  "title": "Light Rays (TS-TW)",
+  "description": "Atmospheric volumetric beams fanning slowly from an overhead source with additive optical glow.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/LightRays.tsx",
+      "content": "'use client';\n\nimport { useEffect, useRef } from 'react';\n\nexport interface LightRaysProps {\n  rayColor?: string;\n  rayCount?: number;\n  speed?: number;\n  spread?: number;\n  className?: string;\n}\n\nexport function LightRays({\n  rayColor = '#9d7aff',\n  rayCount = 9,\n  speed = 0.7,\n  spread = 0.9,\n  className = '',\n}: LightRaysProps) {\n  const canvasRef = useRef<HTMLCanvasElement | null>(null);\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    if (!canvas) return;\n    const ctx = canvas.getContext('2d');\n    if (!ctx) return;\n\n    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n    let rafId = 0;\n    let width = 0;\n    let height = 0;\n    let t = 0;\n\n    const resize = () => {\n      const parent = canvas.parentElement;\n      const dpr = Math.min(window.devicePixelRatio || 1, 2);\n      width = parent?.clientWidth || window.innerWidth;\n      height = parent?.clientHeight || 400;\n      canvas.width = Math.max(1, Math.floor(width * dpr));\n      canvas.height = Math.max(1, Math.floor(height * dpr));\n      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    };\n\n    const render = () => {\n      ctx.fillStyle = '#060010';\n      ctx.fillRect(0, 0, width, height);\n\n      const originX = width * 0.5;\n      const originY = -height * 0.14;\n\n      ctx.save();\n      ctx.globalCompositeOperation = 'screen';\n\n      // Overhead source halo\n      const halo = ctx.createRadialGradient(originX, 0, 10, originX, 0, width * 0.45);\n      halo.addColorStop(0, `${rayColor}66`);\n      halo.addColorStop(1, 'transparent');\n      ctx.fillStyle = halo;\n      ctx.fillRect(0, 0, width, height);\n\n      for (let i = 0; i < rayCount; i++) {\n        const frac = rayCount === 1 ? 0.5 : i / (rayCount - 1);\n        const baseAngle = (frac - 0.5) * 1.15 * spread;\n        const sway = Math.sin(t * speed + i * 1.35) * 0.065;\n        const angle = baseAngle + sway;\n        const beamHalf = 0.045 + (i % 3) * 0.018;\n        const len = Math.hypot(width, height) * 1.15;\n\n        const x1 = originX + Math.sin(angle - beamHalf) * len;\n        const y1 = originY + Math.cos(angle - beamHalf) * len;\n        const x2 = originX + Math.sin(angle + beamHalf) * len;\n        const y2 = originY + Math.cos(angle + beamHalf) * len;\n\n        const grad = ctx.createLinearGradient(originX, originY, (x1 + x2) / 2, (y1 + y2) / 2);\n        const alphaHex = Math.floor((0.14 + 0.11 * (0.5 + 0.5 * Math.sin(t * speed * 1.2 + i * 2))) * 255)\n          .toString(16)\n          .padStart(2, '0');\n        grad.addColorStop(0, `${rayColor}${alphaHex}`);\n        grad.addColorStop(0.6, `${rayColor}14`);\n        grad.addColorStop(1, 'transparent');\n\n        ctx.fillStyle = grad;\n        ctx.beginPath();\n        ctx.moveTo(originX, originY);\n        ctx.lineTo(x1, y1);\n        ctx.lineTo(x2, y2);\n        ctx.closePath();\n        ctx.fill();\n      }\n      ctx.restore();\n\n      if (!prefersReduced) {\n        t += 0.012;\n        rafId = window.requestAnimationFrame(render);\n      }\n    };\n\n    resize();\n    render();\n    const ro = new ResizeObserver(resize);\n    if (canvas.parentElement) ro.observe(canvas.parentElement);\n\n    return () => {\n      window.cancelAnimationFrame(rafId);\n      ro.disconnect();\n    };\n  }, [rayColor, rayCount, speed, spread]);\n\n  return <canvas ref={canvasRef} className={`block h-full w-full ${className}`} aria-hidden=\"true\" />;\n}\n\nexport default LightRays;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/LightRays.tsx"
+    }
+  ],
+  "meta": {
+    "category": "backgrounds",
+    "slug": "light-rays",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/backgrounds/light-rays"
+  }
+}

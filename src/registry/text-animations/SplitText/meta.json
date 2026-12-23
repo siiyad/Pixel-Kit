@@ -1,0 +1,37 @@
+{
+  "name": "SplitText",
+  "slug": "split-text",
+  "category": "text-animations",
+  "title": "Split Text",
+  "description": "Staggers characters or words into view with spring-tuned vertical motion and opacity reveal.",
+  "dependencies": ["motion"],
+  "stageHint": "light-safe",
+  "previewText": "Design motion that feels alive",
+  "featured": true,
+  "defaults": {
+    "text": "Design motion that feels alive",
+    "splitBy": "chars",
+    "delay": 35,
+    "duration": 0.55,
+    "yOffset": 28,
+    "ease": "easeOut"
+  },
+  "controls": [
+    { "key": "text", "label": "Text", "type": "text" },
+    { "key": "splitBy", "label": "Split Mode", "type": "select", "options": ["chars", "words"] },
+    { "key": "delay", "label": "Stagger Delay", "type": "range", "min": 10, "max": 140, "step": 5, "unit": "ms" },
+    { "key": "duration", "label": "Duration", "type": "range", "min": 0.2, "max": 1.4, "step": 0.05, "unit": "s" },
+    { "key": "yOffset", "label": "Vertical Offset", "type": "range", "min": 8, "max": 64, "step": 2, "unit": "px" }
+  ],
+  "props": [
+    { "name": "text", "type": "string", "defaultValue": "\"Design motion that feels alive\"", "description": "Headline copy to split and animate." },
+    { "name": "splitBy", "type": "\"chars\" | \"words\"", "defaultValue": "\"chars\"", "description": "Granularity of staggered units." },
+    { "name": "delay", "type": "number", "defaultValue": "35", "description": "Delay between consecutive units in milliseconds." },
+    { "name": "duration", "type": "number", "defaultValue": "0.55", "description": "Transition duration per unit in seconds." },
+    { "name": "yOffset", "type": "number", "defaultValue": "28", "description": "Initial vertical travel distance in pixels." },
+    { "name": "className", "type": "string", "defaultValue": "\"\"", "description": "Optional CSS classes applied to the wrapper." },
+    { "name": "onComplete", "type": "() => void", "defaultValue": "undefined", "description": "Callback fired when the final unit completes." }
+  ],
+  "usageTemplate": "import { SplitText } from '@/components/pixel-kit/SplitText';\n\nexport function Example() {\n  return (\n    <SplitText\n      text={{text}}\n      splitBy={{splitBy}}\n      delay={{{delay}}}\n      duration={{{duration}}}\n      yOffset={{{yOffset}}}\n      className=\"text-4xl font-semibold tracking-tight text-white\"\n    />\n  );\n}",
+  "promptNotes": "Use motion/react with viewport={{ once: true, amount: 0.2 }} and inline-block spans so wrapping stays responsive. Respect prefers-reduced-motion automatically via motion or reduced initial transform."
+}

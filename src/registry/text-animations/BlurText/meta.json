@@ -1,0 +1,35 @@
+{
+  "name": "BlurText",
+  "slug": "blur-text",
+  "category": "text-animations",
+  "title": "Blur Text",
+  "description": "Resolves words or letters from a soft optical blur into crisp focus with gentle directional drift.",
+  "dependencies": ["motion"],
+  "stageHint": "light-safe",
+  "previewText": "Sharp clarity from soft focus",
+  "featured": false,
+  "defaults": {
+    "text": "Sharp clarity from soft focus",
+    "animateBy": "words",
+    "direction": "up",
+    "delay": 90,
+    "blurAmount": 12
+  },
+  "controls": [
+    { "key": "text", "label": "Text", "type": "text" },
+    { "key": "animateBy", "label": "Animate By", "type": "select", "options": ["words", "chars"] },
+    { "key": "direction", "label": "Direction", "type": "select", "options": ["up", "down"] },
+    { "key": "delay", "label": "Step Delay", "type": "range", "min": 20, "max": 200, "step": 10, "unit": "ms" },
+    { "key": "blurAmount", "label": "Blur Strength", "type": "range", "min": 4, "max": 24, "step": 2, "unit": "px" }
+  ],
+  "props": [
+    { "name": "text", "type": "string", "defaultValue": "\"Sharp clarity from soft focus\"", "description": "Text string to reveal." },
+    { "name": "animateBy", "type": "\"words\" | \"chars\"", "defaultValue": "\"words\"", "description": "Animate individual words or characters." },
+    { "name": "direction", "type": "\"up\" | \"down\"", "defaultValue": "\"up\"", "description": "Entry drift direction." },
+    { "name": "delay", "type": "number", "defaultValue": "90", "description": "Delay between units in milliseconds." },
+    { "name": "blurAmount", "type": "number", "defaultValue": "12", "description": "Starting Gaussian blur radius in pixels." },
+    { "name": "className", "type": "string", "defaultValue": "\"\"", "description": "Optional CSS classes for styling." }
+  ],
+  "usageTemplate": "import { BlurText } from '@/components/pixel-kit/BlurText';\n\nexport function Example() {\n  return (\n    <BlurText\n      text={{text}}\n      animateBy={{animateBy}}\n      direction={{direction}}\n      delay={{{delay}}}\n      blurAmount={{{blurAmount}}}\n      className=\"text-4xl font-semibold tracking-tight text-white\"\n    />\n  );\n}",
+  "promptNotes": "Transition CSS filter blur alongside opacity and transform using motion/react. Fall back to a pure opacity reveal under prefers-reduced-motion."
+}

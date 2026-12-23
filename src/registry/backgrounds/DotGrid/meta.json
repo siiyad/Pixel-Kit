@@ -1,0 +1,33 @@
+{
+  "name": "DotGrid",
+  "slug": "dot-grid",
+  "category": "backgrounds",
+  "title": "Dot Grid",
+  "description": "Precision interactive dot matrix that illuminates and scales smoothly near the cursor position.",
+  "dependencies": [],
+  "stageHint": "fill",
+  "featured": false,
+  "defaults": {
+    "baseColor": "#2c2444",
+    "activeColor": "#8b5cf6",
+    "gap": 28,
+    "dotSize": 2.4,
+    "proximity": 130
+  },
+  "controls": [
+    { "key": "baseColor", "label": "Resting Dot", "type": "color" },
+    { "key": "activeColor", "label": "Active Dot", "type": "color" },
+    { "key": "gap", "label": "Spacing", "type": "range", "min": 18, "max": 48, "step": 2, "unit": "px" },
+    { "key": "dotSize", "label": "Radius", "type": "range", "min": 1.2, "max": 4.5, "step": 0.2, "unit": "px" },
+    { "key": "proximity", "label": "Cursor Radius", "type": "range", "min": 60, "max": 240, "step": 10, "unit": "px" }
+  ],
+  "props": [
+    { "name": "baseColor", "type": "string", "defaultValue": "\"#2c2444\"", "description": "Default resting dot tint." },
+    { "name": "activeColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Color blended near pointer." },
+    { "name": "gap", "type": "number", "defaultValue": "28", "description": "Grid cell size in pixels." },
+    { "name": "dotSize", "type": "number", "defaultValue": "2.4", "description": "Base dot radius in pixels." },
+    { "name": "proximity", "type": "number", "defaultValue": "130", "description": "Influence distance in pixels." }
+  ],
+  "usageTemplate": "import { DotGrid } from '@/components/pixel-kit/DotGrid';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[420px] w-full overflow-hidden rounded-3xl\">\n      <DotGrid baseColor={{baseColor}} activeColor={{activeColor}} gap={{{gap}}} dotSize={{{dotSize}}} proximity={{{proximity}}} />\n    </div>\n  );\n}",
+  "promptNotes": "Single canvas pass using pointer proximity interpolation for crisp high-DPI scaling."
+}

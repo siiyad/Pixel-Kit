@@ -1,0 +1,9 @@
+.pk-blur-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.pk-blur-unit {
+  display: inline-block;
+  will-change: transform, filter, opacity;
+}

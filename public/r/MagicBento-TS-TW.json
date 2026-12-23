@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "MagicBento-TS-TW",
+  "type": "registry:component",
+  "title": "Magic Bento (TS-TW)",
+  "description": "Responsive dark-glass bento grid featuring shared pointer-tracked border luminescence and subtle surface spotlight.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/MagicBento.tsx",
+      "content": "'use client';\n\nimport { useRef, useState, type MouseEvent } from 'react';\n\nexport interface BentoItem {\n  title: string;\n  description: string;\n  label?: string;\n}\n\nexport interface MagicBentoProps {\n  items?: BentoItem[];\n  glowColor?: string;\n  spotlightRadius?: number;\n  columns?: number;\n  className?: string;\n}\n\nconst DEFAULT_ITEMS: BentoItem[] = [\n  { label: 'Registry', title: '4-Variant Output', description: 'Every component ships in JS/TS and CSS/Tailwind from one source.' },\n  { label: 'Performance', title: 'Static First', description: 'Zero runtime database calls and instant edge delivery.' },\n  { label: 'Motion', title: 'Reduced-Motion Safe', description: 'Automatic opacity fallbacks honoring system preferences.' },\n  { label: 'Agents', title: 'MCP & llms.txt', description: 'Machine-readable registry manifests for coding assistants.' },\n];\n\nexport function MagicBento({\n  items = DEFAULT_ITEMS,\n  glowColor = '#8b5cf6',\n  spotlightRadius = 260,\n  columns = 2,\n  className = '',\n}: MagicBentoProps) {\n  const gridRef = useRef<HTMLDivElement | null>(null);\n  const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);\n\n  const handleMove = (event: MouseEvent<HTMLDivElement>) => {\n    const rect = gridRef.current?.getBoundingClientRect();\n    if (!rect) return;\n    setCursor({ x: event.clientX - rect.left, y: event.clientY - rect.top });\n  };\n\n  return (\n    <div\n      ref={gridRef}\n      onMouseMove={handleMove}\n      onMouseLeave={() => setCursor(null)}\n      className={`grid w-full max-w-2xl gap-3.5 ${className}`}\n      style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}\n    >\n      {items.map((item) => (\n        <article\n          key={item.title}\n          className=\"relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d0919]/85 p-5 backdrop-blur-xl transition-colors hover:border-white/20\"\n        >\n          {cursor && (\n            <div\n              aria-hidden=\"true\"\n              className=\"pointer-events-none absolute inset-0\"\n              style={{\n                background: `radial-gradient(${spotlightRadius}px circle at ${cursor.x}px ${cursor.y}px, ${glowColor}2e, transparent 70%)`,\n              }}\n            />\n          )}\n          <div className=\"relative z-10\">\n            {item.label ? <div className=\"mb-2 font-mono text-[11px] text-[#b794ff]\">{item.label}</div> : null}\n            <h3 className=\"text-base font-semibold tracking-tight text-white\">{item.title}</h3>\n            <p className=\"mt-1.5 text-sm leading-relaxed text-[#a19cb8]\">{item.description}</p>\n          </div>\n        </article>\n      ))}\n    </div>\n  );\n}\n\nexport default MagicBento;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/MagicBento.tsx"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "magic-bento",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/magic-bento"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ElasticToggle-TS-TW",
+  "type": "registry:component",
+  "title": "Elastic Toggle (TS-TW)",
+  "description": "Accessible spring-driven switch with subtle thumb stretch on press and crisp state contrast.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/ElasticToggle.tsx",
+      "content": "'use client';\n\nimport { motion } from 'motion/react';\nimport { useState } from 'react';\n\nexport interface ElasticToggleProps {\n  label?: string;\n  defaultChecked?: boolean;\n  accentColor?: string;\n  onChange?: (checked: boolean) => void;\n  className?: string;\n}\n\nexport function ElasticToggle({\n  label = 'Hardware shaders',\n  defaultChecked = true,\n  accentColor = '#8b5cf6',\n  onChange,\n  className = '',\n}: ElasticToggleProps) {\n  const [checked, setChecked] = useState(defaultChecked);\n\n  const toggle = () => {\n    const next = !checked;\n    setChecked(next);\n    onChange?.(next);\n  };\n\n  return (\n    <label className={`inline-flex cursor-pointer select-none items-center gap-3.5 ${className}`}>\n      <button\n        type=\"button\"\n        role=\"switch\"\n        aria-checked={checked}\n        onClick={toggle}\n        className=\"relative flex h-8 w-14 items-center rounded-full border border-white/15 p-1 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b5cf6]\"\n        style={{\n          backgroundColor: checked ? accentColor : 'rgba(255,255,255,0.1)',\n          justifyContent: checked ? 'flex-end' : 'flex-start',\n        }}\n      >\n        <motion.span\n          layout\n          whileTap={{ width: 28 }}\n          transition={{ type: 'spring', stiffness: 520, damping: 28 }}\n          className=\"block h-6 w-6 rounded-full bg-white shadow-md\"\n        />\n      </button>\n      {label ? <span className=\"text-sm font-medium text-white\">{label}</span> : null}\n    </label>\n  );\n}\n\nexport default ElasticToggle;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/ElasticToggle.tsx"
+    }
+  ],
+  "meta": {
+    "category": "micro",
+    "slug": "elastic-toggle",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/micro/elastic-toggle"
+  }
+}

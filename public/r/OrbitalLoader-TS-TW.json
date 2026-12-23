@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "OrbitalLoader-TS-TW",
+  "type": "registry:component",
+  "title": "Orbital Loader (TS-TW)",
+  "description": "Counter-rotating concentric ring indicator rendered purely with lightweight CSS transforms.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/OrbitalLoader.tsx",
+      "content": "'use client';\n\nexport interface OrbitalLoaderProps {\n  size?: number;\n  speed?: number;\n  color?: string;\n  label?: string;\n  className?: string;\n}\n\nexport function OrbitalLoader({\n  size = 52,\n  speed = 1.1,\n  color = '#8b5cf6',\n  label = 'Compiling shaders',\n  className = '',\n}: OrbitalLoaderProps) {\n  return (\n    <div role=\"status\" aria-live=\"polite\" className={`inline-flex flex-col items-center gap-3 ${className}`}>\n      <div className=\"relative\" style={{ width: size, height: size }}>\n        <span\n          className=\"absolute inset-0 rounded-full border-2 border-white/10\"\n          style={{\n            borderTopColor: color,\n            animation: `pk-orbital-spin ${speed}s linear infinite`,\n          }}\n        />\n        <span\n          className=\"absolute inset-[18%] rounded-full border-2 border-white/10\"\n          style={{\n            borderBottomColor: color,\n            opacity: 0.72,\n            animation: `pk-orbital-spin ${(speed * 1.45).toFixed(2)}s linear infinite reverse`,\n          }}\n        />\n        <span\n          className=\"absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full\"\n          style={{ backgroundColor: color }}\n        />\n      </div>\n      {label ? <span className=\"text-xs font-mono text-[#a19cb8]\">{label}</span> : null}\n    </div>\n  );\n}\n\nexport default OrbitalLoader;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/OrbitalLoader.tsx"
+    }
+  ],
+  "meta": {
+    "category": "micro",
+    "slug": "orbital-loader",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/micro/orbital-loader"
+  }
+}

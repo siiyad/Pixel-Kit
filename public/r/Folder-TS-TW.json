@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Folder-TS-TW",
+  "type": "registry:component",
+  "title": "Folder (TS-TW)",
+  "description": "Interactive 3D glass folder that fans three inner document sheets open on click or keyboard activation.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/Folder.tsx",
+      "content": "'use client';\n\nimport { motion } from 'motion/react';\nimport { useState } from 'react';\n\nexport interface FolderProps {\n  color?: string;\n  size?: number;\n  label?: string;\n  className?: string;\n}\n\nconst SHEETS = [\n  { title: 'TS-TW.tsx', x: -38, y: -36, r: -14 },\n  { title: 'TS-CSS.tsx', x: 0, y: -48, r: 0 },\n  { title: 'meta.json', x: 38, y: -34, r: 14 },\n];\n\nexport function Folder({ color = '#6d3dff', size = 1.15, label = 'Registry', className = '' }: FolderProps) {\n  const [open, setOpen] = useState(false);\n\n  return (\n    <div style={{ transform: `scale(${size})` }} className={`inline-flex items-center justify-center p-10 ${className}`}>\n      <button\n        type=\"button\"\n        aria-expanded={open}\n        aria-label={`${label} folder`}\n        onClick={() => setOpen((v) => !v)}\n        className=\"relative h-24 w-32 cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8b5cf6]\"\n      >\n        {/* Back tab */}\n        <span\n          className=\"absolute -top-2.5 left-0 h-5 w-12 rounded-t-lg border border-white/15\"\n          style={{ backgroundColor: color, filter: 'brightness(0.75)' }}\n        />\n        <span\n          className=\"absolute inset-0 rounded-xl rounded-tl-none border border-white/15 shadow-xl\"\n          style={{ backgroundColor: color, filter: 'brightness(0.72)' }}\n        />\n        {/* Inner fanned sheets */}\n        {SHEETS.map((sheet, idx) => (\n          <motion.span\n            key={sheet.title}\n            animate={{\n              x: open ? sheet.x : 0,\n              y: open ? sheet.y : -4 - idx * 2,\n              rotate: open ? sheet.r : 0,\n              scale: open ? 1 : 0.92,\n            }}\n            transition={{ type: 'spring', stiffness: 300, damping: 22 }}\n            className=\"absolute left-3 right-3 top-2 flex h-16 flex-col justify-between rounded-lg border border-white/20 bg-[#f6f4ff] p-2 text-[9px] font-mono font-semibold text-[#160f2d] shadow-md\"\n            style={{ zIndex: 10 + idx }}\n          >\n            <span className=\"h-1 w-8 rounded-full bg-[#8b5cf6]/60\" />\n            <span>{sheet.title}</span>\n          </motion.span>\n        ))}\n        {/* Front glass flap */}\n        <motion.span\n          animate={{ rotateX: open ? -26 : 0 }}\n          transition={{ type: 'spring', stiffness: 280, damping: 22 }}\n          style={{ transformOrigin: 'bottom center', background: `linear-gradient(155deg, ${color}, #1b1038)` }}\n          className=\"absolute inset-x-0 bottom-0 z-30 flex h-[72px] items-end rounded-xl border border-white/25 p-3 shadow-2xl\"\n        >\n          <span className=\"font-mono text-[10px] font-semibold tracking-wide text-white/90\">{label}</span>\n        </motion.span>\n      </button>\n    </div>\n  );\n}\n\nexport default Folder;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Folder.tsx"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "folder",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/folder"
+  }
+}

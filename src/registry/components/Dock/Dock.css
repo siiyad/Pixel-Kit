@@ -1,0 +1,45 @@
+.pk-dock {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.625rem;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(12, 8, 24, 0.8);
+  padding: 0.625rem 0.875rem;
+  backdrop-filter: blur(20px);
+}
+
+.pk-dock-item {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.9);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.pk-dock-item:hover {
+  border-color: rgba(139, 92, 246, 0.6);
+  background: rgba(139, 92, 246, 0.22);
+  color: #ffffff;
+}
+
+.pk-dock-tip {
+  pointer-events: none;
+  position: absolute;
+  top: -2.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(11, 7, 22, 0.96);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: #ffffff;
+}

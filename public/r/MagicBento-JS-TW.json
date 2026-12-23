@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "MagicBento-JS-TW",
+  "type": "registry:component",
+  "title": "Magic Bento (JS-TW)",
+  "description": "Responsive dark-glass bento grid featuring shared pointer-tracked border luminescence and subtle surface spotlight.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/MagicBento.jsx",
+      "content": "'use client';\n\nimport { useRef, useState } from 'react';\n\nconst DEFAULT_ITEMS = [\n  { label: 'Registry', title: '4-Variant Output', description: 'Every component ships in JS/TS and CSS/Tailwind from one source.' },\n  { label: 'Performance', title: 'Static First', description: 'Zero runtime database calls and instant edge delivery.' },\n  { label: 'Motion', title: 'Reduced-Motion Safe', description: 'Automatic opacity fallbacks honoring system preferences.' },\n  { label: 'Agents', title: 'MCP & llms.txt', description: 'Machine-readable registry manifests for coding assistants.' },\n];\n\nexport function MagicBento({ items = DEFAULT_ITEMS, glowColor = '#8b5cf6', spotlightRadius = 260, columns = 2, className = '' }) {\n  const gridRef = useRef(null);\n  const [cursor, setCursor] = useState(null);\n\n  const handleMove = (event) => {\n    const rect = gridRef.current?.getBoundingClientRect();\n    if (!rect) return;\n    setCursor({ x: event.clientX - rect.left, y: event.clientY - rect.top });\n  };\n\n  return (\n    <div\n      ref={gridRef}\n      onMouseMove={handleMove}\n      onMouseLeave={() => setCursor(null)}\n      className={`grid w-full max-w-2xl gap-3.5 ${className}`}\n      style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}\n    >\n      {items.map((item) => (\n        <article key={item.title} className=\"relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d0919]/85 p-5 backdrop-blur-xl\">\n          {cursor && (\n            <div\n              aria-hidden=\"true\"\n              className=\"pointer-events-none absolute inset-0\"\n              style={{ background: `radial-gradient(${spotlightRadius}px circle at ${cursor.x}px ${cursor.y}px, ${glowColor}2e, transparent 70%)` }}\n            />\n          )}\n          <div className=\"relative z-10\">\n            {item.label ? <div className=\"mb-2 font-mono text-[11px] text-[#b794ff]\">{item.label}</div> : null}\n            <h3 className=\"text-base font-semibold text-white\">{item.title}</h3>\n            <p className=\"mt-1.5 text-sm text-[#a19cb8]\">{item.description}</p>\n          </div>\n        </article>\n      ))}\n    </div>\n  );\n}\n\nexport default MagicBento;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/MagicBento.jsx"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "magic-bento",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/magic-bento"
+  }
+}

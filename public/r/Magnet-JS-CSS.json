@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Magnet-JS-CSS",
+  "type": "registry:component",
+  "title": "Magnet (JS-CSS)",
+  "description": "Pulls any wrapped element toward the pointer within a configurable proximity radius, snapping back smoothly.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/Magnet.jsx",
+      "content": "'use client';\n\nimport { useEffect, useRef, useState } from 'react';\nimport './Magnet.css';\n\nexport function Magnet({\n  children,\n  padding = 72,\n  strength = 3,\n  disabled = false,\n  className = '',\n}) {\n  const wrapperRef = useRef(null);\n  const [active, setActive] = useState(false);\n  const [offset, setOffset] = useState({ x: 0, y: 0 });\n\n  useEffect(() => {\n    if (disabled || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {\n      setActive(false);\n      setOffset({ x: 0, y: 0 });\n      return;\n    }\n\n    const handleMove = (event) => {\n      const el = wrapperRef.current;\n      if (!el) return;\n      const rect = el.getBoundingClientRect();\n      const dx = event.clientX - (rect.left + rect.width / 2);\n      const dy = event.clientY - (rect.top + rect.height / 2);\n\n      if (Math.abs(dx) < rect.width / 2 + padding && Math.abs(dy) < rect.height / 2 + padding) {\n        setActive(true);\n        setOffset({ x: dx / strength, y: dy / strength });\n      } else {\n        setActive(false);\n        setOffset({ x: 0, y: 0 });\n      }\n    };\n\n    window.addEventListener('mousemove', handleMove);\n    return () => window.removeEventListener('mousemove', handleMove);\n  }, [padding, strength, disabled]);\n\n  return (\n    <div ref={wrapperRef} className={`pk-magnet ${className}`.trim()}>\n      <div\n        className={`pk-magnet-inner ${active ? 'is-active' : ''}`}\n        style={{ transform: `translate3d(${offset.x.toFixed(1)}px, ${offset.y.toFixed(1)}px, 0)` }}\n      >\n        {children ?? (\n          <button type=\"button\" className=\"pk-magnet-default\">\n            Move cursor close\n          </button>\n        )}\n      </div>\n    </div>\n  );\n}\n\nexport default Magnet;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Magnet.jsx"
+    },
+    {
+      "path": "components/pixel-kit/Magnet.css",
+      "content": ".pk-magnet {\n  display: inline-block;\n}\n\n.pk-magnet-inner {\n  will-change: transform;\n  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.pk-magnet-inner.is-active {\n  transition: transform 140ms ease-out;\n}\n\n.pk-magnet-default {\n  border-radius: 9999px;\n  border: 1px solid rgba(255, 255, 255, 0.15);\n  background: #ffffff;\n  color: #060010;\n  font-size: 0.875rem;\n  font-weight: 600;\n  padding: 0.75rem 1.5rem;\n  cursor: pointer;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Magnet.css"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "magnet",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/magnet"
+  }
+}

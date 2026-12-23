@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Magnet-TS-TW",
+  "type": "registry:component",
+  "title": "Magnet (TS-TW)",
+  "description": "Pulls any wrapped element toward the pointer within a configurable proximity radius, snapping back smoothly.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/Magnet.tsx",
+      "content": "'use client';\n\nimport { useEffect, useRef, useState, type ReactNode } from 'react';\n\nexport interface MagnetProps {\n  children?: ReactNode;\n  padding?: number;\n  strength?: number;\n  disabled?: boolean;\n  className?: string;\n}\n\nexport function Magnet({\n  children,\n  padding = 72,\n  strength = 3,\n  disabled = false,\n  className = '',\n}: MagnetProps) {\n  const wrapperRef = useRef<HTMLDivElement | null>(null);\n  const [active, setActive] = useState(false);\n  const [offset, setOffset] = useState({ x: 0, y: 0 });\n\n  useEffect(() => {\n    if (disabled) return;\n\n    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n    if (prefersReduced) return;\n\n    const handleMove = (event: MouseEvent) => {\n      const el = wrapperRef.current;\n      if (!el) return;\n      const rect = el.getBoundingClientRect();\n      const cx = rect.left + rect.width / 2;\n      const cy = rect.top + rect.height / 2;\n      const dx = event.clientX - cx;\n      const dy = event.clientY - cy;\n\n      if (Math.abs(dx) < rect.width / 2 + padding && Math.abs(dy) < rect.height / 2 + padding) {\n        setActive(true);\n        setOffset({ x: dx / strength, y: dy / strength });\n      } else {\n        setActive(false);\n        setOffset({ x: 0, y: 0 });\n      }\n    };\n\n    const handleLeave = () => {\n      setActive(false);\n      setOffset({ x: 0, y: 0 });\n    };\n\n    window.addEventListener('mousemove', handleMove);\n    window.addEventListener('mouseleave', handleLeave);\n    return () => {\n      window.removeEventListener('mousemove', handleMove);\n      window.removeEventListener('mouseleave', handleLeave);\n    };\n  }, [padding, strength, disabled]);\n\n  const tx = disabled ? 0 : offset.x;\n  const ty = disabled ? 0 : offset.y;\n  const isEngaged = disabled ? false : active;\n\n  return (\n    <div ref={wrapperRef} className={`inline-block ${className}`}>\n      <div\n        className=\"will-change-transform\"\n        style={{\n          transform: `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`,\n          transition: isEngaged ? 'transform 140ms ease-out' : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',\n        }}\n      >\n        {children ?? (\n          <button\n            type=\"button\"\n            className=\"rounded-full border border-white/15 bg-white px-6 py-3 text-sm font-semibold text-[#060010] shadow-lg transition hover:bg-[#efeaff]\"\n          >\n            Move cursor close\n          </button>\n        )}\n      </div>\n    </div>\n  );\n}\n\nexport default Magnet;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Magnet.tsx"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "magnet",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/magnet"
+  }
+}

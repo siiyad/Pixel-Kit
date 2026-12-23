@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "MagicBento-JS-CSS",
+  "type": "registry:component",
+  "title": "Magic Bento (JS-CSS)",
+  "description": "Responsive dark-glass bento grid featuring shared pointer-tracked border luminescence and subtle surface spotlight.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/MagicBento.jsx",
+      "content": "'use client';\n\nimport { useRef, useState } from 'react';\nimport './MagicBento.css';\n\nconst DEFAULT_ITEMS = [\n  { label: 'Registry', title: '4-Variant Output', description: 'Every component ships in JS/TS and CSS/Tailwind from one source.' },\n  { label: 'Performance', title: 'Static First', description: 'Zero runtime database calls and instant edge delivery.' },\n  { label: 'Motion', title: 'Reduced-Motion Safe', description: 'Automatic opacity fallbacks honoring system preferences.' },\n  { label: 'Agents', title: 'MCP & llms.txt', description: 'Machine-readable registry manifests for coding assistants.' },\n];\n\nexport function MagicBento({ items = DEFAULT_ITEMS, glowColor = '#8b5cf6', spotlightRadius = 260, columns = 2, className = '' }) {\n  const gridRef = useRef(null);\n  const [cursor, setCursor] = useState(null);\n\n  const handleMove = (event) => {\n    const rect = gridRef.current?.getBoundingClientRect();\n    if (!rect) return;\n    setCursor({ x: event.clientX - rect.left, y: event.clientY - rect.top });\n  };\n\n  return (\n    <div\n      ref={gridRef}\n      onMouseMove={handleMove}\n      onMouseLeave={() => setCursor(null)}\n      className={`pk-bento-grid ${className}`.trim()}\n      style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}\n    >\n      {items.map((item) => (\n        <article key={item.title} className=\"pk-bento-tile\">\n          {cursor && (\n            <div\n              aria-hidden=\"true\"\n              className=\"pk-bento-glow\"\n              style={{ background: `radial-gradient(${spotlightRadius}px circle at ${cursor.x}px ${cursor.y}px, ${glowColor}2e, transparent 70%)` }}\n            />\n          )}\n          <div className=\"pk-bento-body\">\n            {item.label ? <div className=\"pk-bento-label\">{item.label}</div> : null}\n            <h3 className=\"pk-bento-title\">{item.title}</h3>\n            <p className=\"pk-bento-desc\">{item.description}</p>\n          </div>\n        </article>\n      ))}\n    </div>\n  );\n}\n\nexport default MagicBento;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/MagicBento.jsx"
+    },
+    {
+      "path": "components/pixel-kit/MagicBento.css",
+      "content": ".pk-bento-grid {\n  display: grid;\n  width: 100%;\n  max-width: 42rem;\n  gap: 0.875rem;\n}\n\n.pk-bento-tile {\n  position: relative;\n  overflow: hidden;\n  border-radius: 16px;\n  border: 1px solid rgba(255, 255, 255, 0.1);\n  background: rgba(13, 9, 25, 0.85);\n  padding: 1.25rem;\n  backdrop-filter: blur(18px);\n}\n\n.pk-bento-glow {\n  pointer-events: none;\n  position: absolute;\n  inset: 0;\n}\n\n.pk-bento-body {\n  position: relative;\n  z-index: 1;\n}\n\n.pk-bento-label {\n  margin-bottom: 0.5rem;\n  font-family: ui-monospace, monospace;\n  font-size: 0.6875rem;\n  color: #b794ff;\n}\n\n.pk-bento-title {\n  margin: 0;\n  font-size: 1rem;\n  font-weight: 600;\n  color: #ffffff;\n}\n\n.pk-bento-desc {\n  margin: 0.375rem 0 0;\n  font-size: 0.875rem;\n  color: #a19cb8;\n  line-height: 1.5;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/MagicBento.css"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "magic-bento",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/magic-bento"
+  }
+}

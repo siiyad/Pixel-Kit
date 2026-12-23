@@ -1,0 +1,32 @@
+{
+  "name": "RotatingText",
+  "slug": "rotating-text",
+  "category": "text-animations",
+  "title": "Rotating Text",
+  "description": "Cycles a list of phrases inside a smooth spring-masked slot with zero layout jumping.",
+  "dependencies": ["motion"],
+  "stageHint": "light-safe",
+  "previewText": "Interfaces that move",
+  "featured": false,
+  "defaults": {
+    "prefix": "Build",
+    "interval": 2400,
+    "accentColor": "#8b5cf6",
+    "pauseOnHover": true
+  },
+  "controls": [
+    { "key": "prefix", "label": "Lead Copy", "type": "text" },
+    { "key": "interval", "label": "Cycle Interval", "type": "range", "min": 1000, "max": 5000, "step": 200, "unit": "ms" },
+    { "key": "accentColor", "label": "Pill Accent", "type": "color" },
+    { "key": "pauseOnHover", "label": "Pause on Hover", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "texts", "type": "string[]", "defaultValue": "[\"interfaces\", \"shaders\", \"systems\", \"experiences\"]", "description": "Ordered phrases to rotate through." },
+    { "name": "prefix", "type": "string", "defaultValue": "\"Build\"", "description": "Optional static lead word." },
+    { "name": "interval", "type": "number", "defaultValue": "2400", "description": "Time between transitions in milliseconds." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Background tint applied to the animated pill." },
+    { "name": "pauseOnHover", "type": "boolean", "defaultValue": "true", "description": "Pause rotation while pointer hovers the component." }
+  ],
+  "usageTemplate": "import { RotatingText } from '@/components/pixel-kit/RotatingText';\n\nexport function Example() {\n  return (\n    <RotatingText\n      prefix={{prefix}}\n      texts={['interfaces', 'shaders', 'systems', 'experiences']}\n      interval={{{interval}}}\n      accentColor={{accentColor}}\n      pauseOnHover={{{pauseOnHover}}}\n    />\n  );\n}",
+  "promptNotes": "Uses AnimatePresence mode='wait' inside an overflow-hidden inline-flex pill container so vertical slides never disturb surrounding text baseline."
+}

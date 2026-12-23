@@ -1,0 +1,18 @@
+.pk-split-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.pk-split-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  vertical-align: bottom;
+}
+
+.pk-split-unit {
+  display: inline-block;
+  will-change: transform, opacity;
+}

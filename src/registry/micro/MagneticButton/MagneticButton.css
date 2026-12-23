@@ -1,0 +1,29 @@
+.pk-mag-btn {
+  cursor: pointer;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.pk-mag-btn--primary {
+  background: #ffffff;
+  color: #060010;
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.pk-mag-btn--violet {
+  background: #7c3aed;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.pk-mag-btn--glass {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
+}

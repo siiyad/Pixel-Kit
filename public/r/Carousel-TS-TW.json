@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Carousel-TS-TW",
+  "type": "registry:component",
+  "title": "Carousel (TS-TW)",
+  "description": "Keyboard-accessible spring slide carousel with smooth directional transitions, dot pagination, and optional autoplay.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/Carousel.tsx",
+      "content": "'use client';\n\nimport { ChevronLeft, ChevronRight } from 'lucide-react';\nimport { AnimatePresence, motion } from 'motion/react';\nimport { useCallback, useEffect, useState } from 'react';\n\nexport interface CarouselSlide {\n  tag: string;\n  title: string;\n  description: string;\n}\n\nexport interface CarouselProps {\n  slides?: CarouselSlide[];\n  autoplay?: boolean;\n  interval?: number;\n  loop?: boolean;\n  className?: string;\n}\n\nconst DEFAULT_SLIDES: CarouselSlide[] = [\n  { tag: '01 / Shaders', title: 'GPU-tuned canvas backdrops', description: 'Aurora, Silk, Iridescence, and LightRays engineered for dark-glass interfaces.' },\n  { tag: '02 / Registry', title: 'Single source of truth', description: 'Every component builds cleanly into JS/TS and CSS/Tailwind shadcn registry JSON.' },\n  { tag: '03 / Studio', title: 'Browser-native creator tools', description: 'Tune backgrounds live or stage 3D device mockups without uploading to any server.' },\n];\n\nexport function Carousel({\n  slides = DEFAULT_SLIDES,\n  autoplay = false,\n  interval = 3600,\n  loop = true,\n  className = '',\n}: CarouselProps) {\n  const [[index, direction], setPage] = useState<[number, number]>([0, 0]);\n  const count = slides.length;\n\n  const go = useCallback(\n    (delta: number) => {\n      setPage(([curr]) => {\n        const next = curr + delta;\n        if (next < 0) return [loop ? count - 1 : 0, delta];\n        if (next >= count) return [loop ? 0 : count - 1, delta];\n        return [next, delta];\n      });\n    },\n    [count, loop]\n  );\n\n  useEffect(() => {\n    if (!autoplay || count < 2) return;\n    const id = window.setInterval(() => go(1), interval);\n    return () => window.clearInterval(id);\n  }, [autoplay, interval, count, go]);\n\n  const current = slides[index];\n\n  return (\n    <div className={`w-full max-w-md rounded-2xl border border-white/10 bg-[#0d0919]/85 p-6 backdrop-blur-xl ${className}`}>\n      <div className=\"relative min-h-[132px] overflow-hidden\">\n        <AnimatePresence mode=\"wait\" initial={false} custom={direction}>\n          <motion.div\n            key={index}\n            initial={{ opacity: 0, x: direction >= 0 ? 36 : -36 }}\n            animate={{ opacity: 1, x: 0 }}\n            exit={{ opacity: 0, x: direction >= 0 ? -36 : 36 }}\n            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}\n            className=\"space-y-2\"\n          >\n            <div className=\"font-mono text-xs text-[#b794ff]\">{current.tag}</div>\n            <h3 className=\"text-xl font-semibold tracking-tight text-white\">{current.title}</h3>\n            <p className=\"text-sm leading-relaxed text-[#a19cb8]\">{current.description}</p>\n          </motion.div>\n        </AnimatePresence>\n      </div>\n      <div className=\"mt-5 flex items-center justify-between border-t border-white/10 pt-4\">\n        <div className=\"flex items-center gap-1.5\" role=\"tablist\" aria-label=\"Slide selector\">\n          {slides.map((s, i) => (\n            <button\n              key={s.title}\n              type=\"button\"\n              role=\"tab\"\n              aria-selected={i === index}\n              aria-label={`Slide ${i + 1}`}\n              onClick={() => setPage([i, i > index ? 1 : -1])}\n              className={`h-1.5 cursor-pointer rounded-full transition-all ${i === index ? 'w-6 bg-[#8b5cf6]' : 'w-1.5 bg-white/25 hover:bg-white/45'}`}\n            />\n          ))}\n        </div>\n        <div className=\"flex items-center gap-1.5\">\n          <button\n            type=\"button\"\n            onClick={() => go(-1)}\n            aria-label=\"Previous slide\"\n            className=\"flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-white hover:bg-white/[0.1]\"\n          >\n            <ChevronLeft className=\"h-4 w-4\" />\n          </button>\n          <button\n            type=\"button\"\n            onClick={() => go(1)}\n            aria-label=\"Next slide\"\n            className=\"flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-white hover:bg-white/[0.1]\"\n          >\n            <ChevronRight className=\"h-4 w-4\" />\n          </button>\n        </div>\n      </div>\n    </div>\n  );\n}\n\nexport default Carousel;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Carousel.tsx"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "carousel",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/carousel"
+  }
+}

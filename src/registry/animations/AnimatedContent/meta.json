@@ -1,0 +1,34 @@
+{
+  "name": "AnimatedContent",
+  "slug": "animated-content",
+  "category": "animations",
+  "title": "Animated Content",
+  "description": "Directional spring entrance wrapper for sections, cards, and callouts with configurable distance and scale.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "direction": "vertical",
+    "distance": 42,
+    "duration": 0.6,
+    "initialScale": 0.96,
+    "reverse": false
+  },
+  "controls": [
+    { "key": "direction", "label": "Axis", "type": "select", "options": ["vertical", "horizontal"] },
+    { "key": "distance", "label": "Distance", "type": "range", "min": 12, "max": 96, "step": 4, "unit": "px" },
+    { "key": "duration", "label": "Duration", "type": "range", "min": 0.25, "max": 1.4, "step": 0.05, "unit": "s" },
+    { "key": "initialScale", "label": "Start Scale", "type": "range", "min": 0.85, "max": 1, "step": 0.01 },
+    { "key": "reverse", "label": "Reverse Direction", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "children", "type": "React.ReactNode", "defaultValue": "—", "description": "Content to animate into view." },
+    { "name": "direction", "type": "\"vertical\" | \"horizontal\"", "defaultValue": "\"vertical\"", "description": "Entrance axis." },
+    { "name": "distance", "type": "number", "defaultValue": "42", "description": "Starting offset distance in pixels." },
+    { "name": "duration", "type": "number", "defaultValue": "0.6", "description": "Animation duration in seconds." },
+    { "name": "initialScale", "type": "number", "defaultValue": "0.96", "description": "Starting scale factor." },
+    { "name": "reverse", "type": "boolean", "defaultValue": "false", "description": "Flip entrance sign along the selected axis." }
+  ],
+  "usageTemplate": "import { AnimatedContent } from '@/components/pixel-kit/AnimatedContent';\n\nexport function Example() {\n  return (\n    <AnimatedContent\n      direction={{direction}}\n      distance={{{distance}}}\n      duration={{{duration}}}\n      initialScale={{{initialScale}}}\n      reverse={{{reverse}}}\n    >\n      <div className=\"rounded-2xl border border-white/10 bg-white/5 p-6 text-white\">\n        Animated module ready for scroll or mount triggers.\n      </div>\n    </AnimatedContent>\n  );\n}",
+  "promptNotes": "Uses motion.div with transform and opacity only, plus reduced-motion fallback."
+}

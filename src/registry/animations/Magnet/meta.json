@@ -1,0 +1,28 @@
+{
+  "name": "Magnet",
+  "slug": "magnet",
+  "category": "animations",
+  "title": "Magnet",
+  "description": "Pulls any wrapped element toward the pointer within a configurable proximity radius, snapping back smoothly.",
+  "dependencies": [],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "padding": 72,
+    "strength": 3,
+    "disabled": false
+  },
+  "controls": [
+    { "key": "padding", "label": "Capture Padding", "type": "range", "min": 24, "max": 160, "step": 8, "unit": "px" },
+    { "key": "strength", "label": "Pull Damping", "type": "range", "min": 1.5, "max": 8, "step": 0.5 },
+    { "key": "disabled", "label": "Disable Magnet", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "children", "type": "React.ReactNode", "defaultValue": "—", "description": "Interactive node drawn toward the pointer." },
+    { "name": "padding", "type": "number", "defaultValue": "72", "description": "Extra invisible capture zone around the element in pixels." },
+    { "name": "strength", "type": "number", "defaultValue": "3", "description": "Divisor controlling displacement magnitude (higher = gentler)." },
+    { "name": "disabled", "type": "boolean", "defaultValue": "false", "description": "Disable pointer attraction." }
+  ],
+  "usageTemplate": "import { Magnet } from '@/components/pixel-kit/Magnet';\n\nexport function Example() {\n  return (\n    <Magnet padding={{{padding}}} strength={{{strength}}} disabled={{{disabled}}}>\n      <button className=\"rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#060010]\">\n        Hover near me\n      </button>\n    </Magnet>\n  );\n}",
+  "promptNotes": "Tracks pointer position inside a padded bounding box via requestAnimationFrame-friendly transform translate3d and resets smoothly on mouse leave or blur."
+}

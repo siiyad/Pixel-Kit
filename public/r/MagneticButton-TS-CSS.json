@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "MagneticButton-TS-CSS",
+  "type": "registry:component",
+  "title": "Magnetic Button (TS-CSS)",
+  "description": "Primary pill button with spring-damped pointer drift and crisp pressed-state feedback.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/MagneticButton.tsx",
+      "content": "'use client';\n\nimport { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';\nimport type { MouseEvent } from 'react';\nimport './MagneticButton.css';\n\nexport interface MagneticButtonProps {\n  label?: string;\n  strength?: number;\n  variant?: 'primary' | 'violet' | 'glass';\n  onClick?: () => void;\n  className?: string;\n}\n\nexport function MagneticButton({\n  label = 'Launch Studio',\n  strength = 0.28,\n  variant = 'primary',\n  onClick,\n  className = '',\n}: MagneticButtonProps) {\n  const prefersReduced = useReducedMotion();\n  const x = useMotionValue(0);\n  const y = useMotionValue(0);\n  const sx = useSpring(x, { stiffness: 260, damping: 18, mass: 0.4 });\n  const sy = useSpring(y, { stiffness: 260, damping: 18, mass: 0.4 });\n\n  const handleMove = (event: MouseEvent<HTMLButtonElement>) => {\n    if (prefersReduced) return;\n    const rect = event.currentTarget.getBoundingClientRect();\n    x.set((event.clientX - (rect.left + rect.width / 2)) * strength);\n    y.set((event.clientY - (rect.top + rect.height / 2)) * strength);\n  };\n\n  return (\n    <motion.button\n      type=\"button\"\n      onClick={onClick}\n      onMouseMove={handleMove}\n      onMouseLeave={() => {\n        x.set(0);\n        y.set(0);\n      }}\n      whileTap={prefersReduced ? undefined : { scale: 0.96 }}\n      style={{ x: sx, y: sy }}\n      className={`pk-mag-btn pk-mag-btn--${variant} ${className}`.trim()}\n    >\n      {label}\n    </motion.button>\n  );\n}\n\nexport default MagneticButton;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/MagneticButton.tsx"
+    },
+    {
+      "path": "components/pixel-kit/MagneticButton.css",
+      "content": ".pk-mag-btn {\n  cursor: pointer;\n  border-radius: 9999px;\n  border: 1px solid transparent;\n  padding: 0.75rem 1.5rem;\n  font-size: 0.875rem;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  transition: background-color 160ms ease, border-color 160ms ease;\n}\n\n.pk-mag-btn--primary {\n  background: #ffffff;\n  color: #060010;\n  border-color: rgba(255, 255, 255, 0.9);\n}\n\n.pk-mag-btn--violet {\n  background: #7c3aed;\n  color: #ffffff;\n  border-color: rgba(255, 255, 255, 0.2);\n}\n\n.pk-mag-btn--glass {\n  background: rgba(255, 255, 255, 0.06);\n  color: #ffffff;\n  border-color: rgba(255, 255, 255, 0.2);\n  backdrop-filter: blur(20px);\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/MagneticButton.css"
+    }
+  ],
+  "meta": {
+    "category": "micro",
+    "slug": "magnetic-button",
+    "flavor": "TS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/micro/magnetic-button"
+  }
+}

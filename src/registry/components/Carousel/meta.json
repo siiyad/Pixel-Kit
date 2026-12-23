@@ -1,0 +1,28 @@
+{
+  "name": "Carousel",
+  "slug": "carousel",
+  "category": "components",
+  "title": "Carousel",
+  "description": "Keyboard-accessible spring slide carousel with smooth directional transitions, dot pagination, and optional autoplay.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "autoplay": false,
+    "interval": 3600,
+    "loop": true
+  },
+  "controls": [
+    { "key": "autoplay", "label": "Autoplay", "type": "boolean" },
+    { "key": "interval", "label": "Autoplay Interval", "type": "range", "min": 1800, "max": 6000, "step": 300, "unit": "ms" },
+    { "key": "loop", "label": "Loop Slides", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "slides", "type": "CarouselSlide[]", "defaultValue": "defaultSlides", "description": "Slide objects with title, summary, and tag." },
+    { "name": "autoplay", "type": "boolean", "defaultValue": "false", "description": "Advance slides automatically." },
+    { "name": "interval", "type": "number", "defaultValue": "3600", "description": "Autoplay delay in milliseconds." },
+    { "name": "loop", "type": "boolean", "defaultValue": "true", "description": "Wrap seamlessly past the last or first slide." }
+  ],
+  "usageTemplate": "import { Carousel } from '@/components/pixel-kit/Carousel';\n\nexport function Example() {\n  return <Carousel autoplay={{{autoplay}}} interval={{{interval}}} loop={{{loop}}} />;\n}",
+  "promptNotes": "Tracks slide direction so AnimatePresence slides smoothly left or right. Exposes accessible Previous/Next buttons and indicator dots."
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "RotatingText-TS-TW",
+  "type": "registry:component",
+  "title": "Rotating Text (TS-TW)",
+  "description": "Cycles a list of phrases inside a smooth spring-masked slot with zero layout jumping.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/RotatingText.tsx",
+      "content": "'use client';\n\nimport { AnimatePresence, motion, useReducedMotion } from 'motion/react';\nimport { useEffect, useState } from 'react';\n\nexport interface RotatingTextProps {\n  texts?: string[];\n  prefix?: string;\n  interval?: number;\n  accentColor?: string;\n  pauseOnHover?: boolean;\n  className?: string;\n}\n\nconst DEFAULT_TEXTS = ['interfaces', 'shaders', 'systems', 'experiences'];\n\nexport function RotatingText({\n  texts = DEFAULT_TEXTS,\n  prefix = 'Build',\n  interval = 2400,\n  accentColor = '#8b5cf6',\n  pauseOnHover = true,\n  className = '',\n}: RotatingTextProps) {\n  const [index, setIndex] = useState(0);\n  const [paused, setPaused] = useState(false);\n  const prefersReduced = useReducedMotion();\n  const safeTexts = texts.length > 0 ? texts : DEFAULT_TEXTS;\n\n  useEffect(() => {\n    if (paused || safeTexts.length < 2) return;\n    const id = window.setInterval(() => {\n      setIndex((prev) => (prev + 1) % safeTexts.length);\n    }, interval);\n    return () => window.clearInterval(id);\n  }, [paused, interval, safeTexts.length]);\n\n  const current = safeTexts[index % safeTexts.length];\n\n  return (\n    <span\n      className={`inline-flex flex-wrap items-center gap-2.5 text-3xl font-semibold tracking-tight sm:text-4xl ${className}`}\n      onMouseEnter={() => pauseOnHover && setPaused(true)}\n      onMouseLeave={() => pauseOnHover && setPaused(false)}\n    >\n      {prefix ? <span>{prefix}</span> : null}\n      <span\n        className=\"relative inline-flex h-[1.35em] min-w-[7ch] items-center justify-center overflow-hidden rounded-xl px-3.5 text-white\"\n        style={{ backgroundColor: accentColor }}\n      >\n        <AnimatePresence mode=\"wait\" initial={false}>\n          <motion.span\n            key={current}\n            className=\"inline-block whitespace-nowrap will-change-transform\"\n            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: '105%' }}\n            animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: '0%' }}\n            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: '-105%' }}\n            transition={{ duration: prefersReduced ? 0.16 : 0.36, ease: [0.22, 1, 0.36, 1] }}\n          >\n            {current}\n          </motion.span>\n        </AnimatePresence>\n      </span>\n    </span>\n  );\n}\n\nexport default RotatingText;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/RotatingText.tsx"
+    }
+  ],
+  "meta": {
+    "category": "text-animations",
+    "slug": "rotating-text",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/text-animations/rotating-text"
+  }
+}

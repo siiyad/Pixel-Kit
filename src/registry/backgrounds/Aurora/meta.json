@@ -1,0 +1,33 @@
+{
+  "name": "Aurora",
+  "slug": "aurora",
+  "category": "backgrounds",
+  "title": "Aurora",
+  "description": "Flowing multi-band polar aurora canvas with smooth sinusoidal color curtains tuned for obsidian hero stages.",
+  "dependencies": [],
+  "stageHint": "fill",
+  "featured": true,
+  "defaults": {
+    "colorA": "#5227ff",
+    "colorB": "#8b5cf6",
+    "colorC": "#38bdf8",
+    "speed": 0.9,
+    "amplitude": 0.65
+  },
+  "controls": [
+    { "key": "colorA", "label": "Primary Ribbon", "type": "color" },
+    { "key": "colorB", "label": "Mid Ribbon", "type": "color" },
+    { "key": "colorC", "label": "Edge Highlight", "type": "color" },
+    { "key": "speed", "label": "Flow Speed", "type": "range", "min": 0.2, "max": 2.4, "step": 0.1 },
+    { "key": "amplitude", "label": "Wave Height", "type": "range", "min": 0.2, "max": 1.2, "step": 0.05 }
+  ],
+  "props": [
+    { "name": "colorA", "type": "string", "defaultValue": "\"#5227ff\"", "description": "Primary curtain color." },
+    { "name": "colorB", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Secondary curtain color." },
+    { "name": "colorC", "type": "string", "defaultValue": "\"#38bdf8\"", "description": "Highlight accent curtain color." },
+    { "name": "speed", "type": "number", "defaultValue": "0.9", "description": "Animation drift multiplier." },
+    { "name": "amplitude", "type": "number", "defaultValue": "0.65", "description": "Vertical wave amplitude factor." }
+  ],
+  "usageTemplate": "import { Aurora } from '@/components/pixel-kit/Aurora';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[420px] w-full overflow-hidden rounded-3xl\">\n      <Aurora colorA={{colorA}} colorB={{colorB}} colorC={{colorC}} speed={{{speed}}} amplitude={{{amplitude}}} />\n    </div>\n  );\n}",
+  "promptNotes": "Pure HTML5 Canvas 2D with screen-blended radial ribbon gradients and ResizeObserver sizing. Supports PNG snapshot export via canvas.toDataURL()."
+}

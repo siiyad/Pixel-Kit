@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ElasticToggle-JS-CSS",
+  "type": "registry:component",
+  "title": "Elastic Toggle (JS-CSS)",
+  "description": "Accessible spring-driven switch with subtle thumb stretch on press and crisp state contrast.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/ElasticToggle.jsx",
+      "content": "'use client';\n\nimport { motion } from 'motion/react';\nimport { useState } from 'react';\nimport './ElasticToggle.css';\n\nexport function ElasticToggle({\n  label = 'Hardware shaders',\n  defaultChecked = true,\n  accentColor = '#8b5cf6',\n  onChange,\n  className = '',\n}) {\n  const [checked, setChecked] = useState(defaultChecked);\n\n  const toggle = () => {\n    const next = !checked;\n    setChecked(next);\n    onChange?.(next);\n  };\n\n  return (\n    <label className={`pk-toggle-wrap ${className}`.trim()}>\n      <button\n        type=\"button\"\n        role=\"switch\"\n        aria-checked={checked}\n        onClick={toggle}\n        className={`pk-toggle-track ${checked ? 'is-on' : ''}`}\n        style={{ backgroundColor: checked ? accentColor : 'rgba(255,255,255,0.1)' }}\n      >\n        <motion.span\n          layout\n          whileTap={{ width: 28 }}\n          transition={{ type: 'spring', stiffness: 520, damping: 28 }}\n          className=\"pk-toggle-thumb\"\n        />\n      </button>\n      {label ? <span className=\"pk-toggle-label\">{label}</span> : null}\n    </label>\n  );\n}\n\nexport default ElasticToggle;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/ElasticToggle.jsx"
+    },
+    {
+      "path": "components/pixel-kit/ElasticToggle.css",
+      "content": ".pk-toggle-wrap {\n  display: inline-flex;\n  cursor: pointer;\n  user-select: none;\n  align-items: center;\n  gap: 0.875rem;\n}\n\n.pk-toggle-track {\n  position: relative;\n  display: flex;\n  height: 2rem;\n  width: 3.5rem;\n  align-items: center;\n  justify-content: flex-start;\n  border-radius: 9999px;\n  border: 1px solid rgba(255, 255, 255, 0.15);\n  padding: 0.25rem;\n  cursor: pointer;\n  transition: background-color 200ms ease;\n}\n\n.pk-toggle-track.is-on {\n  justify-content: flex-end;\n}\n\n.pk-toggle-thumb {\n  display: block;\n  height: 1.5rem;\n  width: 1.5rem;\n  border-radius: 9999px;\n  background: #ffffff;\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);\n}\n\n.pk-toggle-label {\n  font-size: 0.875rem;\n  font-weight: 500;\n  color: #ffffff;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/ElasticToggle.css"
+    }
+  ],
+  "meta": {
+    "category": "micro",
+    "slug": "elastic-toggle",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/micro/elastic-toggle"
+  }
+}

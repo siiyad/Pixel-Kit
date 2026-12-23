@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ShinyText-JS-TW",
+  "type": "registry:component",
+  "title": "Shiny Text (JS-TW)",
+  "description": "Sweeps a soft specular light band across display text or release pills using GPU-composited gradients.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/ShinyText.jsx",
+      "content": "'use client';\n\nexport function ShinyText({\n  text,\n  speed = 4,\n  disabled = false,\n  baseColor = '#9d96b8',\n  shineColor = '#ffffff',\n  className = '',\n}) {\n  const style = {\n    backgroundImage: `linear-gradient(120deg, ${baseColor} 35%, ${shineColor} 50%, ${baseColor} 65%)`,\n    backgroundSize: '220% 100%',\n    WebkitBackgroundClip: 'text',\n    backgroundClip: 'text',\n    color: 'transparent',\n    animation: disabled ? 'none' : `pk-shiny-sweep ${speed}s linear infinite`,\n  };\n\n  return (\n    <span className={`inline-block font-medium ${className}`} style={style}>\n      {text}\n      <style>{`@keyframes pk-shiny-sweep { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }`}</style>\n    </span>\n  );\n}\n\nexport default ShinyText;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/ShinyText.jsx"
+    }
+  ],
+  "meta": {
+    "category": "text-animations",
+    "slug": "shiny-text",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/text-animations/shiny-text"
+  }
+}

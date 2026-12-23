@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "MagneticButton-JS-TW",
+  "type": "registry:component",
+  "title": "Magnetic Button (JS-TW)",
+  "description": "Primary pill button with spring-damped pointer drift and crisp pressed-state feedback.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/MagneticButton.jsx",
+      "content": "'use client';\n\nimport { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';\n\nconst VARIANT_CLASSES = {\n  primary: 'bg-white text-[#060010] border-white/90 hover:bg-[#efebff]',\n  violet: 'bg-[#7c3aed] text-white border-white/20 hover:bg-[#8b5cf6]',\n  glass: 'bg-white/[0.06] text-white border-white/20 backdrop-blur-xl hover:bg-white/[0.12]',\n};\n\nexport function MagneticButton({\n  label = 'Launch Studio',\n  strength = 0.28,\n  variant = 'primary',\n  onClick,\n  className = '',\n}) {\n  const prefersReduced = useReducedMotion();\n  const x = useMotionValue(0);\n  const y = useMotionValue(0);\n  const sx = useSpring(x, { stiffness: 260, damping: 18, mass: 0.4 });\n  const sy = useSpring(y, { stiffness: 260, damping: 18, mass: 0.4 });\n\n  const handleMove = (event) => {\n    if (prefersReduced) return;\n    const rect = event.currentTarget.getBoundingClientRect();\n    x.set((event.clientX - (rect.left + rect.width / 2)) * strength);\n    y.set((event.clientY - (rect.top + rect.height / 2)) * strength);\n  };\n\n  return (\n    <motion.button\n      type=\"button\"\n      onClick={onClick}\n      onMouseMove={handleMove}\n      onMouseLeave={() => {\n        x.set(0);\n        y.set(0);\n      }}\n      whileTap={prefersReduced ? undefined : { scale: 0.96 }}\n      style={{ x: sx, y: sy }}\n      className={`cursor-pointer rounded-full border px-6 py-3 text-sm font-semibold tracking-tight transition-colors ${VARIANT_CLASSES[variant]} ${className}`}\n    >\n      {label}\n    </motion.button>\n  );\n}\n\nexport default MagneticButton;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/MagneticButton.jsx"
+    }
+  ],
+  "meta": {
+    "category": "micro",
+    "slug": "magnetic-button",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/micro/magnetic-button"
+  }
+}

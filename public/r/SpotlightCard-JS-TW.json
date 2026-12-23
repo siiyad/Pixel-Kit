@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "SpotlightCard-JS-TW",
+  "type": "registry:component",
+  "title": "Spotlight Card (JS-TW)",
+  "description": "Projects a subtle cursor-tracking radial light across a dark translucent glass card surface.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/SpotlightCard.jsx",
+      "content": "'use client';\n\nimport { useRef, useState } from 'react';\n\nfunction hexToRgba(hex, alpha) {\n  const clean = hex.replace('#', '');\n  const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;\n  const num = Number.parseInt(full, 16);\n  if (Number.isNaN(num)) return `rgba(139, 92, 246, ${alpha})`;\n  return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;\n}\n\nexport function SpotlightCard({\n  children,\n  spotlightColor = '#8b5cf6',\n  radius = 280,\n  intensity = 0.28,\n  className = '',\n}) {\n  const cardRef = useRef(null);\n  const [pos, setPos] = useState({ x: 0, y: 0 });\n  const [opacity, setOpacity] = useState(0);\n\n  const handleMove = (event) => {\n    const el = cardRef.current;\n    if (!el) return;\n    const rect = el.getBoundingClientRect();\n    setPos({ x: event.clientX - rect.left, y: event.clientY - rect.top });\n  };\n\n  return (\n    <div\n      ref={cardRef}\n      onMouseMove={handleMove}\n      onMouseEnter={() => setOpacity(1)}\n      onMouseLeave={() => setOpacity(0)}\n      className={`relative overflow-hidden rounded-2xl border border-white/10 bg-[#0f0c1a]/80 p-7 backdrop-blur-xl transition-colors hover:border-white/20 ${className}`}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 transition-opacity duration-300\"\n        style={{\n          opacity,\n          background: `radial-gradient(${radius}px circle at ${pos.x}px ${pos.y}px, ${hexToRgba(spotlightColor, intensity)}, transparent 70%)`,\n        }}\n      />\n      <div className=\"relative z-10\">{children}</div>\n    </div>\n  );\n}\n\nexport default SpotlightCard;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/SpotlightCard.jsx"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "spotlight-card",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/spotlight-card"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "DecryptedText",
+  "slug": "decrypted-text",
+  "category": "text-animations",
+  "title": "Decrypted Text",
+  "description": "Scrambles glyphs through a configurable cipher alphabet before locking cleanly onto the target copy.",
+  "dependencies": [],
+  "stageHint": "light-safe",
+  "previewText": "SIGNAL DECRYPTED // READY",
+  "featured": true,
+  "defaults": {
+    "text": "SIGNAL DECRYPTED // READY",
+    "speed": 42,
+    "sequential": true,
+    "animateOnHover": true,
+    "characters": "ABCDEF0123456789#/*+"
+  },
+  "controls": [
+    { "key": "text", "label": "Text", "type": "text" },
+    { "key": "speed", "label": "Frame Interval", "type": "range", "min": 18, "max": 120, "step": 4, "unit": "ms" },
+    { "key": "sequential", "label": "Sequential Reveal", "type": "boolean" },
+    { "key": "animateOnHover", "label": "Replay on Hover", "type": "boolean" },
+    { "key": "characters", "label": "Cipher Alphabet", "type": "text" }
+  ],
+  "props": [
+    { "name": "text", "type": "string", "defaultValue": "\"SIGNAL DECRYPTED // READY\"", "description": "Target plaintext shown after decryption." },
+    { "name": "speed", "type": "number", "defaultValue": "42", "description": "Milliseconds between scramble frames." },
+    { "name": "sequential", "type": "boolean", "defaultValue": "true", "description": "Reveal characters left-to-right instead of simultaneously." },
+    { "name": "animateOnHover", "type": "boolean", "defaultValue": "true", "description": "Trigger the scramble sequence when hovered or focused." },
+    { "name": "characters", "type": "string", "defaultValue": "\"ABCDEF0123456789#/*+\"", "description": "Glyph pool sampled while scrambling." },
+    { "name": "className", "type": "string", "defaultValue": "\"\"", "description": "Optional CSS class names for the wrapper." }
+  ],
+  "usageTemplate": "import { DecryptedText } from '@/components/pixel-kit/DecryptedText';\n\nexport function Example() {\n  return (\n    <DecryptedText\n      text={{text}}\n      speed={{{speed}}}\n      sequential={{{sequential}}}\n      animateOnHover={{{animateOnHover}}}\n      characters={{characters}}\n      className=\"font-mono text-2xl tracking-wider text-white\"\n    />\n  );\n}",
+  "promptNotes": "Zero external dependencies. Preserves spaces, exposes aria-label with the real text, cleans up intervals on unmount, and replays on hover/focus when animateOnHover is true."
+}

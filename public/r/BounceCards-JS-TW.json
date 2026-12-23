@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "BounceCards-JS-TW",
+  "type": "registry:component",
+  "title": "Bounce Cards (JS-TW)",
+  "description": "Fanned deck of tilted preview cards that gently separate and straighten when hovered.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/BounceCards.jsx",
+      "content": "'use client';\n\nimport { motion } from 'motion/react';\nimport { useState } from 'react';\n\nconst DEFAULT_CARDS = [\n  { title: 'Aurora', subtitle: 'Fluid GL field', gradient: 'linear-gradient(145deg, #2b145f, #0d071d)' },\n  { title: 'Silk', subtitle: 'Woven ribbons', gradient: 'linear-gradient(145deg, #431887, #120926)' },\n  { title: 'Bento', subtitle: 'Pointer light', gradient: 'linear-gradient(145deg, #6b38dc, #170d30)' },\n  { title: 'Stage', subtitle: '3D mockup', gradient: 'linear-gradient(145deg, #4f22a8, #0f0a21)' },\n];\n\nexport function BounceCards({ cards = DEFAULT_CARDS, spread = 56, tiltStep = 7, enableHover = true, className = '' }) {\n  const [hovered, setHovered] = useState(null);\n  const mid = (cards.length - 1) / 2;\n\n  return (\n    <div className={`relative flex h-56 w-full max-w-md items-center justify-center ${className}`}>\n      {cards.map((card, i) => {\n        const offset = i - mid;\n        const isHovered = enableHover && hovered === i;\n        let shiftX = offset * spread;\n        if (enableHover && hovered !== null && hovered !== i) shiftX += i < hovered ? -34 : 34;\n        return (\n          <motion.button\n            key={card.title}\n            type=\"button\"\n            onMouseEnter={() => enableHover && setHovered(i)}\n            onMouseLeave={() => setHovered(null)}\n            animate={{ opacity: 1, scale: isHovered ? 1.07 : 1, x: shiftX, y: isHovered ? -14 : Math.abs(offset) * 8, rotate: isHovered ? 0 : offset * tiltStep }}\n            transition={{ type: 'spring', stiffness: 280, damping: 22 }}\n            style={{ background: card.gradient, zIndex: isHovered ? 20 : i + 1 }}\n            className=\"absolute flex h-44 w-32 cursor-pointer flex-col justify-between rounded-2xl border border-white/18 p-4 text-left shadow-2xl\"\n          >\n            <span className=\"h-2.5 w-2.5 rounded-full bg-white/70\" />\n            <div>\n              <div className=\"text-sm font-semibold text-white\">{card.title}</div>\n              <div className=\"text-[11px] text-white/70\">{card.subtitle}</div>\n            </div>\n          </motion.button>\n        );\n      })}\n    </div>\n  );\n}\n\nexport default BounceCards;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/BounceCards.jsx"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "bounce-cards",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/bounce-cards"
+  }
+}

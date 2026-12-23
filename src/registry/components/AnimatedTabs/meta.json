@@ -1,0 +1,23 @@
+{
+  "name": "AnimatedTabs",
+  "slug": "animated-tabs",
+  "category": "components",
+  "title": "Animated Tabs",
+  "description": "Segmented pill tabs with a shared-layout spring indicator gliding cleanly across active states.",
+  "dependencies": ["motion"],
+  "stageHint": "light-safe",
+  "featured": false,
+  "defaults": {
+    "accentColor": "#8b5cf6"
+  },
+  "controls": [
+    { "key": "accentColor", "label": "Indicator Color", "type": "color" }
+  ],
+  "props": [
+    { "name": "tabs", "type": "TabItem[]", "defaultValue": "defaultTabs", "description": "Array of { id, label, content } tab records." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Active pill background color." },
+    { "name": "layoutGroupId", "type": "string", "defaultValue": "\"pk-tabs\"", "description": "Unique layoutId scope when mounting multiple instances." }
+  ],
+  "usageTemplate": "import { AnimatedTabs } from '@/components/pixel-kit/AnimatedTabs';\n\nexport function Example() {\n  return <AnimatedTabs accentColor={{accentColor}} />;\n}",
+  "promptNotes": "Uses motion layoutId on the active background pill and AnimatePresence for smooth panel transitions with proper tablist/tabpanel ARIA attributes."
+}

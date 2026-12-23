@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "FadeContent-TS-CSS",
+  "type": "registry:component",
+  "title": "Fade Content (TS-CSS)",
+  "description": "Soft opacity and optional optical-blur dissolve tailored for quiet editorial transitions.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/FadeContent.tsx",
+      "content": "'use client';\n\nimport { motion, useReducedMotion } from 'motion/react';\nimport type { ReactNode } from 'react';\nimport './FadeContent.css';\n\nexport interface FadeContentProps {\n  children?: ReactNode;\n  blur?: boolean;\n  duration?: number;\n  delay?: number;\n  initialOpacity?: number;\n  className?: string;\n}\n\nexport function FadeContent({\n  children,\n  blur = true,\n  duration = 0.8,\n  delay = 0.1,\n  initialOpacity = 0,\n  className = '',\n}: FadeContentProps) {\n  const prefersReduced = useReducedMotion();\n  const useBlur = blur && !prefersReduced;\n\n  return (\n    <motion.div\n      className={`pk-fade-content ${className}`.trim()}\n      initial={{\n        opacity: initialOpacity,\n        filter: useBlur ? 'blur(10px)' : 'none',\n      }}\n      animate={{\n        opacity: 1,\n        filter: useBlur ? 'blur(0px)' : 'none',\n      }}\n      transition={{ duration: prefersReduced ? 0.2 : duration, delay: prefersReduced ? 0 : delay, ease: 'easeOut' }}\n    >\n      {children ?? (\n        <div className=\"pk-fade-card\">\n          <div className=\"pk-fade-title\">Quiet Optical Dissolve</div>\n          <p className=\"pk-fade-desc\">\n            Resolves delicate sections into view without harsh vertical travel.\n          </p>\n        </div>\n      )}\n    </motion.div>\n  );\n}\n\nexport default FadeContent;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/FadeContent.tsx"
+    },
+    {
+      "path": "components/pixel-kit/FadeContent.css",
+      "content": ".pk-fade-content {\n  will-change: opacity, filter;\n}\n\n.pk-fade-card {\n  max-width: 24rem;\n  border-radius: 16px;\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  background: rgba(255, 255, 255, 0.04);\n  padding: 1.5rem;\n  text-align: left;\n  backdrop-filter: blur(12px);\n}\n\n.pk-fade-title {\n  margin-bottom: 0.5rem;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: #ffffff;\n}\n\n.pk-fade-desc {\n  margin: 0;\n  font-size: 0.875rem;\n  color: #a19cb8;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/FadeContent.css"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "fade-content",
+    "flavor": "TS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/fade-content"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Silk",
+  "slug": "silk",
+  "category": "backgrounds",
+  "title": "Silk",
+  "description": "Layered diagonal liquid-silk wave field with soft specular crests and fine grain sheen.",
+  "dependencies": [],
+  "stageHint": "fill",
+  "featured": true,
+  "defaults": {
+    "color": "#7b4dff",
+    "speed": 0.9,
+    "scale": 1.1,
+    "noiseIntensity": 0.14
+  },
+  "controls": [
+    { "key": "color", "label": "Silk Hue", "type": "color" },
+    { "key": "speed", "label": "Drift Speed", "type": "range", "min": 0.2, "max": 2.4, "step": 0.1 },
+    { "key": "scale", "label": "Fold Density", "type": "range", "min": 0.6, "max": 2, "step": 0.1 },
+    { "key": "noiseIntensity", "label": "Grain Sheen", "type": "range", "min": 0, "max": 0.4, "step": 0.02 }
+  ],
+  "props": [
+    { "name": "color", "type": "string", "defaultValue": "\"#7b4dff\"", "description": "Primary dyed silk color." },
+    { "name": "speed", "type": "number", "defaultValue": "0.9", "description": "Fold animation speed multiplier." },
+    { "name": "scale", "type": "number", "defaultValue": "1.1", "description": "Spatial frequency of diagonal pleats." },
+    { "name": "noiseIntensity", "type": "number", "defaultValue": "0.14", "description": "Subtle film grain intensity." }
+  ],
+  "usageTemplate": "import { Silk } from '@/components/pixel-kit/Silk';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[420px] w-full overflow-hidden rounded-3xl\">\n      <Silk color={{color}} speed={{{speed}}} scale={{{scale}}} noiseIntensity={{{noiseIntensity}}} />\n    </div>\n  );\n}",
+  "promptNotes": "Pure Canvas2D field rendering diagonal silk ridges on an offscreen surface and upscaling smoothly for 60fps across all GPUs, plus instant PNG capture."
+}

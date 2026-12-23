@@ -1,0 +1,28 @@
+{
+  "name": "MagicBento",
+  "slug": "magic-bento",
+  "category": "components",
+  "title": "Magic Bento",
+  "description": "Responsive dark-glass bento grid featuring shared pointer-tracked border luminescence and subtle surface spotlight.",
+  "dependencies": [],
+  "stageHint": "default",
+  "featured": true,
+  "defaults": {
+    "glowColor": "#8b5cf6",
+    "spotlightRadius": 260,
+    "columns": 2
+  },
+  "controls": [
+    { "key": "glowColor", "label": "Glow Color", "type": "color" },
+    { "key": "spotlightRadius", "label": "Glow Radius", "type": "range", "min": 140, "max": 420, "step": 20, "unit": "px" },
+    { "key": "columns", "label": "Columns", "type": "range", "min": 2, "max": 3, "step": 1 }
+  ],
+  "props": [
+    { "name": "items", "type": "BentoItem[]", "defaultValue": "defaultItems", "description": "Cards containing title, description, and optional span." },
+    { "name": "glowColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Radial light tint shared across cards." },
+    { "name": "spotlightRadius", "type": "number", "defaultValue": "260", "description": "Spotlight circle radius in pixels." },
+    { "name": "columns", "type": "number", "defaultValue": "2", "description": "Grid column count on medium+ screens." }
+  ],
+  "usageTemplate": "import { MagicBento } from '@/components/pixel-kit/MagicBento';\n\nexport function Example() {\n  return <MagicBento glowColor={{glowColor}} spotlightRadius={{{spotlightRadius}}} columns={{{columns}}} />;\n}",
+  "promptNotes": "Tracks cursor position relative to the parent grid container and projects a synchronized radial highlight onto each tile."
+}

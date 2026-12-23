@@ -1,0 +1,99 @@
+'use client';
+
+import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import type { LangChoice, StyleChoice } from '@/lib/utils';
+
+export type PackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun';
+
+interface PrefsContextValue {
+  lang: LangChoice;
+  style: StyleChoice;
+  pm: PackageManager;
+  setLang: (lang: LangChoice) => void;
+  setStyle: (style: StyleChoice) => void;
+  setPm: (pm: PackageManager) => void;
+  searchOpen: boolean;
+  setSearchOpen: (open: boolean) => void;
+}
+
+const PrefsContext = createContext<PrefsContextValue | null>(null);
+
+const listeners = new Set<() => void>();
+
+function subscribe(cb: () => void) {
+  listeners.add(cb);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === 'pk-lang' || e.key === 'pk-style' || e.key === 'pk-pm') cb();
+  };
+  window.addEventListener('storage', onStorage);
+  return () => {
+    listeners.delete(cb);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
+function readStored(key: string, allowed: string[], fallback: string): string {
+  try {
+    const val = window.localStorage.getItem(key);
+    return val && allowed.includes(val) ? val : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStored(key: string, val: string) {
+  try {
+    window.localStorage.setItem(key, val);
+  } catch {
+    // Ignore storage access errors in restricted modes
+  }
+  listeners.forEach((cb) => cb());
+}
+
+export function PreferencesProvider({ children }: { children: ReactNode }) {
+  const lang = useSyncExternalStore(
+    subscribe,
+    () => readStored('pk-lang', ['JS', 'TS'], 'TS') as LangChoice,
+    () => 'TS' as LangChoice
+  );
+  const style = useSyncExternalStore(
+    subscribe,
+    () => readStored('pk-style', ['CSS', 'TW'], 'TW') as StyleChoice,
+    () => 'TW' as StyleChoice
+  );
+  const pm = useSyncExternalStore(
+    subscribe,
+    () => readStored('pk-pm', ['npm', 'pnpm', 'yarn', 'bun'], 'npm') as PackageManager,
+    () => 'npm' as PackageManager
+  );
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      } else if (e.key === 'Escape') {
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const setLang = useCallback((next: LangChoice) => writeStored('pk-lang', next), []);
+  const setStyle = useCallback((next: StyleChoice) => writeStored('pk-style', next), []);
+  const setPm = useCallback((next: PackageManager) => writeStored('pk-pm', next), []);
+
+  return (
+    <PrefsContext.Provider value={{ lang, style, pm, setLang, setStyle, setPm, searchOpen, setSearchOpen }}>
+      {children}
+    </PrefsContext.Provider>
+  );
+}
+
+export function usePrefs(): PrefsContextValue {
+  const ctx = useContext(PrefsContext);
+  if (!ctx) throw new Error('usePrefs must be used inside PreferencesProvider');
+  return ctx;
+}

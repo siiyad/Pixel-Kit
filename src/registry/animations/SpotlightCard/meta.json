@@ -1,0 +1,29 @@
+{
+  "name": "SpotlightCard",
+  "slug": "spotlight-card",
+  "category": "animations",
+  "title": "Spotlight Card",
+  "description": "Projects a subtle cursor-tracking radial light across a dark translucent glass card surface.",
+  "dependencies": [],
+  "stageHint": "default",
+  "featured": true,
+  "defaults": {
+    "spotlightColor": "#8b5cf6",
+    "radius": 280,
+    "intensity": 0.28
+  },
+  "controls": [
+    { "key": "spotlightColor", "label": "Spotlight Color", "type": "color" },
+    { "key": "radius", "label": "Beam Radius", "type": "range", "min": 140, "max": 480, "step": 20, "unit": "px" },
+    { "key": "intensity", "label": "Opacity", "type": "range", "min": 0.1, "max": 0.65, "step": 0.05 }
+  ],
+  "props": [
+    { "name": "children", "type": "React.ReactNode", "defaultValue": "—", "description": "Card body content." },
+    { "name": "spotlightColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Hex color of the radial glow." },
+    { "name": "radius", "type": "number", "defaultValue": "280", "description": "Spotlight gradient radius in pixels." },
+    { "name": "intensity", "type": "number", "defaultValue": "0.28", "description": "Peak alpha strength of the spotlight." },
+    { "name": "className", "type": "string", "defaultValue": "\"\"", "description": "Additional classes for the outer card." }
+  ],
+  "usageTemplate": "import { SpotlightCard } from '@/components/pixel-kit/SpotlightCard';\n\nexport function Example() {\n  return (\n    <SpotlightCard spotlightColor={{spotlightColor}} radius={{{radius}}} intensity={{{intensity}}} className=\"max-w-sm\">\n      <h3 className=\"text-lg font-semibold text-white\">Ambient Glass Surface</h3>\n      <p className=\"mt-2 text-sm text-[#a19cb8]\">\n        Pointer-aware radial illumination rendered with zero runtime canvas overhead.\n      </p>\n    </SpotlightCard>\n  );\n}",
+  "promptNotes": "Pure React + CSS radial-gradient overlay with pointer-events-none. Works with mouse move and focus-within states."
+}

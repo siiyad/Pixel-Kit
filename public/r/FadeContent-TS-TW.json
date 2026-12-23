@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "FadeContent-TS-TW",
+  "type": "registry:component",
+  "title": "Fade Content (TS-TW)",
+  "description": "Soft opacity and optional optical-blur dissolve tailored for quiet editorial transitions.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/FadeContent.tsx",
+      "content": "'use client';\n\nimport { motion, useReducedMotion } from 'motion/react';\nimport type { ReactNode } from 'react';\n\nexport interface FadeContentProps {\n  children?: ReactNode;\n  blur?: boolean;\n  duration?: number;\n  delay?: number;\n  initialOpacity?: number;\n  className?: string;\n}\n\nexport function FadeContent({\n  children,\n  blur = true,\n  duration = 0.8,\n  delay = 0.1,\n  initialOpacity = 0,\n  className = '',\n}: FadeContentProps) {\n  const prefersReduced = useReducedMotion();\n  const useBlur = blur && !prefersReduced;\n\n  return (\n    <motion.div\n      className={className}\n      initial={{\n        opacity: initialOpacity,\n        filter: useBlur ? 'blur(10px)' : 'none',\n      }}\n      animate={{\n        opacity: 1,\n        filter: useBlur ? 'blur(0px)' : 'none',\n      }}\n      transition={{ duration: prefersReduced ? 0.2 : duration, delay: prefersReduced ? 0 : delay, ease: 'easeOut' }}\n    >\n      {children ?? (\n        <div className=\"max-w-sm rounded-2xl border border-white/12 bg-white/[0.04] p-6 text-left backdrop-blur-md\">\n          <div className=\"mb-2 text-sm font-semibold text-white\">Quiet Optical Dissolve</div>\n          <p className=\"text-sm text-[#a19cb8]\">\n            Resolves delicate sections into view without harsh vertical travel.\n          </p>\n        </div>\n      )}\n    </motion.div>\n  );\n}\n\nexport default FadeContent;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/FadeContent.tsx"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "fade-content",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/fade-content"
+  }
+}

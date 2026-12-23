@@ -1,0 +1,45 @@
+.pk-cmd-pill {
+  display: inline-flex;
+  max-width: 100%;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 12, 26, 0.8);
+  padding: 0.625rem 1rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8125rem;
+  color: #e6e1f7;
+  backdrop-filter: blur(18px);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.pk-cmd-pill:hover {
+  border-color: rgba(139, 92, 246, 0.6);
+  background: #161226;
+}
+
+.pk-cmd-prefix {
+  color: #8b5cf6;
+  user-select: none;
+}
+
+.pk-cmd-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pk-cmd-icon {
+  display: inline-flex;
+  height: 1.5rem;
+  width: 1.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #a19cb8;
+}

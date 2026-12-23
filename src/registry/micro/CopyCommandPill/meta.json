@@ -1,0 +1,24 @@
+{
+  "name": "CopyCommandPill",
+  "slug": "copy-command-pill",
+  "category": "micro",
+  "title": "Copy Command Pill",
+  "description": "Translucent CLI pill with one-click clipboard copy, animated check confirmation, and crisp monospaced layout.",
+  "dependencies": ["lucide-react", "motion"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "command": "npx shadcn@latest add @pixel-kit/SplitText-TS-TW",
+    "prefix": "$"
+  },
+  "controls": [
+    { "key": "command", "label": "Command", "type": "text" },
+    { "key": "prefix", "label": "Prompt Prefix", "type": "text" }
+  ],
+  "props": [
+    { "name": "command", "type": "string", "defaultValue": "\"npx shadcn@latest add @pixel-kit/SplitText-TS-TW\"", "description": "Shell command copied to clipboard." },
+    { "name": "prefix", "type": "string", "defaultValue": "\"$\"", "description": "Optional leading prompt symbol." }
+  ],
+  "usageTemplate": "import { CopyCommandPill } from '@/components/pixel-kit/CopyCommandPill';\n\nexport function Example() {\n  return <CopyCommandPill command={{command}} prefix={{prefix}} />;\n}",
+  "promptNotes": "Uses navigator.clipboard with safe state reset after 1800ms and AnimatePresence icon swap between Copy and Check."
+}

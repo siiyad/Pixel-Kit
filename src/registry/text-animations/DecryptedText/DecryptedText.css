@@ -1,0 +1,6 @@
+.pk-decrypted-text {
+  display: inline-block;
+  cursor: default;
+  user-select: text;
+  font-variant-numeric: tabular-nums;
+}

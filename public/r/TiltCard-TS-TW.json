@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "TiltCard-TS-TW",
+  "type": "registry:component",
+  "title": "Tilt Card (TS-TW)",
+  "description": "Applies physically damped 3D perspective tilt with an optional specular glare layer reacting to pointer angle.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/TiltCard.tsx",
+      "content": "'use client';\n\nimport { useRef, useState, type MouseEvent, type ReactNode } from 'react';\n\nexport interface TiltCardProps {\n  children?: ReactNode;\n  maxTilt?: number;\n  scaleOnHover?: number;\n  glare?: boolean;\n  className?: string;\n}\n\nexport function TiltCard({\n  children,\n  maxTilt = 14,\n  scaleOnHover = 1.03,\n  glare = true,\n  className = '',\n}: TiltCardProps) {\n  const ref = useRef<HTMLDivElement | null>(null);\n  const [state, setState] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, hover: false });\n\n  const handleMove = (event: MouseEvent<HTMLDivElement>) => {\n    const el = ref.current;\n    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;\n    const rect = el.getBoundingClientRect();\n    const px = (event.clientX - rect.left) / rect.width;\n    const py = (event.clientY - rect.top) / rect.height;\n    setState({\n      rx: (0.5 - py) * maxTilt * 2,\n      ry: (px - 0.5) * maxTilt * 2,\n      gx: px * 100,\n      gy: py * 100,\n      hover: true,\n    });\n  };\n\n  const reset = () => setState({ rx: 0, ry: 0, gx: 50, gy: 50, hover: false });\n\n  return (\n    <div style={{ perspective: '950px' }} className={`inline-block ${className}`}>\n      <div\n        ref={ref}\n        onMouseMove={handleMove}\n        onMouseLeave={reset}\n        className=\"relative overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-br from-[#19132e] via-[#0f0c1a] to-[#080512] shadow-2xl will-change-transform\"\n        style={{\n          transform: `rotateX(${state.rx.toFixed(2)}deg) rotateY(${state.ry.toFixed(2)}deg) scale(${state.hover ? scaleOnHover : 1})`,\n          transition: state.hover ? 'transform 110ms ease-out' : 'transform 450ms cubic-bezier(0.22, 1, 0.36, 1)',\n        }}\n      >\n        {glare && (\n          <div\n            aria-hidden=\"true\"\n            className=\"pointer-events-none absolute inset-0 transition-opacity duration-250\"\n            style={{\n              opacity: state.hover ? 0.38 : 0,\n              background: `radial-gradient(240px circle at ${state.gx}% ${state.gy}%, rgba(255,255,255,0.45), transparent 65%)`,\n            }}\n          />\n        )}\n        <div className=\"relative z-10\">\n          {children ?? (\n            <div className=\"w-72 p-7\">\n              <div className=\"mb-8 h-10 w-10 rounded-xl border border-white/15 bg-[#8b5cf6]/25\" />\n              <div className=\"text-lg font-semibold text-white\">Spatial Depth Card</div>\n              <p className=\"mt-1.5 text-sm text-[#a19cb8]\">\n                Responsive 3D tilt paired with an angled specular glaze.\n              </p>\n            </div>\n          )}\n        </div>\n      </div>\n    </div>\n  );\n}\n\nexport default TiltCard;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/TiltCard.tsx"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "tilt-card",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/tilt-card"
+  }
+}

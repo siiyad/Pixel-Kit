@@ -1,0 +1,26 @@
+.pk-fade-content {
+  will-change: opacity, filter;
+}
+
+.pk-fade-card {
+  max-width: 24rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1.5rem;
+  text-align: left;
+  backdrop-filter: blur(12px);
+}
+
+.pk-fade-title {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pk-fade-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #a19cb8;
+}

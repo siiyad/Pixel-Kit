@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "BlurText-JS-CSS",
+  "type": "registry:component",
+  "title": "Blur Text (JS-CSS)",
+  "description": "Resolves words or letters from a soft optical blur into crisp focus with gentle directional drift.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/BlurText.jsx",
+      "content": "'use client';\n\nimport { motion, useReducedMotion } from 'motion/react';\nimport { useMemo } from 'react';\nimport './BlurText.css';\n\nexport function BlurText({\n  text,\n  animateBy = 'words',\n  direction = 'up',\n  delay = 90,\n  blurAmount = 12,\n  className = '',\n}) {\n  const prefersReduced = useReducedMotion();\n  const yStart = direction === 'up' ? 18 : -18;\n\n  const units = useMemo(() => {\n    if (animateBy === 'words') {\n      return text.split(' ').map((word, idx, arr) => (idx < arr.length - 1 ? `${word}\\u00A0` : word));\n    }\n    return Array.from(text).map((ch) => (ch === ' ' ? '\\u00A0' : ch));\n  }, [text, animateBy]);\n\n  return (\n    <span className={`pk-blur-text ${className}`.trim()} aria-label={text}>\n      {units.map((unit, index) => (\n        <motion.span\n          key={`${unit}-${index}`}\n          className=\"pk-blur-unit\"\n          aria-hidden=\"true\"\n          initial={\n            prefersReduced\n              ? { opacity: 0 }\n              : { opacity: 0, y: yStart, filter: `blur(${blurAmount}px)` }\n          }\n          animate={\n            prefersReduced\n              ? { opacity: 1 }\n              : { opacity: 1, y: 0, filter: 'blur(0px)' }\n          }\n          transition={{\n            duration: prefersReduced ? 0.2 : 0.65,\n            delay: (index * delay) / 1000,\n            ease: [0.22, 1, 0.36, 1],\n          }}\n        >\n          {unit}\n        </motion.span>\n      ))}\n    </span>\n  );\n}\n\nexport default BlurText;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/BlurText.jsx"
+    },
+    {
+      "path": "components/pixel-kit/BlurText.css",
+      "content": ".pk-blur-text {\n  display: inline-flex;\n  flex-wrap: wrap;\n}\n\n.pk-blur-unit {\n  display: inline-block;\n  will-change: transform, filter, opacity;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/BlurText.css"
+    }
+  ],
+  "meta": {
+    "category": "text-animations",
+    "slug": "blur-text",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/text-animations/blur-text"
+  }
+}

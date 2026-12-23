@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Aurora-JS-TW",
+  "type": "registry:component",
+  "title": "Aurora (JS-TW)",
+  "description": "Flowing multi-band polar aurora canvas with smooth sinusoidal color curtains tuned for obsidian hero stages.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/Aurora.jsx",
+      "content": "'use client';\n\nimport { useEffect, useRef } from 'react';\n\nexport function Aurora({ colorA = '#5227ff', colorB = '#8b5cf6', colorC = '#38bdf8', speed = 0.9, amplitude = 0.65, className = '' }) {\n  const canvasRef = useRef(null);\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    if (!canvas) return;\n    const ctx = canvas.getContext('2d');\n    if (!ctx) return;\n    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n    let rafId = 0;\n    let width = 0;\n    let height = 0;\n    let t = 0;\n\n    const resize = () => {\n      const parent = canvas.parentElement;\n      const dpr = Math.min(window.devicePixelRatio || 1, 2);\n      width = parent?.clientWidth || window.innerWidth;\n      height = parent?.clientHeight || 400;\n      canvas.width = Math.max(1, Math.floor(width * dpr));\n      canvas.height = Math.max(1, Math.floor(height * dpr));\n      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    };\n\n    const drawRibbon = (color, phase, yBase, spread, alpha) => {\n      ctx.save();\n      ctx.globalCompositeOperation = 'screen';\n      ctx.globalAlpha = alpha;\n      const grad = ctx.createLinearGradient(0, 0, width, height);\n      grad.addColorStop(0, 'transparent');\n      grad.addColorStop(0.3, color);\n      grad.addColorStop(0.7, color);\n      grad.addColorStop(1, 'transparent');\n      ctx.fillStyle = grad;\n      ctx.beginPath();\n      for (let i = 0; i <= 36; i++) {\n        const px = (i / 36) * width;\n        const py = height * yBase + Math.sin(i * 0.25 + t * speed + phase) * height * 0.14 * amplitude - spread;\n        if (i === 0) ctx.moveTo(px, py);\n        else ctx.lineTo(px, py);\n      }\n      for (let i = 36; i >= 0; i--) {\n        const px = (i / 36) * width;\n        const py = height * yBase + Math.sin(i * 0.25 + t * speed + phase) * height * 0.1 * amplitude + spread;\n        ctx.lineTo(px, py);\n      }\n      ctx.closePath();\n      ctx.filter = `blur(${Math.max(24, Math.min(64, width * 0.05))}px)`;\n      ctx.fill();\n      ctx.restore();\n    };\n\n    const render = () => {\n      ctx.fillStyle = '#060010';\n      ctx.fillRect(0, 0, width, height);\n      drawRibbon(colorA, 0.2, 0.34, height * 0.22, 0.72);\n      drawRibbon(colorB, 2.1, 0.44, height * 0.18, 0.6);\n      drawRibbon(colorC, 4.3, 0.28, height * 0.12, 0.36);\n      if (!prefersReduced) { t += 0.012; rafId = window.requestAnimationFrame(render); }\n    };\n\n    resize();\n    render();\n    const ro = new ResizeObserver(resize);\n    if (canvas.parentElement) ro.observe(canvas.parentElement);\n    return () => { window.cancelAnimationFrame(rafId); ro.disconnect(); };\n  }, [colorA, colorB, colorC, speed, amplitude]);\n\n  return <canvas ref={canvasRef} className={`block h-full w-full ${className}`} aria-hidden=\"true\" />;\n}\n\nexport default Aurora;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Aurora.jsx"
+    }
+  ],
+  "meta": {
+    "category": "backgrounds",
+    "slug": "aurora",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/backgrounds/aurora"
+  }
+}

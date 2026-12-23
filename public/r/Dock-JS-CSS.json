@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Dock-JS-CSS",
+  "type": "registry:component",
+  "title": "Dock (JS-CSS)",
+  "description": "Floating glass launcher dock with continuous Gaussian cursor magnification and accessible hover tooltips.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/Dock.jsx",
+      "content": "'use client';\n\nimport { Compass, Home, Layers, Search, Settings, Terminal } from 'lucide-react';\nimport { motion, useMotionValue, useSpring, useTransform } from 'motion/react';\nimport { useRef, useState } from 'react';\nimport './Dock.css';\n\nconst DEFAULT_ITEMS = [\n  { label: 'Home', icon: <Home size={18} /> },\n  { label: 'Explore', icon: <Compass size={18} /> },\n  { label: 'Layers', icon: <Layers size={18} /> },\n  { label: 'Search', icon: <Search size={18} /> },\n  { label: 'CLI', icon: <Terminal size={18} /> },\n  { label: 'Settings', icon: <Settings size={18} /> },\n];\n\nfunction DockTile({ item, mouseX, baseItemSize, magnification, distance }) {\n  const ref = useRef(null);\n  const [hovered, setHovered] = useState(false);\n\n  const delta = useTransform(mouseX, (val) => {\n    const rect = ref.current?.getBoundingClientRect();\n    if (!rect) return distance + 1;\n    return val - (rect.left + rect.width / 2);\n  });\n\n  const targetSize = useTransform(delta, [-distance, 0, distance], [baseItemSize, magnification, baseItemSize]);\n  const size = useSpring(targetSize, { mass: 0.14, stiffness: 220, damping: 16 });\n\n  return (\n    <motion.button\n      ref={ref}\n      type=\"button\"\n      onClick={item.onClick}\n      onMouseEnter={() => setHovered(true)}\n      onMouseLeave={() => setHovered(false)}\n      aria-label={item.label}\n      style={{ width: size, height: size }}\n      className=\"pk-dock-item\"\n    >\n      {item.icon}\n      {hovered && <span className=\"pk-dock-tip\">{item.label}</span>}\n    </motion.button>\n  );\n}\n\nexport function Dock({ items = DEFAULT_ITEMS, baseItemSize = 46, magnification = 68, distance = 130, className = '' }) {\n  const mouseX = useMotionValue(Number.POSITIVE_INFINITY);\n  return (\n    <div\n      onMouseMove={(e) => mouseX.set(e.clientX)}\n      onMouseLeave={() => mouseX.set(Number.POSITIVE_INFINITY)}\n      className={`pk-dock ${className}`.trim()}\n      style={{ minHeight: baseItemSize + 22 }}\n    >\n      {items.map((item) => (\n        <DockTile key={item.label} item={item} mouseX={mouseX} baseItemSize={baseItemSize} magnification={magnification} distance={distance} />\n      ))}\n    </div>\n  );\n}\n\nexport default Dock;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Dock.jsx"
+    },
+    {
+      "path": "components/pixel-kit/Dock.css",
+      "content": ".pk-dock {\n  display: inline-flex;\n  align-items: flex-end;\n  gap: 0.625rem;\n  border-radius: 24px;\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  background: rgba(12, 8, 24, 0.8);\n  padding: 0.625rem 0.875rem;\n  backdrop-filter: blur(20px);\n}\n\n.pk-dock-item {\n  position: relative;\n  display: flex;\n  cursor: pointer;\n  align-items: center;\n  justify-content: center;\n  border-radius: 16px;\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  background: rgba(255, 255, 255, 0.06);\n  color: rgba(255, 255, 255, 0.9);\n  transition: border-color 160ms ease, background-color 160ms ease;\n}\n\n.pk-dock-item:hover {\n  border-color: rgba(139, 92, 246, 0.6);\n  background: rgba(139, 92, 246, 0.22);\n  color: #ffffff;\n}\n\n.pk-dock-tip {\n  pointer-events: none;\n  position: absolute;\n  top: -2.25rem;\n  left: 50%;\n  transform: translateX(-50%);\n  white-space: nowrap;\n  border-radius: 8px;\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  background: rgba(11, 7, 22, 0.96);\n  padding: 0.25rem 0.6rem;\n  font-size: 0.6875rem;\n  font-weight: 500;\n  color: #ffffff;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/Dock.css"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "dock",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/dock"
+  }
+}

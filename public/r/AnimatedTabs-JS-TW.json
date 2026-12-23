@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "AnimatedTabs-JS-TW",
+  "type": "registry:component",
+  "title": "Animated Tabs (JS-TW)",
+  "description": "Segmented pill tabs with a shared-layout spring indicator gliding cleanly across active states.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/AnimatedTabs.jsx",
+      "content": "'use client';\n\nimport { AnimatePresence, motion } from 'motion/react';\nimport { useId, useState } from 'react';\n\nconst DEFAULT_TABS = [\n  { id: 'preview', label: 'Preview', content: 'Inspect live spring dynamics directly inside the interactive viewport with zero rebuild delay.' },\n  { id: 'code', label: 'Code', content: 'Switch cleanly between TypeScript, JavaScript, Tailwind v4, and standalone scoped CSS.' },\n  { id: 'agent', label: 'Agent', content: 'Drop a single structured Markdown prompt into Cursor, Claude Code, or Antigravity.' },\n];\n\nexport function AnimatedTabs({ tabs = DEFAULT_TABS, accentColor = '#8b5cf6', className = '' }) {\n  const [active, setActive] = useState(tabs[0]?.id ?? '');\n  const groupId = useId();\n  const current = tabs.find((t) => t.id === active) ?? tabs[0];\n\n  return (\n    <div className={`w-full max-w-md space-y-4 ${className}`}>\n      <div role=\"tablist\" className=\"inline-flex rounded-full border border-white/10 bg-[#0b0716]/85 p-1 backdrop-blur-xl\">\n        {tabs.map((tab) => {\n          const isActive = tab.id === current?.id;\n          return (\n            <button key={tab.id} type=\"button\" role=\"tab\" aria-selected={isActive} onClick={() => setActive(tab.id)} className={`relative cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium ${isActive ? 'text-white' : 'text-[#a19cb8]'}`}>\n              {isActive && <motion.span layoutId={`pk-tab-pill-${groupId}`} transition={{ type: 'spring', stiffness: 420, damping: 32 }} style={{ backgroundColor: accentColor }} className=\"absolute inset-0 rounded-full\" />}\n              <span className=\"relative z-10\">{tab.label}</span>\n            </button>\n          );\n        })}\n      </div>\n      <div role=\"tabpanel\" className=\"min-h-[84px] rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-sm text-[#d7d2ec]\">\n        <AnimatePresence mode=\"wait\">\n          <motion.p key={current?.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>\n            {current?.content}\n          </motion.p>\n        </AnimatePresence>\n      </div>\n    </div>\n  );\n}\n\nexport default AnimatedTabs;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/AnimatedTabs.jsx"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "animated-tabs",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/animated-tabs"
+  }
+}
