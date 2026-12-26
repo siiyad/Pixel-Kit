@@ -21,15 +21,27 @@ const CATALOG_BLOCKS: { kind: BlockKind; label: string; summary: string }[] = [
   { kind: 'footer', label: 'Footer', summary: 'Clean compact sitemap & colophon' },
 ];
 
+function contrastText(hex: string): string {
+  const c = hex.replace('#', '');
+  const full = c.length === 3 ? c.split('').map((x) => x + x).join('') : c;
+  const n = Number.parseInt(full, 16);
+  if (Number.isNaN(n)) return '#ffffff';
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return (r * 299 + g * 587 + b * 114) / 1000 > 155 ? '#0b0b0c' : '#ffffff';
+}
+
 function blockTsx(kind: BlockKind, brand: string, headline: string, accent: string): string {
+  const btnInk = contrastText(accent);
   switch (kind) {
     case 'hero':
       return `      <section className="px-6 py-24 text-center">
-        <span className="inline-block rounded-full border border-white/15 px-3 py-1 text-xs text-[#c4b5fd]">${brand}</span>
-        <h1 className="mx-auto mt-5 max-w-3xl text-5xl font-bold tracking-tight text-white">${headline}</h1>
+        <span className="inline-block rounded-full border border-white/15 px-3 py-1 text-xs text-[#d6d6dc]">${brand}</span>
+        <h1 className="mx-auto mt-5 max-w-3xl text-5xl font-medium tracking-tight text-white">${headline}</h1>
         <div className="mt-7 flex justify-center gap-3">
-          <button style={{ backgroundColor: '${accent}' }} className="rounded-full px-6 py-2.5 text-sm font-semibold text-white">Get Started</button>
-          <button className="rounded-full border border-white/15 px-6 py-2.5 text-sm text-white">Learn More</button>
+          <button style={{ backgroundColor: '${accent}', color: '${btnInk}' }} className="rounded-[10px] px-6 py-2.5 text-sm font-semibold">Get Started</button>
+          <button className="rounded-[10px] border border-white/15 px-6 py-2.5 text-sm text-white">Learn More</button>
         </div>
       </section>`;
     case 'logos':
@@ -66,9 +78,9 @@ function blockTsx(kind: BlockKind, brand: string, headline: string, accent: stri
       </section>`;
     case 'cta':
       return `      <section className="mx-auto max-w-4xl px-6 py-20 text-center">
-        <div className="rounded-3xl border border-white/12 bg-[#140e28] p-12">
-          <h2 className="text-3xl font-bold text-white">Ready to build with ${brand}?</h2>
-          <button style={{ backgroundColor: '${accent}' }} className="mt-6 rounded-full px-6 py-2.5 text-sm font-semibold text-white">Launch Now</button>
+        <div className="rounded-[22px] border border-white/12 bg-[#151517] p-12">
+          <h2 className="text-3xl font-medium text-white">Ready to build with ${brand}?</h2>
+          <button style={{ backgroundColor: '${accent}', color: '${btnInk}' }} className="mt-6 rounded-[10px] px-6 py-2.5 text-sm font-semibold">Launch Now</button>
         </div>
       </section>`;
     case 'footer':
@@ -80,8 +92,8 @@ function blockTsx(kind: BlockKind, brand: string, headline: string, accent: stri
 
 export function LandingBuilder() {
   const [brand, setBrand] = useState('Acme Motion');
-  const [headline, setHeadline] = useState('Build interfaces that respond like glass');
-  const [accent, setAccent] = useState('#8b5cf6');
+  const [headline, setHeadline] = useState('Build interfaces that move with intent');
+  const [accent, setAccent] = useState('#fafafa');
   const [dragIdx, setDragIdx] = useState<number | null>(null);
   const [blocks, setBlocks] = useState<BuilderBlock[]>([
     { uid: 'b1', kind: 'hero' },
@@ -112,77 +124,77 @@ export function LandingBuilder() {
 
   const fullCode = useMemo(() => {
     const body = blocks.map((b) => blockTsx(b.kind, brand, headline, accent)).join('\n\n');
-    return `export default function LandingPage() {\n  return (\n    <main className="min-h-screen bg-[#060010] text-white">\n${body}\n    </main>\n  );\n}\n`;
+    return `export default function LandingPage() {\n  return (\n    <main className="min-h-screen bg-[#0b0b0c] text-[#fafafa]">\n${body}\n    </main>\n  );\n}\n`;
   }, [blocks, brand, headline, accent]);
 
   const aiPrompt = useMemo(() => {
     const order = blocks.map((b, i) => `${i + 1}. ${b.kind}`).join('\n');
-    return `Build a dark-glass landing page for "${brand}" using Pixel-Kit components.\nHero Headline: "${headline}"\nCanvas: #060010 | Glass: rgba(15,12,26,0.72) | Accent: ${accent}\n\nSection Order:\n${order}\n\nKeep zero fake metrics or invented testimonials; use clear editable slots where real customer copy belongs.`;
+    return `Build a monochrome landing page for "${brand}" using Pixel-Kit components.\nHero Headline: "${headline}"\nCanvas: #0b0b0c | Surface: #151517 | Accent: ${accent}\n\nSection Order:\n${order}\n\nKeep zero fake metrics or invented testimonials; use clear editable slots where real customer copy belongs.`;
   }, [blocks, brand, headline, accent]);
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-6 px-5 pb-24 pt-24 lg:px-8">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+    <div className="mx-auto max-w-[1440px] space-y-6 px-5 pb-24 pt-24 lg:px-7">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--inset-divider)] pb-6">
         <div>
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+          <h1 className="font-[var(--font-sans)] text-[clamp(32px,3.4vw,44px)] font-medium leading-[1.06] tracking-[-0.042em] text-[var(--text-primary)]">
             Landing Builder
           </h1>
-          <p className="mt-1.5 text-sm text-[#a19cb8]">
+          <p className="mt-1.5 text-[14.5px] text-[var(--text-muted)]">
             Compose, drag to reorder, preview live, and export clean TSX or an AI build prompt.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <CopyButton text={fullCode} label="Export TSX" className="!px-4 !py-2 !text-xs" />
-          <CopyButton text={aiPrompt} label="Copy AI Prompt" className="!border-[#8b5cf6]/50 !bg-[#8b5cf6]/20 !px-4 !py-2 !text-xs !text-white" />
+        <div className="flex flex-wrap items-center gap-2">
+          <CopyButton text={fullCode} label="Export TSX" className="h-9 px-4 text-[12.5px]" />
+          <CopyButton text={aiPrompt} label="Copy AI Prompt" className="h-9 px-4 text-[12.5px]" />
         </div>
       </header>
 
-      <div className="grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
+      <div className="grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
         {/* Left Composer Palette */}
-        <aside className="space-y-5">
-          <div className="pk-glass space-y-3 rounded-3xl p-5">
-            <h2 className="text-sm font-semibold text-white">Theme &amp; Copy</h2>
-            <label className="block space-y-1 text-xs text-[#a19cb8]">
+        <aside className="space-y-4">
+          <div className="rb-card space-y-3 p-5">
+            <h2 className="text-[14px] font-medium text-[var(--text-primary)]">Theme &amp; Copy</h2>
+            <label className="block space-y-1 text-[12px] text-[var(--text-muted)]">
               <span>Brand Name</span>
-              <input value={brand} onChange={(e) => setBrand(e.target.value)} className="w-full rounded-xl border border-white/12 bg-[#080412] px-3 py-2 text-xs text-white outline-none focus:border-[#8b5cf6]" />
+              <input value={brand} onChange={(e) => setBrand(e.target.value)} className="h-9 w-full rounded-[10px] bg-[var(--bg-body)] px-3 text-[12.5px] text-[var(--text-primary)] ring-1 ring-[var(--inset-border)] outline-none focus:ring-[var(--border-primary)]" />
             </label>
-            <label className="block space-y-1 text-xs text-[#a19cb8]">
+            <label className="block space-y-1 text-[12px] text-[var(--text-muted)]">
               <span>Hero Headline</span>
-              <input value={headline} onChange={(e) => setHeadline(e.target.value)} className="w-full rounded-xl border border-white/12 bg-[#080412] px-3 py-2 text-xs text-white outline-none focus:border-[#8b5cf6]" />
+              <input value={headline} onChange={(e) => setHeadline(e.target.value)} className="h-9 w-full rounded-[10px] bg-[var(--bg-body)] px-3 text-[12.5px] text-[var(--text-primary)] ring-1 ring-[var(--inset-border)] outline-none focus:ring-[var(--border-primary)]" />
             </label>
-            <label className="block space-y-1 text-xs text-[#a19cb8]">
+            <label className="block space-y-1 text-[12px] text-[var(--text-muted)]">
               <span>Accent Color</span>
               <div className="flex items-center gap-2">
-                <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="h-8 w-10 rounded border border-white/15 bg-transparent" />
-                <span className="font-mono text-xs text-white">{accent}</span>
+                <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} className="h-8 w-10 rounded-[6px] border border-[var(--inset-border)] bg-transparent" />
+                <span className="font-mono text-[12px] text-[var(--text-primary)]">{accent}</span>
               </div>
             </label>
           </div>
 
-          <div className="pk-glass space-y-2.5 rounded-3xl p-5">
-            <h2 className="text-sm font-semibold text-white">Add Section Block</h2>
+          <div className="rb-card space-y-2 p-5">
+            <h2 className="text-[14px] font-medium text-[var(--text-primary)]">Add Section Block</h2>
             {CATALOG_BLOCKS.map((item) => (
               <button
                 key={item.kind}
                 type="button"
                 onClick={() => addBlock(item.kind)}
-                className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-left transition hover:border-[#8b5cf6]/60 hover:bg-white/[0.06]"
+                className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-[10px] bg-[var(--bg-body)] px-3 py-2 text-left ring-1 ring-[var(--inset-border)] transition hover:bg-[var(--bg-elevated)]"
               >
                 <div>
-                  <div className="text-xs font-semibold text-white">{item.label}</div>
-                  <div className="text-[11px] text-[#a19cb8]">{item.summary}</div>
+                  <div className="text-[12.5px] font-medium text-[var(--text-primary)]">{item.label}</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">{item.summary}</div>
                 </div>
-                <Plus className="h-4 w-4 shrink-0 text-[#a78bfa]" />
+                <Plus className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
               </button>
             ))}
           </div>
         </aside>
 
         {/* Live Canvas + Export */}
-        <div className="space-y-5">
-          <div className="space-y-3 rounded-3xl border border-white/12 bg-[#060010] p-4 sm:p-6">
+        <div className="space-y-4">
+          <div className="space-y-3 rounded-[22px] border border-[var(--border-subtle)] bg-[#0b0b0c] p-4 sm:p-5">
             {blocks.length === 0 ? (
-              <div className="py-20 text-center text-sm text-[#a19cb8]">Add a section block from the left panel to begin assembling your page.</div>
+              <div className="py-20 text-center text-[13.5px] text-[var(--text-muted)]">Add a section block from the left panel to begin assembling your page.</div>
             ) : (
               blocks.map((block, idx) => (
                 <div
@@ -200,43 +212,42 @@ export function LandingBuilder() {
                     });
                     setDragIdx(null);
                   }}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d0919]/85 transition hover:border-[#8b5cf6]/60"
+                  className="group relative overflow-hidden rounded-[16px] border border-white/[0.08] bg-[#151517] transition hover:border-white/20"
                 >
-                  <div className="flex items-center justify-between border-b border-white/8 bg-white/[0.02] px-3.5 py-2 text-xs">
-                    <span className="inline-flex items-center gap-2 font-mono text-[#c4b5fd]">
-                      <GripVertical className="h-3.5 w-3.5 cursor-grab text-[#7c7696]" />
+                  <div className="flex items-center justify-between border-b border-white/[0.06] bg-white/[0.02] px-3.5 py-2 text-[12px]">
+                    <span className="inline-flex items-center gap-2 font-mono text-[#d6d6dc]">
+                      <GripVertical className="h-3.5 w-3.5 cursor-grab text-[#7c7c85]" />
                       {idx + 1}. {block.kind}
                     </span>
                     <div className="flex items-center gap-1">
-                      <button type="button" onClick={() => move(idx, -1)} aria-label="Move section up" className="rounded p-1 text-[#a19cb8] hover:bg-white/10 hover:text-white"><ArrowUp className="h-3.5 w-3.5" /></button>
-                      <button type="button" onClick={() => move(idx, 1)} aria-label="Move section down" className="rounded p-1 text-[#a19cb8] hover:bg-white/10 hover:text-white"><ArrowDown className="h-3.5 w-3.5" /></button>
-                      <button type="button" onClick={() => removeBlock(block.uid)} aria-label="Remove section" className="rounded p-1 text-[#a19cb8] hover:bg-rose-500/20 hover:text-rose-300"><Trash2 className="h-3.5 w-3.5" /></button>
+                      <button type="button" onClick={() => move(idx, -1)} aria-label="Move section up" className="cursor-pointer rounded-[6px] p-1 text-[#a4a4ab] hover:bg-white/10 hover:text-white"><ArrowUp className="h-3.5 w-3.5" /></button>
+                      <button type="button" onClick={() => move(idx, 1)} aria-label="Move section down" className="cursor-pointer rounded-[6px] p-1 text-[#a4a4ab] hover:bg-white/10 hover:text-white"><ArrowDown className="h-3.5 w-3.5" /></button>
+                      <button type="button" onClick={() => removeBlock(block.uid)} aria-label="Remove section" className="cursor-pointer rounded-[6px] p-1 text-[#a4a4ab] hover:bg-rose-500/20 hover:text-rose-300"><Trash2 className="h-3.5 w-3.5" /></button>
                     </div>
                   </div>
 
-                  {/* Live Rendered Section */}
                   <div className="p-6">
                     {block.kind === 'hero' && (
                       <div className="py-8 text-center">
-                        <span className="rounded-full border border-white/14 bg-white/[0.05] px-3 py-1 text-xs text-[#c4b5fd]">{brand}</span>
-                        <h3 className="mx-auto mt-4 max-w-xl font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white">{headline}</h3>
+                        <span className="rounded-[6px] border border-white/14 bg-white/[0.05] px-2.5 py-1 text-[11px] text-[#d6d6dc]">{brand}</span>
+                        <h3 className="mx-auto mt-4 max-w-xl text-[28px] font-medium tracking-[-0.04em] text-white">{headline}</h3>
                         <div className="mt-5 flex justify-center gap-2.5">
-                          <span style={{ backgroundColor: accent }} className="rounded-full px-5 py-2 text-xs font-semibold text-white">Get Started</span>
-                          <span className="rounded-full border border-white/15 px-5 py-2 text-xs text-white">Learn More</span>
+                          <span style={{ backgroundColor: accent, color: contrastText(accent) }} className="rounded-[9px] px-5 py-2 text-[12px] font-semibold">Get Started</span>
+                          <span className="rounded-[9px] border border-white/15 px-5 py-2 text-[12px] text-white">Learn More</span>
                         </div>
                       </div>
                     )}
                     {block.kind === 'logos' && (
-                      <div className="grid grid-cols-2 gap-4 text-center font-mono text-xs text-[#7c7696] sm:grid-cols-4">
+                      <div className="grid grid-cols-2 gap-4 text-center font-mono text-[11px] text-[#7c7c85] sm:grid-cols-4">
                         <span>[ Partner 01 ]</span><span>[ Partner 02 ]</span><span>[ Partner 03 ]</span><span>[ Partner 04 ]</span>
                       </div>
                     )}
                     {block.kind === 'bento' && (
                       <div className="grid gap-3 sm:grid-cols-2">
                         {['Speed', 'Security', 'Composability', 'Edge Ready'].map((t) => (
-                          <div key={t} className="rounded-xl border border-white/10 bg-[#080412] p-4">
-                            <div className="text-sm font-semibold text-white">{t}</div>
-                            <div className="mt-1 text-xs text-[#a19cb8]">Editable capability description slot.</div>
+                          <div key={t} className="rounded-[12px] border border-white/[0.06] bg-[#0b0b0c] p-4">
+                            <div className="text-[13.5px] font-medium text-white">{t}</div>
+                            <div className="mt-1 text-[12px] text-[#a4a4ab]">Editable capability description slot.</div>
                           </div>
                         ))}
                       </div>
@@ -244,9 +255,9 @@ export function LandingBuilder() {
                     {block.kind === 'pricing' && (
                       <div className="grid gap-3 sm:grid-cols-3">
                         {[['Starter', '$0'], ['Pro', '$29'], ['Scale', 'Custom']].map(([tier, price]) => (
-                          <div key={tier} className="rounded-xl border border-white/10 bg-[#080412] p-4">
-                            <div className="text-xs text-[#a19cb8]">{tier}</div>
-                            <div className="mt-1 text-2xl font-bold text-white">{price}</div>
+                          <div key={tier} className="rounded-[12px] border border-white/[0.06] bg-[#0b0b0c] p-4">
+                            <div className="text-[12px] text-[#a4a4ab]">{tier}</div>
+                            <div className="mt-1 text-[24px] font-medium text-white">{price}</div>
                           </div>
                         ))}
                       </div>
@@ -254,20 +265,20 @@ export function LandingBuilder() {
                     {block.kind === 'testimonials' && (
                       <div className="grid gap-3 sm:grid-cols-2">
                         {[1, 2].map((n) => (
-                          <div key={n} className="rounded-xl border border-white/10 bg-[#080412] p-4 text-xs text-[#d7d2ec]">
+                          <div key={n} className="rounded-[12px] border border-white/[0.06] bg-[#0b0b0c] p-4 text-[12px] text-[#d6d6dc]">
                             &ldquo;Editable quote slot #{n} — swap in a real customer review.&rdquo;
                           </div>
                         ))}
                       </div>
                     )}
                     {block.kind === 'cta' && (
-                      <div className="rounded-2xl border border-white/10 bg-[#140e28] p-8 text-center">
-                        <div className="font-[family-name:var(--font-display)] text-2xl font-bold text-white">Ready to build with {brand}?</div>
-                        <span style={{ backgroundColor: accent }} className="mt-4 inline-block rounded-full px-5 py-2 text-xs font-semibold text-white">Launch Now</span>
+                      <div className="rounded-[16px] border border-white/[0.08] bg-[#1b1b1e] p-8 text-center">
+                        <div className="text-[22px] font-medium tracking-[-0.03em] text-white">Ready to build with {brand}?</div>
+                        <span style={{ backgroundColor: accent, color: contrastText(accent) }} className="mt-4 inline-block rounded-[9px] px-5 py-2 text-[12px] font-semibold">Launch Now</span>
                       </div>
                     )}
                     {block.kind === 'footer' && (
-                      <div className="text-center text-xs text-[#7c7696]">{brand} · Built with Pixel-Kit</div>
+                      <div className="text-center text-[12px] text-[#7c7c85]">{brand} · Built with Pixel-Kit</div>
                     )}
                   </div>
                 </div>
@@ -275,21 +286,21 @@ export function LandingBuilder() {
             )}
           </div>
 
-          <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#080412]">
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
-              <span className="inline-flex items-center gap-2 font-mono text-xs text-[#a19cb8]">
-                <Code2 className="h-3.5 w-3.5 text-[#a78bfa]" /> Generated LandingPage.tsx
+          <section className="rb-card overflow-hidden p-1.5">
+            <div className="flex items-center justify-between px-4 py-2.5">
+              <span className="inline-flex items-center gap-2 font-mono text-[12px] text-[var(--text-muted)]">
+                <Code2 className="h-3.5 w-3.5" /> Generated LandingPage.tsx
               </span>
               <div className="flex items-center gap-2">
                 <CopyButton text={fullCode} label="Copy TSX" />
                 <CopyButton text={aiPrompt} label="AI Prompt" />
               </div>
             </div>
-            <pre className="max-h-72 overflow-auto p-4 font-mono text-xs leading-relaxed text-[#e6e1f7]">
+            <pre className="rb-inset max-h-72 overflow-auto p-4 font-mono text-[12px] leading-relaxed text-[var(--code-value)]">
               <code>{fullCode}</code>
             </pre>
-            <div className="border-t border-white/8 px-4 py-2 text-[11px] text-[#7c7696] flex items-center gap-1.5">
-              <Sparkles className="h-3 w-3 text-[#a78bfa]" /> Drag handles or arrow controls reorder sections cleanly for keyboard and mouse users.
+            <div className="flex items-center gap-1.5 px-4 py-2 text-[11px] text-[var(--text-dimmed)]">
+              <Sparkles className="h-3 w-3" /> Drag handles or arrow controls reorder sections cleanly for keyboard and mouse users.
             </div>
           </section>
         </div>

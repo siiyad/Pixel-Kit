@@ -197,40 +197,40 @@ export function CenterStage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-6 px-5 pb-24 pt-24 lg:px-8">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+    <div className="mx-auto max-w-[1440px] space-y-6 px-5 pb-24 pt-24 lg:px-7">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--inset-divider)] pb-6">
         <div>
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+          <h1 className="font-[var(--font-sans)] text-[clamp(32px,3.4vw,44px)] font-medium leading-[1.06] tracking-[-0.042em] text-[var(--text-primary)]">
             Center Stage
           </h1>
-          <p className="mt-1.5 text-sm text-[#a19cb8]">
-            Drop or paste (<kbd className="rounded border border-white/15 px-1 font-mono text-[11px]">Ctrl+V</kbd>) any screenshot to stage it inside a 3D frame and export locally.
+          <p className="mt-1.5 text-[14.5px] text-[var(--text-muted)]">
+            Drop or paste (<kbd className="rounded-[5px] bg-[var(--code-chip)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-primary)]">Ctrl+V</kbd>) any screenshot to stage it inside a 3D frame and export locally.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <input ref={fileInputRef} type="file" accept="image/*" onChange={handleInput} className="hidden" />
-          <button type="button" onClick={() => fileInputRef.current?.click()} className="pk-btn-ghost !px-4 !py-2 !text-xs">
+          <button type="button" onClick={() => fileInputRef.current?.click()} className="rb-btn-ghost h-9 px-4 text-[12.5px]">
             <Upload className="h-3.5 w-3.5" />
             Upload Screenshot
           </button>
-          <button type="button" onClick={exportPng} className="pk-btn-accent !px-4 !py-2 !text-xs">
+          <button type="button" onClick={exportPng} className="rb-btn-primary h-9 px-4 text-[12.5px]">
             <Download className="h-3.5 w-3.5" />
             {exportMsg || 'Export PNG'}
           </button>
         </div>
       </header>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         {/* Interactive Drop & Preview Stage */}
         <div
           onDragOver={(e) => e.preventDefault()}
           onDrop={handleDrop}
-          className="relative flex min-h-[520px] items-center justify-center overflow-hidden rounded-3xl border border-white/14 transition"
+          className="relative flex min-h-[520px] items-center justify-center overflow-hidden rounded-[22px] border border-[var(--border-subtle)] transition"
           style={{ background: activeBackdrop.css, padding }}
         >
-          <div style={{ perspective: '1200px' }} className="w-full flex items-center justify-center">
+          <div style={{ perspective: '1200px' }} className="flex w-full items-center justify-center">
             <div
-              className="relative overflow-hidden border border-white/22 bg-[#0d0919] transition-transform duration-200"
+              className="relative overflow-hidden border border-white/20 bg-[#0b0b0c] transition-transform duration-200"
               style={{
                 width: frame === 'phone' ? 280 : '100%',
                 maxWidth: frame === 'phone' ? 280 : 760,
@@ -239,39 +239,37 @@ export function CenterStage() {
                 transform: `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`,
               }}
             >
-              {/* Frame Chrome */}
               {frame === 'browser' && (
-                <div className="flex items-center gap-2 border-b border-white/10 bg-[#151026] px-4 py-2.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-                  <span className="ml-3 truncate rounded-full bg-white/[0.06] px-3 py-0.5 font-mono text-[10px] text-[#a19cb8]">
+                <div className="flex items-center gap-2 border-b border-white/10 bg-[#151517] px-4 py-2.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                  <span className="ml-3 truncate rounded-[6px] bg-white/[0.06] px-3 py-0.5 font-mono text-[10px] text-[#a4a4ab]">
                     {imageName}
                   </span>
                 </div>
               )}
               {frame === 'phone' && (
-                <div className="flex justify-center bg-[#090612] py-2">
+                <div className="flex justify-center bg-[#0b0b0c] py-2">
                   <span className="h-2 w-16 rounded-full bg-white/20" />
                 </div>
               )}
               {frame === 'laptop' && (
-                <div className="flex justify-center bg-[#141022] py-1.5">
+                <div className="flex justify-center bg-[#151517] py-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
                 </div>
               )}
 
-              {/* Screen Surface */}
               <div className={frame === 'phone' ? 'aspect-[9/16]' : 'aspect-[16/10]'}>
                 {image ? (
                   <img src={image.src} alt="Staged screenshot preview" className="h-full w-full object-cover" />
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#140c2b] via-[#2b1560] to-[#090614] p-8 text-center">
-                    <div className="font-[family-name:var(--font-display)] text-2xl font-bold text-white sm:text-3xl">
+                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#151517] via-[#1b1b20] to-[#0b0b0c] p-8 text-center">
+                    <div className="text-[26px] font-medium tracking-[-0.04em] text-[#fafafa] sm:text-[32px]">
                       Pixel-Kit Stage
                     </div>
-                    <p className="mt-2 max-w-xs font-mono text-xs text-[#c4b5fd]">
-                      Drop an image, upload a file, or press Ctrl+V to preview it in 3D
+                    <p className="mt-2 max-w-xs font-mono text-[11.5px] text-[#a4a4ab]">
+                      Drop an image, upload a file, or press Ctrl+V to frame it in 3D
                     </p>
                   </div>
                 )}
@@ -282,9 +280,9 @@ export function CenterStage() {
         </div>
 
         {/* Right Control Rail */}
-        <aside className="pk-glass h-fit space-y-5 rounded-3xl p-6">
-          <div className="space-y-2.5">
-            <div className="text-xs font-semibold text-white">Device Frame</div>
+        <aside className="rb-card h-fit space-y-5 p-5">
+          <div className="space-y-2">
+            <div className="text-[12.5px] font-medium text-[var(--text-primary)]">Device Frame</div>
             <div className="grid grid-cols-3 gap-1.5">
               {[
                 { id: 'browser', label: 'Browser', icon: Monitor },
@@ -295,10 +293,10 @@ export function CenterStage() {
                   key={id}
                   type="button"
                   onClick={() => setFrame(id as FrameKind)}
-                  className={`flex cursor-pointer flex-col items-center gap-1.5 rounded-xl border py-2.5 text-[11px] font-medium transition ${
+                  className={`flex cursor-pointer flex-col items-center gap-1.5 rounded-[10px] py-2.5 text-[11px] font-medium transition ${
                     frame === id
-                      ? 'border-[#8b5cf6] bg-[#8b5cf6]/20 text-white'
-                      : 'border-white/10 bg-white/[0.03] text-[#a19cb8] hover:text-white'
+                      ? 'bg-[var(--text-primary)] text-[var(--bg-body)]'
+                      : 'bg-[var(--bg-elevated)] text-[var(--text-muted)] ring-1 ring-[var(--inset-border)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -308,49 +306,55 @@ export function CenterStage() {
             </div>
           </div>
 
-          <div className="space-y-2.5">
-            <div className="text-xs font-semibold text-white">Backdrop</div>
+          <div className="space-y-2">
+            <div className="text-[12.5px] font-medium text-[var(--text-primary)]">Backdrop</div>
             <div className="grid grid-cols-2 gap-2">
               {BACKDROPS.map((b) => (
                 <button
                   key={b.id}
                   type="button"
                   onClick={() => setBackdropId(b.id)}
-                  className={`cursor-pointer rounded-xl border p-2 text-left transition ${
-                    backdropId === b.id ? 'border-[#8b5cf6] bg-white/[0.06]' : 'border-white/10 hover:border-white/25'
+                  className={`cursor-pointer rounded-[10px] p-1.5 text-left transition ${
+                    backdropId === b.id
+                      ? 'bg-[var(--bg-elevated)] ring-1 ring-[var(--text-primary)]'
+                      : 'bg-[var(--bg-body)] ring-1 ring-[var(--inset-border)] hover:ring-[var(--border-primary)]'
                   }`}
                 >
-                  <div className="h-8 w-full rounded-lg" style={{ background: b.css }} />
-                  <div className="mt-1.5 text-[11px] text-[#d7d2ec]">{b.label}</div>
+                  <div className="h-8 w-full rounded-[6px]" style={{ background: b.css }} />
+                  <div className="mt-1.5 text-[11px] text-[var(--text-secondary)]">{b.label}</div>
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="space-y-3.5 border-t border-white/10 pt-4">
+          <div className="space-y-2.5 border-t border-[var(--inset-divider)] pt-4">
             {[
               { id: 'tiltX', label: 'Tilt X', value: tiltX, min: -24, max: 24, unit: '°', set: setTiltX },
               { id: 'tiltY', label: 'Tilt Y', value: tiltY, min: -24, max: 24, unit: '°', set: setTiltY },
               { id: 'padding', label: 'Padding', value: padding, min: 20, max: 110, unit: 'px', set: setPadding },
               { id: 'shadow', label: 'Shadow Depth', value: shadowDepth, min: 0, max: 80, unit: 'px', set: setShadowDepth },
               { id: 'radius', label: 'Corner Radius', value: radius, min: 4, max: 32, unit: 'px', set: setRadius },
-            ].map((s) => (
-              <div key={s.id} className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
-                  <label htmlFor={`cs-${s.id}`} className="text-[#d7d2ec]">{s.label}</label>
-                  <span className="font-mono text-[#a78bfa]">{s.value}{s.unit}</span>
+            ].map((s) => {
+              const pct = Math.max(0, Math.min(100, ((s.value - s.min) / (s.max - s.min)) * 100));
+              return (
+                <div key={s.id} className="rb-scrubber">
+                  <div className="rb-scrubber-fill" style={{ width: `${pct}%` }} />
+                  <div className="rb-scrubber-ticks" />
+                  <div className="rb-scrubber-thumb" style={{ left: `${pct}%` }} />
+                  <span className="pointer-events-none relative z-10 text-[12px] text-[var(--text-muted)]">{s.label}</span>
+                  <span className="pointer-events-none relative z-10 font-mono text-[11.5px] font-medium text-[var(--text-primary)]">{s.value}{s.unit}</span>
+                  <input
+                    id={`cs-${s.id}`}
+                    aria-label={s.label}
+                    type="range"
+                    min={s.min}
+                    max={s.max}
+                    value={s.value}
+                    onChange={(e) => s.set(Number(e.target.value))}
+                  />
                 </div>
-                <input
-                  id={`cs-${s.id}`}
-                  type="range"
-                  className="pk-range"
-                  min={s.min}
-                  max={s.max}
-                  value={s.value}
-                  onChange={(e) => s.set(Number(e.target.value))}
-                />
-              </div>
-            ))}
+              );
+            })}
           </div>
         </aside>
       </div>

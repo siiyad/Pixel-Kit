@@ -1,46 +1,40 @@
 import { MotionConfig } from 'motion/react';
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { PreferencesProvider } from '@/components/PreferencesProvider';
 import { SiteChrome } from '@/components/SiteChrome';
+import { ToastProvider } from '@/components/Toast';
 import './globals.css';
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-plus-jakarta-sans',
-});
-
-const inter = Inter({
+const geist = Geist({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
+  variable: '--font-geist',
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
-  variable: '--font-jetbrains-mono',
+  variable: '--font-geist-mono',
 });
 
 export const metadata: Metadata = {
-  title: 'Pixel-Kit — Open-Source React Components & Website Marketplace',
+  title: 'Pixel-Kit — Animated React Components & Open-Source Websites',
   description:
-    '100% free MIT open-source animated React components, interactive browser studios, Git-ready standalone websites, and a 4-variant shadcn-compatible AI registry.',
+    'Free, MIT open-source animated React components, interactive browser studios, Git-ready standalone websites, and a 4-variant shadcn-compatible registry.',
   metadataBase: new URL('https://pixel-kit.pages.dev'),
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="bg-[#060010] text-white antialiased">
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <body className="bg-[var(--bg-body)] text-[var(--text-primary)] antialiased">
         <MotionConfig reducedMotion="user">
           <PreferencesProvider>
-            <SiteChrome>{children}</SiteChrome>
+            <ToastProvider>
+              <SiteChrome>{children}</SiteChrome>
+            </ToastProvider>
           </PreferencesProvider>
         </MotionConfig>
       </body>

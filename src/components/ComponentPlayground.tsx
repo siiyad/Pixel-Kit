@@ -3,28 +3,33 @@
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
   Code2,
-  Download,
+  Copy,
   Eye,
+  Heart,
+  Link2,
   Maximize2,
   Monitor,
   RotateCcw,
   Smartphone,
   Sparkles,
-  Star,
   Tablet,
   Terminal,
   X,
 } from 'lucide-react';
 import { strToU8, zipSync } from 'fflate';
-import { motion } from 'motion/react';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { GENERATED_COMPONENT_SUMMARIES } from '@/generated/registry-index';
 import { buildAiPrompt, formatUsage, type ComponentMeta } from '@/lib/catalog';
 import { flavorFrom, SITE_URL, type FlavorId } from '@/lib/utils';
 import { CopyButton } from './CopyButton';
 import { usePrefs, type PackageManager } from './PreferencesProvider';
 import { RegistryPreview } from './RegistryPreview';
+import { useToast } from './Toast';
 import { useFavoriteComponents } from './useFavorites';
 
 interface PlaygroundProps {
@@ -38,7 +43,7 @@ interface PlaygroundProps {
 }
 
 type ActiveTab = 'preview' | 'code' | 'prompt';
-type StageBg = 'grid' | 'dots' | 'aurora' | 'light';
+type StageBg = 'plain' | 'grid' | 'dots' | 'light';
 type ViewportMode = 'full' | 'tablet' | 'mobile';
 
 const PM_LIST: PackageManager[] = ['npm', 'pnpm', 'yarn', 'bun'];
@@ -61,15 +66,39 @@ export function ComponentPlayground({
 }: PlaygroundProps) {
   const { lang, style, pm, setLang, setStyle, setPm } = usePrefs();
   const { has, toggle } = useFavoriteComponents();
+  const { notify } = useToast();
+  const aiMenuRef = useRef<HTMLDivElement | null>(null);
+  const [aiMenuOpen, setAiMenuOpen] = useState(false);
   const [tab, setTab] = useState<ActiveTab>('preview');
-  const [stageBg, setStageBg] = useState<StageBg>('grid');
+  const [stageBg, setStageBg] = useState<StageBg>('plain');
   const [viewport, setViewport] = useState<ViewportMode>('full');
   const [installMode, setInstallMode] = useState<'cli' | 'manual'>('cli');
   const [replayKey, setReplayKey] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
+  const [sharedCopied, setSharedCopied] = useState(false);
   const [values, setValues] = useState<Record<string, string | number | boolean>>(meta.defaults);
 
+  const related = useMemo(
+    () =>
+      GENERATED_COMPONENT_SUMMARIES.filter(
+        (c) => c.category === meta.category && c.name !== meta.name
+      ).slice(0, 4),
+    [meta.category, meta.name]
+  );
+
+  useEffect(() => {
+    if (!aiMenuOpen) return;
+    const onClick = (e: MouseEvent) => {
+      if (aiMenuRef.current && !aiMenuRef.current.contains(e.target as Node)) setAiMenuOpen(false);
+    };
+    window.addEventListener('mousedown', onClick);
+    return () => window.removeEventListener('mousedown', onClick);
+  }, [aiMenuOpen]);
+
   const isSaved = has(meta.name);
+  const flavor = flavorFrom(lang, style);
+  const currentSource = sources[flavor];
+  const currentHtml = highlightedSources[flavor];
 
   useEffect(() => {
     if (!fullscreen) return;
@@ -79,10 +108,6 @@ export function ComponentPlayground({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [fullscreen]);
-
-  const flavor = flavorFrom(lang, style);
-  const currentSource = sources[flavor];
-  const currentHtml = highlightedSources[flavor];
 
   const liveUsage = useMemo(() => formatUsage(meta, values), [meta, values]);
   const aiPrompt = useMemo(() => buildAiPrompt(meta, flavor, values), [meta, flavor, values]);
@@ -99,16 +124,16 @@ export function ComponentPlayground({
   }, [meta.dependencies, pm]);
 
   const stageBgClass =
-    stageBg === 'dots'
-      ? 'pk-stage-dots'
-      : stageBg === 'aurora'
-        ? 'pk-stage-aurora'
+    stageBg === 'grid'
+      ? 'pk-stage-grid'
+      : stageBg === 'dots'
+        ? 'pk-stage-dots'
         : stageBg === 'light'
           ? 'pk-stage-light'
-          : 'pk-stage-grid';
+          : 'pk-stage-plain';
 
   const stageWidthClass =
-    viewport === 'mobile' ? 'max-w-[390px]' : viewport === 'tablet' ? 'max-w-[740px]' : 'max-w-full';
+    viewport === 'mobile' ? 'max-w-[375px]' : viewport === 'tablet' ? 'max-w-[768px]' : 'max-w-full';
 
   const isFill = meta.stageHint === 'fill';
 
@@ -116,14 +141,35 @@ export function ComponentPlayground({
     setValues((prev) => ({ ...prev, [key]: val }));
   };
 
+  const copyShareUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setSharedCopied(true);
+      notify('Share link copied');
+      window.setTimeout(() => setSharedCopied(false), 1500);
+    } catch {
+      setSharedCopied(false);
+    }
+  };
+
+  const copyQuick = async (text: string, msg: string) => {
+    setAiMenuOpen(false);
+    try {
+      await navigator.clipboard.writeText(text);
+      notify(msg);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
   const downloadBundle = () => {
     const ext = lang === 'TS' ? 'tsx' : 'jsx';
     const entries: Record<string, Uint8Array> = {
       [`${meta.name}.${ext}`]: strToU8(currentSource),
       'README.md': strToU8(
-        `# ${meta.name} (${flavor})\n\n${meta.description}\n\n## Install Dependencies\n${
-          meta.dependencies.length ? `npm install ${meta.dependencies.join(' ')}` : 'Zero external dependencies required.'
-        }\n\n## Registry Docs\n${SITE_URL}/docs/${meta.category}/${meta.slug}\n\nLicense: MIT (Open Source)\n`
+        `# ${meta.name} (${flavor})\n\n${meta.description}\n\n## Dependencies\n${
+          meta.dependencies.length ? `npm install ${meta.dependencies.join(' ')}` : 'Zero external dependencies.'
+        }\n\n## Docs\n${SITE_URL}/docs/${meta.category}/${meta.slug}\n\nLicense: MIT\n`
       ),
     };
     if (style === 'CSS' && cssSource) {
@@ -141,53 +187,22 @@ export function ComponentPlayground({
   };
 
   return (
-    <article className="space-y-8">
-      {/* Header */}
-      <header className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-6">
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#a19cb8]">
-            <Link href="/components" className="hover:text-white">Components</Link>
-            <span>/</span>
-            <span className="capitalize">{meta.category.replace('-', ' ')}</span>
-            <span>/</span>
-            <span className="text-white">{meta.name}</span>
-            <span className="ml-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
-              MIT · Free
-            </span>
-          </div>
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
-            {meta.name}
-          </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-[#a19cb8]">{meta.description}</p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <button
-            type="button"
-            onClick={() => toggle(meta.name)}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium transition ${
-              isSaved
-                ? 'border-amber-400/50 bg-amber-500/15 text-amber-200'
-                : 'border-white/12 bg-white/[0.04] text-[#d7d2ec] hover:border-white/24 hover:text-white'
-            }`}
-          >
-            <Star className={`h-3.5 w-3.5 ${isSaved ? 'fill-amber-300 text-amber-300' : ''}`} />
-            {isSaved ? 'Saved' : 'Save'}
-          </button>
-          <button
-            type="button"
-            onClick={downloadBundle}
-            className="pk-btn-primary !px-4 !py-2 !text-xs"
-          >
-            <Download className="h-3.5 w-3.5" />
-            Download .zip ({flavor})
-          </button>
-        </div>
+    <article className="space-y-6">
+      {/* Header matching React Bits 2.0 */}
+      <header className="space-y-2 pb-1">
+        <h1 className="font-[var(--font-sans)] text-[clamp(34px,3.6vw,46px)] font-medium leading-[1.08] tracking-[-0.042em] text-[var(--text-primary)]">
+          {meta.name}
+        </h1>
+        <p className="max-w-2xl text-[15px] leading-relaxed text-[var(--text-muted)]">{meta.description}</p>
       </header>
 
-      {/* Segmented Tab Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" aria-label="Component documentation views" className="inline-flex rounded-full border border-white/10 bg-[#0c0818]/90 p-1">
+      {/* Toolbar matching React Bits 2.0 */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div
+          role="tablist"
+          aria-label="Component documentation views"
+          className="inline-flex h-9 items-center gap-0.5 rounded-[10px] bg-[var(--bg-card)] p-0.5 ring-1 ring-[var(--inset-border)]"
+        >
           {[
             { id: 'preview', label: 'Preview', icon: Eye },
             { id: 'code', label: 'Code', icon: Code2 },
@@ -201,71 +216,140 @@ export function ComponentPlayground({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setTab(id as ActiveTab)}
-                className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition ${
-                  active ? 'text-white' : 'text-[#a19cb8] hover:text-white'
+                className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium transition ${
+                  active
+                    ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)] ring-1 ring-[var(--shell-border)]'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                {active && (
-                  <motion.span
-                    layoutId="pk-doc-tab"
-                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#8b5cf6]"
-                  />
-                )}
-                <Icon className="relative z-10 h-3.5 w-3.5" />
-                <span className="relative z-10">{label}</span>
+                <Icon className="h-3.5 w-3.5" />
+                <span>{label}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Global flavor indicator/quick toggle */}
-        <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-full border border-white/10 bg-[#0c0818]/85 p-0.5 text-xs">
-            {(['JS', 'TS'] as const).map((item) => (
+        <div className="flex flex-wrap items-center gap-1.5">
+          {/* Viewport switcher */}
+          <div className="hidden h-9 items-center gap-0.5 rounded-[10px] bg-[var(--bg-card)] p-0.5 ring-1 ring-[var(--inset-border)] sm:inline-flex">
+            {[
+              { id: 'full', label: 'Desktop width', icon: Monitor },
+              { id: 'tablet', label: 'Tablet width', icon: Tablet },
+              { id: 'mobile', label: 'Mobile width', icon: Smartphone },
+            ].map(({ id, label, icon: Icon }) => (
               <button
-                key={item}
+                key={id}
                 type="button"
-                onClick={() => setLang(item)}
-                className={`cursor-pointer rounded-full px-2.5 py-1 font-mono font-medium transition ${
-                  lang === item ? 'bg-white text-[#060010]' : 'text-[#a19cb8] hover:text-white'
+                aria-label={label}
+                onClick={() => setViewport(id as ViewportMode)}
+                className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] transition ${
+                  viewport === id
+                    ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                {item}
+                <Icon className="h-3.5 w-3.5" />
               </button>
             ))}
           </div>
-          <div className="inline-flex rounded-full border border-white/10 bg-[#0c0818]/85 p-0.5 text-xs">
-            {(['CSS', 'TW'] as const).map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setStyle(item)}
-                className={`cursor-pointer rounded-full px-2.5 py-1 font-mono font-medium transition ${
-                  style === item ? 'bg-[#8b5cf6] text-white' : 'text-[#a19cb8] hover:text-white'
-                }`}
-              >
-                {item === 'TW' ? 'Tailwind' : 'CSS'}
-              </button>
-            ))}
+
+          {/* Favorite / Share / Expand */}
+          <div className="inline-flex h-9 items-center gap-0.5 rounded-[10px] bg-[var(--bg-card)] p-0.5 ring-1 ring-[var(--inset-border)]">
+            <button
+              type="button"
+              onClick={() => toggle(meta.name)}
+              aria-label={isSaved ? 'Remove from favorites' : 'Add to favorites'}
+              className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] transition ${
+                isSaved ? 'text-[#f43f5e]' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              <Heart className={`h-3.5 w-3.5 ${isSaved ? 'fill-current' : ''}`} />
+            </button>
+            <button
+              type="button"
+              onClick={() => void copyShareUrl()}
+              aria-label="Copy share link"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] text-[var(--text-muted)] transition hover:text-[var(--text-primary)]"
+            >
+              {sharedCopied ? <Check className="h-3.5 w-3.5 text-[#4ade80]" /> : <Link2 className="h-3.5 w-3.5" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setFullscreen(true)}
+              aria-label="Open fullscreen preview"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] text-[var(--text-muted)] transition hover:text-[var(--text-primary)]"
+            >
+              <Maximize2 className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          {/* Copy for AI Dropdown matching React Bits 2.0 */}
+          <div ref={aiMenuRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setAiMenuOpen((v) => !v)}
+              aria-expanded={aiMenuOpen}
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[10px] bg-[var(--bg-card)] px-3 text-[12.5px] font-medium text-[var(--text-primary)] ring-1 ring-[var(--inset-border)] transition hover:bg-[var(--bg-elevated)]"
+            >
+              <Copy className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+              <span>Copy for AI</span>
+              <ChevronDown className="h-3 w-3 text-[var(--text-muted)]" />
+            </button>
+            {aiMenuOpen && (
+              <div className="rb-card absolute right-0 top-11 z-40 w-[236px] space-y-0.5 rounded-[14px] p-1.5 shadow-2xl">
+                {[
+                  { label: 'Copy AI Prompt (md)', fn: () => copyQuick(aiPrompt, 'AI prompt copied') },
+                  { label: `Copy shadcn CLI (${flavor})`, fn: () => copyQuick(shadcnCmd, 'shadcn CLI copied') },
+                  { label: `Copy jsrepo CLI (${flavor})`, fn: () => copyQuick(jsrepoCmd, 'jsrepo CLI copied') },
+                  { label: `Copy Raw Source (${flavor})`, fn: () => copyQuick(currentSource, 'Source code copied') },
+                  { label: 'Download ZIP Bundle', fn: () => { setAiMenuOpen(false); downloadBundle(); notify(`Downloaded ${meta.name}-${flavor}.zip`); } },
+                ].map((opt) => (
+                  <button
+                    key={opt.label}
+                    type="button"
+                    onClick={() => void opt.fn()}
+                    className="flex w-full cursor-pointer items-center rounded-[9px] px-3 py-2 text-left text-[12px] text-[var(--text-secondary)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
 
       {/* PREVIEW TAB */}
       {tab === 'preview' && (
-        <div className="space-y-8">
-          {/* Live Stage */}
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#0c0818]/85 p-1 text-xs">
-                {(['grid', 'dots', 'aurora', 'light'] as const).map((bg) => (
+        <div className="space-y-6">
+          {/* Pure #0b0b0c Rounded Stage matching React Bits 2.0 */}
+          <div className={`mx-auto transition-[max-width] duration-300 ${stageWidthClass}`}>
+            <div
+              className={`relative flex w-full items-center justify-center overflow-hidden rounded-[22px] border border-[var(--border-subtle)] ${stageBgClass} ${
+                isFill ? 'h-[480px] p-0' : 'min-h-[400px] p-8 sm:p-12'
+              }`}
+            >
+              {/* Top-right floating Refresh button */}
+              <button
+                type="button"
+                onClick={() => setReplayKey((k) => k + 1)}
+                aria-label="Replay animation"
+                className="absolute right-3.5 top-3.5 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] bg-[var(--bg-card)]/90 text-[var(--text-muted)] ring-1 ring-[var(--inset-border)] backdrop-blur transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+              >
+                <RotateCcw className="h-4 w-4" />
+              </button>
+
+              {/* Subtle bottom-right stage background toggle */}
+              <div className="absolute bottom-3.5 right-3.5 z-20 inline-flex items-center gap-0.5 rounded-[8px] bg-[var(--bg-card)]/85 p-0.5 text-[11px] ring-1 ring-[var(--inset-border)] backdrop-blur">
+                {(['plain', 'grid', 'dots', 'light'] as const).map((bg) => (
                   <button
                     key={bg}
                     type="button"
                     onClick={() => setStageBg(bg)}
-                    className={`cursor-pointer rounded-full px-2.5 py-1 capitalize transition ${
-                      stageBg === bg ? 'bg-white/14 text-white' : 'text-[#a19cb8] hover:text-white'
+                    className={`cursor-pointer rounded-[6px] px-2 py-0.5 capitalize transition ${
+                      stageBg === bg
+                        ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     {bg}
@@ -273,162 +357,155 @@ export function ComponentPlayground({
                 ))}
               </div>
 
-              <div className="flex items-center gap-2">
-                <div className="hidden items-center gap-0.5 rounded-full border border-white/10 bg-[#0c0818]/85 p-1 sm:inline-flex">
-                  {[
-                    { id: 'full', label: 'Full width', icon: Monitor },
-                    { id: 'tablet', label: 'Tablet width', icon: Tablet },
-                    { id: 'mobile', label: 'Mobile width', icon: Smartphone },
-                  ].map(({ id, label, icon: Icon }) => (
-                    <button
-                      key={id}
-                      type="button"
-                      aria-label={label}
-                      onClick={() => setViewport(id as ViewportMode)}
-                      className={`cursor-pointer rounded-full p-1.5 transition ${
-                        viewport === id ? 'bg-white/14 text-white' : 'text-[#a19cb8] hover:text-white'
-                      }`}
-                    >
-                      <Icon className="h-3.5 w-3.5" />
-                    </button>
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setFullscreen(true)}
-                  aria-label="Open fullscreen preview"
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-white transition hover:border-[#8b5cf6] hover:bg-[#8b5cf6]/20"
-                >
-                  <Maximize2 className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Expand</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setReplayKey((k) => k + 1)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-white transition hover:border-[#8b5cf6] hover:bg-[#8b5cf6]/20"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                  Replay
-                </button>
-              </div>
-            </div>
-
-            <div className={`mx-auto transition-[max-width] duration-300 ${stageWidthClass}`}>
-              <div
-                className={`relative flex min-h-[360px] w-full items-center justify-center overflow-hidden rounded-3xl border border-white/12 shadow-[0_24px_80px_rgba(0,0,0,0.45)] ${stageBgClass} ${
-                  isFill ? 'h-[420px] p-0' : 'p-8 sm:p-12'
-                }`}
-              >
-                <div key={replayKey} className={isFill ? 'h-full w-full' : 'flex w-full items-center justify-center'}>
-                  <RegistryPreview name={meta.name} props={values} />
-                </div>
+              <div key={replayKey} className={isFill ? 'h-full w-full' : 'flex w-full items-center justify-center'}>
+                <RegistryPreview name={meta.name} props={values} />
               </div>
             </div>
           </div>
 
-          {/* Customize Panel */}
+          {/* Customize Frame — Exact React Bits 2.0 Scrubber Track Grid */}
           {meta.controls.length > 0 && (
-            <section className="pk-glass rounded-3xl p-6">
-              <div className="mb-5 flex items-center justify-between">
-                <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-white">Customize</h2>
+            <section className="rb-card p-5">
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-[15px] font-medium text-[var(--text-primary)]">Customize</h2>
                 <button
                   type="button"
                   onClick={() => setValues(meta.defaults)}
-                  className="cursor-pointer text-xs font-medium text-[#a19cb8] hover:text-white"
+                  className="cursor-pointer text-[12px] text-[var(--text-muted)] transition hover:text-[var(--text-primary)]"
                 >
-                  Reset defaults
+                  Reset
                 </button>
               </div>
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                 {meta.controls.map((ctrl) => {
                   const val = values[ctrl.key];
-                  return (
-                    <div key={ctrl.key} className="space-y-2">
-                      <div className="flex items-center justify-between text-xs">
-                        <label htmlFor={`ctrl-${ctrl.key}`} className="font-medium text-[#d7d2ec]">
-                          {ctrl.label}
-                        </label>
-                        {ctrl.type === 'range' && (
-                          <span className="font-mono text-[#a78bfa]">
-                            {String(val)}
-                            {ctrl.unit ?? ''}
-                          </span>
-                        )}
-                      </div>
 
-                      {ctrl.type === 'range' && (
+                  if (ctrl.type === 'range') {
+                    const min = ctrl.min ?? 0;
+                    const max = ctrl.max ?? 100;
+                    const num = Number(val);
+                    const pct = Math.max(0, Math.min(100, ((num - min) / Math.max(max - min, 0.0001)) * 100));
+                    return (
+                      <div key={ctrl.key} className="rb-scrubber">
+                        <div className="rb-scrubber-fill" style={{ width: `${pct}%` }} />
+                        <div className="rb-scrubber-ticks" />
+                        <div className="rb-scrubber-thumb" style={{ left: `${pct}%` }} />
+                        <span className="pointer-events-none relative z-10 text-[12.5px] text-[var(--text-muted)]">
+                          {ctrl.label}
+                        </span>
+                        <span className="pointer-events-none relative z-10 font-mono text-[12px] font-medium text-[var(--text-primary)] tabular-nums">
+                          {String(val)}
+                          {ctrl.unit ?? ''}
+                        </span>
                         <input
                           id={`ctrl-${ctrl.key}`}
+                          aria-label={ctrl.label}
                           type="range"
-                          className="pk-range"
-                          min={ctrl.min}
-                          max={ctrl.max}
+                          min={min}
+                          max={max}
                           step={ctrl.step ?? 1}
-                          value={Number(val)}
+                          value={num}
                           onChange={(e) => setVal(ctrl.key, Number(e.target.value))}
                         />
-                      )}
+                      </div>
+                    );
+                  }
 
-                      {ctrl.type === 'boolean' && (
+                  if (ctrl.type === 'boolean') {
+                    return (
+                      <div
+                        key={ctrl.key}
+                        className="flex h-10 items-center justify-between rounded-[10px] border border-[var(--inset-border)] bg-[var(--bg-elevated)] px-3"
+                      >
+                        <label htmlFor={`ctrl-${ctrl.key}`} className="text-[12.5px] text-[var(--text-muted)]">
+                          {ctrl.label}
+                        </label>
                         <button
                           id={`ctrl-${ctrl.key}`}
                           type="button"
                           role="switch"
                           aria-checked={Boolean(val)}
                           onClick={() => setVal(ctrl.key, !val)}
-                          className={`flex h-7 w-12 cursor-pointer items-center rounded-full border border-white/15 p-0.5 transition ${
-                            val ? 'justify-end bg-[#8b5cf6]' : 'justify-start bg-white/10'
+                          className={`flex h-5 w-9 cursor-pointer items-center rounded-full p-0.5 transition ${
+                            val ? 'justify-end bg-[#d4d4d8]' : 'justify-start bg-[#38383d]'
                           }`}
                         >
-                          <span className="block h-5 w-5 rounded-full bg-white shadow" />
+                          <span className={`block h-4 w-4 rounded-full shadow ${val ? 'bg-[#0b0b0c]' : 'bg-[#fafafa]'}`} />
                         </button>
-                      )}
+                      </div>
+                    );
+                  }
 
-                      {ctrl.type === 'select' && (
+                  if (ctrl.type === 'select') {
+                    return (
+                      <div
+                        key={ctrl.key}
+                        className="flex h-10 items-center justify-between gap-2 rounded-[10px] border border-[var(--inset-border)] bg-[var(--bg-elevated)] px-3"
+                      >
+                        <label htmlFor={`ctrl-${ctrl.key}`} className="shrink-0 text-[12.5px] text-[var(--text-muted)]">
+                          {ctrl.label}
+                        </label>
                         <select
                           id={`ctrl-${ctrl.key}`}
                           value={String(val)}
                           onChange={(e) => setVal(ctrl.key, e.target.value)}
-                          className="w-full rounded-xl border border-white/12 bg-[#0a0614] px-3 py-2 text-xs text-white outline-none focus:border-[#8b5cf6]"
+                          className="cursor-pointer bg-transparent text-right text-[12.5px] font-medium text-[var(--text-primary)] outline-none"
                         >
                           {(ctrl.options ?? []).map((opt) => (
-                            <option key={opt} value={opt}>
+                            <option key={opt} value={opt} className="bg-[#151517] text-[#fafafa]">
                               {opt}
                             </option>
                           ))}
                         </select>
-                      )}
+                      </div>
+                    );
+                  }
 
-                      {ctrl.type === 'color' && (
-                        <div className="flex items-center gap-2.5">
+                  if (ctrl.type === 'color') {
+                    return (
+                      <div
+                        key={ctrl.key}
+                        className="flex h-10 items-center justify-between gap-2 rounded-[10px] border border-[var(--inset-border)] bg-[var(--bg-elevated)] px-3"
+                      >
+                        <label htmlFor={`ctrl-${ctrl.key}`} className="shrink-0 text-[12.5px] text-[var(--text-muted)]">
+                          {ctrl.label}
+                        </label>
+                        <div className="flex items-center gap-2">
                           <input
                             id={`ctrl-${ctrl.key}`}
                             type="color"
                             value={String(val)}
                             onChange={(e) => setVal(ctrl.key, e.target.value)}
-                            className="h-8 w-10 cursor-pointer rounded-lg border border-white/15 bg-transparent"
+                            className="h-6 w-6 cursor-pointer overflow-hidden rounded-[6px] border border-white/15 bg-transparent"
                           />
                           <input
                             id={`ctrl-${ctrl.key}-hex`}
-                            name={`${ctrl.key}-hex`}
                             type="text"
                             aria-label={`${ctrl.label} hex`}
                             value={String(val)}
                             onChange={(e) => setVal(ctrl.key, e.target.value)}
-                            className="w-full rounded-lg border border-white/12 bg-[#0a0614] px-2.5 py-1.5 font-mono text-xs text-white outline-none focus:border-[#8b5cf6]"
+                            className="w-[74px] rounded-[6px] bg-[var(--bg-body)] px-1.5 py-0.5 font-mono text-[11.5px] text-[var(--text-primary)] ring-1 ring-[var(--inset-border)] outline-none"
                           />
                         </div>
-                      )}
+                      </div>
+                    );
+                  }
 
-                      {ctrl.type === 'text' && (
-                        <input
-                          id={`ctrl-${ctrl.key}`}
-                          type="text"
-                          value={String(val)}
-                          onChange={(e) => setVal(ctrl.key, e.target.value)}
-                          className="w-full rounded-xl border border-white/12 bg-[#0a0614] px-3 py-2 text-xs text-white outline-none focus:border-[#8b5cf6]"
-                        />
-                      )}
+                  return (
+                    <div
+                      key={ctrl.key}
+                      className="flex h-10 items-center justify-between gap-2 rounded-[10px] border border-[var(--inset-border)] bg-[var(--bg-elevated)] px-3"
+                    >
+                      <label htmlFor={`ctrl-${ctrl.key}`} className="shrink-0 text-[12.5px] text-[var(--text-muted)]">
+                        {ctrl.label}
+                      </label>
+                      <input
+                        id={`ctrl-${ctrl.key}`}
+                        type="text"
+                        value={String(val)}
+                        onChange={(e) => setVal(ctrl.key, e.target.value)}
+                        className="min-w-0 flex-1 bg-transparent text-right text-[12.5px] font-medium text-[var(--text-primary)] outline-none"
+                      />
                     </div>
                   );
                 })}
@@ -436,26 +513,35 @@ export function ComponentPlayground({
             </section>
           )}
 
-          {/* Props Reference Table */}
-          <section className="space-y-4">
-            <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-white">Props</h2>
-            <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#0c0818]/75">
-              <table className="w-full border-collapse text-left text-sm">
+          {/* Props Table Frame — Exact React Bits 2.0 Outer #151517 / Inner #0b0b0c */}
+          <section className="rb-card p-1.5">
+            <div className="flex items-center justify-between px-4 py-3">
+              <h2 className="text-[15px] font-medium text-[var(--text-primary)]">Props</h2>
+              <span className="text-[12px] text-[var(--text-muted)]">
+                {meta.props.length} {meta.props.length === 1 ? 'property' : 'properties'}
+              </span>
+            </div>
+            <div className="rb-inset overflow-x-auto">
+              <table className="w-full min-w-[600px] border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-white/10 text-xs text-[#a19cb8]">
-                    <th className="px-4 py-3 font-medium">Property</th>
-                    <th className="px-4 py-3 font-medium">Type</th>
-                    <th className="px-4 py-3 font-medium">Default</th>
-                    <th className="px-4 py-3 font-medium">Description</th>
+                  <tr className="border-b border-[var(--inset-divider)] text-[12px] text-[var(--text-muted)]">
+                    <th className="w-[20%] px-4 py-3 font-medium">Property</th>
+                    <th className="w-[21%] px-4 py-3 font-medium">Type</th>
+                    <th className="w-[22%] px-4 py-3 font-medium">Default</th>
+                    <th className="w-[37%] px-4 py-3 font-medium">Description</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/8">
+                <tbody className="divide-y divide-[var(--inset-divider)]">
                   {meta.props.map((prop) => (
-                    <tr key={prop.name}>
-                      <td className="px-4 py-3 font-mono text-xs text-[#e4ddff]">{prop.name}</td>
-                      <td className="px-4 py-3 font-mono text-xs text-[#93c5fd]">{prop.type}</td>
-                      <td className="px-4 py-3 font-mono text-xs text-[#a19cb8]">{prop.defaultValue}</td>
-                      <td className="px-4 py-3 text-xs text-[#d7d2ec]">{prop.description}</td>
+                    <tr key={prop.name} className="transition hover:bg-white/[0.024]">
+                      <td className="px-4 py-3 font-mono text-[12px] text-[var(--code-name)]">{prop.name}</td>
+                      <td className="px-4 py-3 font-mono text-[12px] text-[var(--code-type)]">{prop.type}</td>
+                      <td className="px-4 py-3">
+                        <span className="inline-block rounded-[6px] bg-[var(--code-chip)] px-2 py-0.5 font-mono text-[11.5px] text-[var(--code-value)] ring-1 ring-inset ring-[var(--inset-divider)]">
+                          {prop.defaultValue}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-[13px] leading-relaxed text-[var(--text-muted)]">{prop.description}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -463,59 +549,101 @@ export function ComponentPlayground({
             </div>
           </section>
 
-          {/* Dependencies */}
-          <section className="space-y-3">
-            <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-white">Dependencies</h2>
-            <div className="flex flex-wrap gap-2">
-              {meta.dependencies.length === 0 ? (
-                <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
-                  Zero external dependencies
-                </span>
-              ) : (
-                meta.dependencies.map((dep) => (
-                  <span key={dep} className="rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 font-mono text-xs text-[#d7d2ec]">
-                    {dep}
-                  </span>
-                ))
-              )}
+          {/* Dependencies Frame matching React Bits 2.0 */}
+          <section className="rb-card flex flex-wrap items-center justify-between gap-4 p-5">
+            <div>
+              <h2 className="text-[15px] font-medium text-[var(--text-primary)]">Dependencies</h2>
+              <p className="mt-0.5 text-[12px] text-[var(--text-muted)]">
+                {meta.dependencies.length === 0
+                  ? 'Zero external packages required'
+                  : `${meta.dependencies.length} required package${meta.dependencies.length > 1 ? 's' : ''}`}
+              </p>
             </div>
+            {depInstallCmd ? (
+              <div className="rb-inset flex min-w-[260px] max-w-full flex-1 items-center justify-between gap-3 px-4 py-2.5 sm:max-w-md">
+                <code className="overflow-x-auto whitespace-nowrap font-mono text-[12px] text-[var(--text-primary)]">
+                  {depInstallCmd}
+                </code>
+                <CopyButton text={depInstallCmd} className="shrink-0" />
+              </div>
+            ) : (
+              <span className="rounded-[8px] bg-[var(--code-chip)] px-3 py-1.5 font-mono text-[11.5px] text-[#4ade80]">
+                React only
+              </span>
+            )}
           </section>
         </div>
       )}
 
       {/* CODE TAB */}
       {tab === 'code' && (
-        <div className="space-y-6">
-          {/* Install Section */}
-          <section className="pk-glass rounded-3xl p-6 space-y-4">
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <div className="inline-flex rounded-[10px] bg-[var(--bg-card)] p-0.5 ring-1 ring-[var(--inset-border)] text-[12px]">
+                {(['JS', 'TS'] as const).map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => setLang(item)}
+                    className={`cursor-pointer rounded-[8px] px-3 py-1 font-mono font-medium transition ${
+                      lang === item
+                        ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+              <div className="inline-flex rounded-[10px] bg-[var(--bg-card)] p-0.5 ring-1 ring-[var(--inset-border)] text-[12px]">
+                {(['CSS', 'TW'] as const).map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => setStyle(item)}
+                    className={`cursor-pointer rounded-[8px] px-3 py-1 font-mono font-medium transition ${
+                      style === item
+                        ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {item === 'TW' ? 'Tailwind' : 'CSS'}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <section className="rb-card space-y-3 p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                <Terminal className="h-4 w-4 text-[#a78bfa]" />
+              <div className="inline-flex items-center gap-2 text-[14px] font-medium text-[var(--text-primary)]">
+                <Terminal className="h-4 w-4 text-[var(--text-muted)]" />
                 Install ({flavor})
               </div>
               <div className="flex items-center gap-2">
-                <div className="inline-flex rounded-full border border-white/10 bg-[#080412] p-0.5 text-xs">
+                <div className="inline-flex rounded-[8px] bg-[var(--bg-body)] p-0.5 text-[11.5px] ring-1 ring-[var(--inset-border)]">
                   {(['cli', 'manual'] as const).map((mode) => (
                     <button
                       key={mode}
                       type="button"
                       onClick={() => setInstallMode(mode)}
-                      className={`cursor-pointer rounded-full px-3 py-1 font-medium capitalize ${
-                        installMode === mode ? 'bg-white/14 text-white' : 'text-[#a19cb8] hover:text-white'
+                      className={`cursor-pointer rounded-[6px] px-2.5 py-1 capitalize ${
+                        installMode === mode ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]' : 'text-[var(--text-muted)]'
                       }`}
                     >
                       {mode}
                     </button>
                   ))}
                 </div>
-                <div className="inline-flex rounded-full border border-white/10 bg-[#080412] p-0.5 text-xs">
+                <div className="inline-flex rounded-[8px] bg-[var(--bg-body)] p-0.5 text-[11.5px] ring-1 ring-[var(--inset-border)]">
                   {PM_LIST.map((item) => (
                     <button
                       key={item}
                       type="button"
                       onClick={() => setPm(item)}
-                      className={`cursor-pointer rounded-full px-2.5 py-1 font-mono ${
-                        pm === item ? 'bg-[#8b5cf6] text-white' : 'text-[#a19cb8] hover:text-white'
+                      className={`cursor-pointer rounded-[6px] px-2 py-1 font-mono ${
+                        pm === item ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]' : 'text-[var(--text-muted)]'
                       }`}
                     >
                       {item}
@@ -526,56 +654,63 @@ export function ComponentPlayground({
             </div>
 
             {installMode === 'cli' ? (
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#080412] px-4 py-3">
-                  <code className="overflow-x-auto font-mono text-xs text-[#e4ddff]">{shadcnCmd}</code>
-                  <CopyButton text={shadcnCmd} />
+              <div className="space-y-2">
+                <div className="rb-inset flex items-center justify-between gap-3 px-4 py-3">
+                  <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[12px] text-[var(--text-primary)]">
+                    {shadcnCmd}
+                  </code>
+                  <CopyButton text={shadcnCmd} className="shrink-0" />
                 </div>
-                <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#080412] px-4 py-3">
-                  <code className="overflow-x-auto font-mono text-xs text-[#c4b5fd]">{jsrepoCmd}</code>
-                  <CopyButton text={jsrepoCmd} />
+                <div className="rb-inset flex items-center justify-between gap-3 px-4 py-3">
+                  <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[12px] text-[var(--text-muted)]">
+                    {jsrepoCmd}
+                  </code>
+                  <CopyButton text={jsrepoCmd} className="shrink-0" />
                 </div>
               </div>
             ) : depInstallCmd ? (
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#080412] px-4 py-3">
-                <code className="overflow-x-auto font-mono text-xs text-[#e4ddff]">{depInstallCmd}</code>
-                <CopyButton text={depInstallCmd} />
+              <div className="rb-inset flex items-center justify-between gap-3 px-4 py-3">
+                <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[12px] text-[var(--text-primary)]">
+                  {depInstallCmd}
+                </code>
+                <CopyButton text={depInstallCmd} className="shrink-0" />
               </div>
             ) : (
-              <p className="text-sm text-[#a19cb8]">No extra packages needed—copy the source file directly below.</p>
+              <p className="text-[13px] text-[var(--text-muted)]">No extra packages needed — copy the source file below.</p>
             )}
           </section>
 
-          {/* Dynamic Usage Block */}
-          <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#080412]">
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
-              <span className="font-mono text-xs text-[#a19cb8]">Usage (synced to Customize controls)</span>
+          <section className="rb-card overflow-hidden p-1.5">
+            <div className="flex items-center justify-between px-4 py-2.5">
+              <span className="font-mono text-[12px] text-[var(--text-muted)]">Usage (synced to Customize controls)</span>
               <CopyButton text={liveUsage} />
             </div>
-            <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-[#e6e1f7]">
+            <pre className="rb-inset overflow-x-auto p-5 font-mono text-[12.5px] leading-relaxed text-[var(--code-value)]">
               <code>{liveUsage}</code>
             </pre>
           </section>
 
-          {/* Full Component Source (Shiki highlighted) */}
-          <section className="pk-code-wrap overflow-hidden rounded-2xl border border-white/10 bg-[#080412]">
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
-              <span className="font-mono text-xs text-[#a19cb8]">
+          <section className="rb-card pk-code-wrap overflow-hidden p-1.5">
+            <div className="flex items-center justify-between px-4 py-2.5">
+              <span className="font-mono text-[12px] text-[var(--text-muted)]">
                 {meta.name}.{lang === 'TS' ? 'tsx' : 'jsx'} ({flavor})
               </span>
               <CopyButton text={currentSource} />
             </div>
-            <div dangerouslySetInnerHTML={{ __html: currentHtml }} />
+            <div className="rb-inset overflow-hidden">
+              <div dangerouslySetInnerHTML={{ __html: currentHtml }} />
+            </div>
           </section>
 
-          {/* Separate CSS stylesheet when CSS flavor selected */}
           {style === 'CSS' && cssSource && (
-            <section className="pk-code-wrap overflow-hidden rounded-2xl border border-white/10 bg-[#080412]">
-              <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
-                <span className="font-mono text-xs text-[#a19cb8]">{meta.name}.css</span>
+            <section className="rb-card pk-code-wrap overflow-hidden p-1.5">
+              <div className="flex items-center justify-between px-4 py-2.5">
+                <span className="font-mono text-[12px] text-[var(--text-muted)]">{meta.name}.css</span>
                 <CopyButton text={cssSource} />
               </div>
-              <div dangerouslySetInnerHTML={{ __html: highlightedCss }} />
+              <div className="rb-inset overflow-hidden">
+                <div dangerouslySetInnerHTML={{ __html: highlightedCss }} />
+              </div>
             </section>
           )}
         </div>
@@ -583,44 +718,83 @@ export function ComponentPlayground({
 
       {/* AI PROMPT TAB */}
       {tab === 'prompt' && (
-        <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#080412]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
-            <span className="text-xs font-medium text-[#d7d2ec]">
+        <section className="rb-card overflow-hidden p-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+            <span className="text-[12.5px] font-medium text-[var(--text-secondary)]">
               Ready for Cursor, Claude Code, and Antigravity ({flavor})
             </span>
             <CopyButton text={aiPrompt} label="Copy Prompt" />
           </div>
-          <pre className="overflow-x-auto whitespace-pre-wrap p-5 font-mono text-[13px] leading-relaxed text-[#e6e1f7]">
+          <pre className="rb-inset overflow-x-auto whitespace-pre-wrap p-5 font-mono text-[12.5px] leading-relaxed text-[var(--code-value)]">
             {aiPrompt}
           </pre>
         </section>
       )}
 
-      {/* Previous / Next Navigation */}
-      <nav className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8">
+      {/* Related Components Strip matching React Bits 2.0 */}
+      {related.length > 0 && (
+        <section className="space-y-3 pt-4">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <h2 className="text-[16px] font-medium text-[var(--text-primary)]">
+                More {meta.category.replace('-', ' ')}
+              </h2>
+              <p className="text-[12.5px] text-[var(--text-muted)]">100% free &amp; open source — explore sibling components.</p>
+            </div>
+            <Link href="/components" className="inline-flex items-center gap-1 text-[12.5px] text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+              View all <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((item) => (
+              <Link
+                key={item.name}
+                href={`/docs/${item.category}/${item.slug}`}
+                className="rb-card-interactive group flex flex-col justify-between gap-3 p-4"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <span className="truncate text-[14px] font-medium text-[var(--text-primary)]">{item.name}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-dimmed)] transition group-hover:text-[var(--text-primary)]" />
+                </div>
+                <p className="line-clamp-2 text-[12px] leading-relaxed text-[var(--text-muted)]">{item.description}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Prev / Next Navigation matching React Bits 2.0 */}
+      <nav className="grid gap-3 pt-4 sm:grid-cols-2">
         {prev ? (
           <Link
             href={`/docs/${prev.category}/${prev.slug}`}
-            className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-4 py-2 text-sm text-[#d7d2ec] transition hover:border-white/24 hover:text-white"
+            className="rb-card-interactive flex items-center gap-3 p-4"
           >
-            <ArrowLeft className="h-4 w-4" />
-            <span>{prev.name}</span>
+            <ArrowLeft className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+            <div className="min-w-0">
+              <div className="text-[11px] text-[var(--text-muted)]">Previous</div>
+              <div className="truncate text-[14px] font-medium text-[var(--text-primary)]">{prev.name}</div>
+            </div>
           </Link>
         ) : (
-          <span />
+          <div />
         )}
         {next ? (
           <Link
             href={`/docs/${next.category}/${next.slug}`}
-            className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-4 py-2 text-sm text-[#d7d2ec] transition hover:border-white/24 hover:text-white"
+            className="rb-card-interactive flex items-center justify-end gap-3 p-4 text-right"
           >
-            <span>{next.name}</span>
-            <ArrowRight className="h-4 w-4" />
+            <div className="min-w-0">
+              <div className="text-[11px] text-[var(--text-muted)]">Next</div>
+              <div className="truncate text-[14px] font-medium text-[var(--text-primary)]">{next.name}</div>
+            </div>
+            <ArrowRight className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
           </Link>
         ) : (
-          <span />
+          <div />
         )}
       </nav>
+
       {/* Fullscreen Stage Modal */}
       {fullscreen && (
         <div
@@ -628,17 +802,15 @@ export function ComponentPlayground({
           aria-modal="true"
           aria-label={`${meta.name} fullscreen preview`}
           onClick={() => setFullscreen(false)}
-          className="fixed inset-0 z-50 flex flex-col bg-[#040008]/95 p-5 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex flex-col bg-[#0b0b0c]/95 p-5 backdrop-blur-md"
         >
           <div className="mb-3 flex items-center justify-between" onClick={(e) => e.stopPropagation()}>
-            <div className="font-[family-name:var(--font-display)] text-base font-semibold text-white">
-              {meta.name} — Live Fullscreen Stage
-            </div>
+            <div className="text-[15px] font-medium text-[#fafafa]">{meta.name}</div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setReplayKey((k) => k + 1)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs text-white"
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[9px] bg-[#151517] px-3 text-[12px] text-[#fafafa] ring-1 ring-white/[0.08]"
               >
                 <RotateCcw className="h-3.5 w-3.5" /> Replay
               </button>
@@ -646,7 +818,7 @@ export function ComponentPlayground({
                 type="button"
                 aria-label="Close fullscreen preview"
                 onClick={() => setFullscreen(false)}
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[9px] bg-[#151517] text-[#fafafa] ring-1 ring-white/[0.08]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -654,7 +826,7 @@ export function ComponentPlayground({
           </div>
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`relative flex flex-1 items-center justify-center overflow-hidden rounded-3xl border border-white/14 ${stageBgClass} ${
+            className={`relative flex flex-1 items-center justify-center overflow-hidden rounded-[22px] border border-white/[0.08] ${stageBgClass} ${
               isFill ? 'p-0' : 'p-10'
             }`}
           >

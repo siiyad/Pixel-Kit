@@ -15,48 +15,54 @@ export default async function InstallationPage() {
   const cfgHtml = await highlightCode(REGISTRY_CFG, 'json');
 
   return (
-    <article className="max-w-3xl space-y-8">
-      <header className="space-y-3 border-b border-white/10 pb-6">
-        <h1 className="font-[family-name:var(--font-display)] text-4xl font-bold tracking-[-0.03em] text-white">
+    <article className="max-w-3xl space-y-7">
+      <header className="space-y-2.5 border-b border-[var(--inset-divider)] pb-6">
+        <h1 className="font-[var(--font-sans)] text-[clamp(34px,3.6vw,46px)] font-medium leading-[1.08] tracking-[-0.042em] text-[var(--text-primary)]">
           Installation
         </h1>
-        <p className="text-base leading-relaxed text-[#a19cb8]">
-          Install Pixel-Kit components directly into your codebase using the shadcn CLI, jsrepo, or manual copy-paste. Choose your preferred language and styling once and every doc page remembers it.
+        <p className="text-[15px] leading-relaxed text-[var(--text-muted)]">
+          Install Pixel-Kit components directly into your codebase using the shadcn CLI, jsrepo, or manual copy-paste. Choose your preferred language and styling once from the Preferences menu in the header.
         </p>
       </header>
 
-      <section className="space-y-3">
-        <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">1. Register the @pixel-kit namespace</h2>
-        <p className="text-sm text-[#a19cb8]">Add Pixel-Kit to your project&apos;s <code className="font-mono text-[#c4b5fd]">components.json</code> file:</p>
-        <div className="pk-code-wrap overflow-hidden rounded-2xl border border-white/10 bg-[#080412]">
-          <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
-            <span className="font-mono text-xs text-[#a19cb8]">components.json</span>
+      <section className="space-y-2.5">
+        <h2 className="text-[17px] font-medium text-[var(--text-primary)]">1. Register the @pixel-kit namespace</h2>
+        <p className="text-[13.5px] text-[var(--text-muted)]">
+          Add Pixel-Kit to your project&apos;s <code className="rounded-[5px] bg-[var(--code-chip)] px-1.5 py-0.5 font-mono text-[12px] text-[var(--code-value)]">components.json</code> file:
+        </p>
+        <div className="rb-card pk-code-wrap overflow-hidden p-1.5">
+          <div className="flex items-center justify-between px-4 py-2">
+            <span className="font-mono text-[11.5px] text-[var(--text-muted)]">components.json</span>
             <CopyButton text={REGISTRY_CFG} />
           </div>
-          <div dangerouslySetInnerHTML={{ __html: cfgHtml }} />
-        </div>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">2. Add any component variant</h2>
-        <div className="space-y-2.5">
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#080412] px-4 py-3">
-            <code className="overflow-x-auto font-mono text-xs text-[#e4ddff]">{SHADCN_CMD}</code>
-            <CopyButton text={SHADCN_CMD} />
-          </div>
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#080412] px-4 py-3">
-            <code className="overflow-x-auto font-mono text-xs text-[#c4b5fd]">{JSREPO_CMD}</code>
-            <CopyButton text={JSREPO_CMD} />
+          <div className="rb-inset overflow-hidden">
+            <div dangerouslySetInnerHTML={{ __html: cfgHtml }} />
           </div>
         </div>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">3. Common peer dependencies</h2>
-        <p className="text-sm text-[#a19cb8]">Canvas shaders and CSS animations have zero dependencies. Motion components use <code className="font-mono text-[#c4b5fd]">motion</code> and icon components use <code className="font-mono text-[#c4b5fd]">lucide-react</code>.</p>
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#080412] px-4 py-3">
-          <code className="overflow-x-auto font-mono text-xs text-[#e4ddff]">{DEPS_CMD}</code>
-          <CopyButton text={DEPS_CMD} />
+      <section className="space-y-2.5">
+        <h2 className="text-[17px] font-medium text-[var(--text-primary)]">2. Add any component variant</h2>
+        <div className="rb-card space-y-2 p-2">
+          <div className="rb-inset flex items-center justify-between gap-3 px-4 py-3">
+            <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[12px] text-[var(--text-primary)]">{SHADCN_CMD}</code>
+            <CopyButton text={SHADCN_CMD} className="shrink-0" />
+          </div>
+          <div className="rb-inset flex items-center justify-between gap-3 px-4 py-3">
+            <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[12px] text-[var(--text-muted)]">{JSREPO_CMD}</code>
+            <CopyButton text={JSREPO_CMD} className="shrink-0" />
+          </div>
+        </div>
+      </section>
+
+      <section className="space-y-2.5">
+        <h2 className="text-[17px] font-medium text-[var(--text-primary)]">3. Common peer dependencies</h2>
+        <p className="text-[13.5px] text-[var(--text-muted)]">Canvas 2D shaders and CSS animations have zero dependencies. Motion components use <code className="font-mono text-[var(--code-value)]">motion</code> and WebGL shaders use <code className="font-mono text-[var(--code-value)]">ogl</code>.</p>
+        <div className="rb-card p-2">
+          <div className="rb-inset flex items-center justify-between gap-3 px-4 py-3">
+            <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[12px] text-[var(--text-primary)]">{DEPS_CMD}</code>
+            <CopyButton text={DEPS_CMD} className="shrink-0" />
+          </div>
         </div>
       </section>
     </article>

@@ -93,36 +93,36 @@ export function BackgroundStudio({ backgrounds }: BackgroundStudioProps) {
   };
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-6 px-5 pb-24 pt-24 lg:px-8">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+    <div className="mx-auto max-w-[1440px] space-y-6 px-5 pb-24 pt-24 lg:px-7">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--inset-divider)] pb-6">
         <div>
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+          <h1 className="font-[var(--font-sans)] text-[clamp(32px,3.4vw,44px)] font-medium leading-[1.06] tracking-[-0.042em] text-[var(--text-primary)]">
             Background Studio
           </h1>
-          <p className="mt-1.5 text-sm text-[#a19cb8]">
+          <p className="mt-1.5 text-[14.5px] text-[var(--text-muted)]">
             Tune all {backgrounds.length} animated Canvas 2D &amp; WebGL shaders live and export React JSX or PNG snapshots.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button type="button" onClick={exportPng} className="pk-btn-accent !px-4 !py-2 !text-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={exportPng} className="rb-btn-primary h-9 px-4 text-[12.5px]">
             <Camera className="h-3.5 w-3.5" />
             {snapshotStatus || 'Export PNG'}
           </button>
-          <CopyButton text={exportCode} label="Copy TSX" className="!px-4 !py-2 !text-xs" />
+          <CopyButton text={exportCode} label="Copy TSX" className="h-9 px-3.5 text-[12.5px]" />
         </div>
       </header>
 
       {/* Presets Strip */}
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 pr-1 text-xs font-medium text-[#a19cb8]">
-          <Sparkles className="h-3.5 w-3.5 text-[#a78bfa]" /> Presets:
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="inline-flex items-center gap-1.5 pr-1 text-[12px] font-medium text-[var(--text-muted)]">
+          <Sparkles className="h-3.5 w-3.5" /> Presets:
         </span>
         {PRESETS.map((preset) => (
           <button
             key={preset.name}
             type="button"
             onClick={() => applyPreset(preset)}
-            className="cursor-pointer rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-[#d7d2ec] transition hover:border-[#8b5cf6] hover:text-white"
+            className="cursor-pointer rounded-[8px] border border-[var(--inset-border)] bg-[var(--bg-card)] px-3 py-1 text-[12px] text-[var(--text-secondary)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
           >
             {preset.name}
           </button>
@@ -130,10 +130,10 @@ export function BackgroundStudio({ backgrounds }: BackgroundStudioProps) {
       </div>
 
       {/* Main Split Workspace */}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-4">
-          {/* Background Switcher Pills */}
-          <div className="flex flex-wrap gap-2">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_330px]">
+        <div className="space-y-3.5">
+          {/* Background Switcher */}
+          <div className="flex flex-wrap gap-1.5">
             {backgrounds.map((bg) => {
               const active = bg.name === activeMeta.name;
               return (
@@ -141,10 +141,10 @@ export function BackgroundStudio({ backgrounds }: BackgroundStudioProps) {
                   key={bg.name}
                   type="button"
                   onClick={() => setSelectedName(bg.name)}
-                  className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                  className={`cursor-pointer rounded-[8px] px-3 py-1.5 text-[12px] font-medium transition ${
                     active
-                      ? 'border-[#8b5cf6] bg-[#8b5cf6]/25 text-white'
-                      : 'border-white/10 bg-[#0d0919]/70 text-[#a19cb8] hover:text-white'
+                      ? 'bg-[var(--text-primary)] text-[var(--bg-body)]'
+                      : 'bg-[var(--bg-card)] text-[var(--text-muted)] ring-1 ring-[var(--inset-border)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {bg.name}
@@ -156,108 +156,116 @@ export function BackgroundStudio({ backgrounds }: BackgroundStudioProps) {
           {/* Live Canvas Stage */}
           <div
             ref={stageRef}
-            className="relative h-[460px] w-full overflow-hidden rounded-3xl border border-white/14 bg-[#060010] shadow-[0_24px_80px_rgba(0,0,0,0.5)]"
+            className="relative h-[460px] w-full overflow-hidden rounded-[22px] border border-[var(--border-subtle)] bg-[#0b0b0c]"
           >
             <RegistryPreview name={activeMeta.name} props={activeValues} />
-            <div className="pointer-events-none absolute inset-x-5 bottom-4 flex items-center justify-between text-xs font-mono text-white/75">
+            <div className="pointer-events-none absolute inset-x-4 bottom-3.5 flex items-center justify-between font-mono text-[11px] text-white/75">
               <span>{activeMeta.name}</span>
-              <span>{activeMeta.dependencies.includes('ogl') ? 'WebGL (ogl) · Live Shader' : 'Canvas 2D · PNG ready'}</span>
+              <span>{activeMeta.dependencies.includes('ogl') ? 'WebGL (ogl)' : 'Canvas 2D · PNG ready'}</span>
             </div>
           </div>
 
           {/* React Code Export */}
-          <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#080412]">
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
-              <span className="inline-flex items-center gap-2 font-mono text-xs text-[#a19cb8]">
-                <Code2 className="h-3.5 w-3.5 text-[#a78bfa]" /> React Export ({activeMeta.name})
+          <section className="rb-card overflow-hidden p-1.5">
+            <div className="flex items-center justify-between px-4 py-2.5">
+              <span className="inline-flex items-center gap-2 font-mono text-[12px] text-[var(--text-muted)]">
+                <Code2 className="h-3.5 w-3.5" /> React Export ({activeMeta.name})
               </span>
               <CopyButton text={exportCode} label="Copy Code" />
             </div>
-            <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#e6e1f7]">
+            <pre className="rb-inset overflow-x-auto p-4 font-mono text-[12px] leading-relaxed text-[var(--code-value)]">
               <code>{exportCode}</code>
             </pre>
           </section>
         </div>
 
         {/* Right Controls Rail */}
-        <aside className="pk-glass h-fit space-y-5 rounded-3xl p-6">
-          <div className="flex items-center justify-between border-b border-white/10 pb-3">
-            <h2 className="font-[family-name:var(--font-display)] text-base font-semibold text-white">
-              {activeMeta.name} Controls
+        <aside className="rb-card h-fit space-y-4 p-5">
+          <div className="flex items-center justify-between border-b border-[var(--inset-divider)] pb-3">
+            <h2 className="text-[15px] font-medium text-[var(--text-primary)]">
+              {activeMeta.name}
             </h2>
             <button
               type="button"
               onClick={() => setValuesByBg((p) => ({ ...p, [activeMeta.name]: { ...activeMeta.defaults } }))}
-              className="cursor-pointer text-xs text-[#a19cb8] hover:text-white"
+              className="cursor-pointer text-[12px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             >
               Reset
             </button>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-2.5">
             {activeMeta.controls.map((ctrl) => {
               const val = activeValues[ctrl.key];
-              return (
-                <div key={ctrl.key} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <label htmlFor={`studio-${ctrl.key}`} className="font-medium text-[#d7d2ec]">
-                      {ctrl.label}
-                    </label>
-                    {ctrl.type === 'range' && (
-                      <span className="font-mono text-[#a78bfa]">
-                        {String(val)}
-                        {ctrl.unit ?? ''}
-                      </span>
-                    )}
-                  </div>
-                  {ctrl.type === 'range' && (
+              if (ctrl.type === 'range') {
+                const min = ctrl.min ?? 0;
+                const max = ctrl.max ?? 100;
+                const num = Number(val);
+                const pct = Math.max(0, Math.min(100, ((num - min) / Math.max(max - min, 0.0001)) * 100));
+                return (
+                  <div key={ctrl.key} className="rb-scrubber">
+                    <div className="rb-scrubber-fill" style={{ width: `${pct}%` }} />
+                    <div className="rb-scrubber-ticks" />
+                    <div className="rb-scrubber-thumb" style={{ left: `${pct}%` }} />
+                    <span className="pointer-events-none relative z-10 text-[12px] text-[var(--text-muted)]">{ctrl.label}</span>
+                    <span className="pointer-events-none relative z-10 font-mono text-[11.5px] font-medium text-[var(--text-primary)]">
+                      {String(val)}{ctrl.unit ?? ''}
+                    </span>
                     <input
                       id={`studio-${ctrl.key}`}
+                      aria-label={ctrl.label}
                       type="range"
-                      className="pk-range"
-                      min={ctrl.min}
-                      max={ctrl.max}
+                      min={min}
+                      max={max}
                       step={ctrl.step ?? 1}
-                      value={Number(val)}
+                      value={num}
                       onChange={(e) => setControl(ctrl.key, Number(e.target.value))}
                     />
-                  )}
-                  {ctrl.type === 'boolean' && (
+                  </div>
+                );
+              }
+              if (ctrl.type === 'boolean') {
+                return (
+                  <div key={ctrl.key} className="flex h-10 items-center justify-between rounded-[10px] border border-[var(--inset-border)] bg-[var(--bg-elevated)] px-3">
+                    <label htmlFor={`studio-${ctrl.key}`} className="text-[12px] text-[var(--text-muted)]">{ctrl.label}</label>
                     <button
                       id={`studio-${ctrl.key}`}
                       type="button"
                       role="switch"
                       aria-checked={Boolean(val)}
                       onClick={() => setControl(ctrl.key, !val)}
-                      className={`flex h-7 w-12 cursor-pointer items-center rounded-full border border-white/15 p-0.5 transition ${
-                        val ? 'justify-end bg-[#8b5cf6]' : 'justify-start bg-white/10'
-                      }`}
+                      className={`flex h-5 w-9 cursor-pointer items-center rounded-full p-0.5 transition ${val ? 'justify-end bg-[#d4d4d8]' : 'justify-start bg-[#38383d]'}`}
                     >
-                      <span className="block h-5 w-5 rounded-full bg-white" />
+                      <span className={`block h-4 w-4 rounded-full ${val ? 'bg-[#0b0b0c]' : 'bg-[#fafafa]'}`} />
                     </button>
-                  )}
-                  {ctrl.type === 'color' && (
+                  </div>
+                );
+              }
+              if (ctrl.type === 'color') {
+                return (
+                  <div key={ctrl.key} className="flex h-10 items-center justify-between gap-2 rounded-[10px] border border-[var(--inset-border)] bg-[var(--bg-elevated)] px-3">
+                    <label htmlFor={`studio-${ctrl.key}`} className="text-[12px] text-[var(--text-muted)]">{ctrl.label}</label>
                     <div className="flex items-center gap-2">
                       <input
                         id={`studio-${ctrl.key}`}
                         type="color"
                         value={String(val)}
                         onChange={(e) => setControl(ctrl.key, e.target.value)}
-                        className="h-8 w-10 cursor-pointer rounded-lg border border-white/15 bg-transparent"
+                        className="h-6 w-6 cursor-pointer rounded-[6px] border border-white/15 bg-transparent"
                       />
                       <input
                         id={`studio-${ctrl.key}-hex`}
-                        name={`${ctrl.key}-hex`}
                         type="text"
                         aria-label={`${ctrl.label} hex`}
                         value={String(val)}
                         onChange={(e) => setControl(ctrl.key, e.target.value)}
-                        className="w-full rounded-lg border border-white/12 bg-[#0a0614] px-2.5 py-1.5 font-mono text-xs text-white"
+                        className="w-[74px] rounded-[6px] bg-[var(--bg-body)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-primary)] ring-1 ring-[var(--inset-border)] outline-none"
                       />
                     </div>
-                  )}
-                </div>
-              );
+                  </div>
+                );
+              }
+              return null;
             })}
           </div>
         </aside>

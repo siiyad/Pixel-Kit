@@ -25,7 +25,7 @@ interface RegistryPreviewProps {
 export function RegistryPreview({ name, props, className = '' }: RegistryPreviewProps) {
   const Component = REGISTRY_COMPONENTS[name];
   if (!Component) {
-    return <div className="text-sm text-[#a19cb8]">Component preview unavailable: {name}</div>;
+    return <div className="text-sm text-[var(--text-muted)]">Component preview unavailable: {name}</div>;
   }
 
   // Give text animations generous responsive display classes inside the stage
