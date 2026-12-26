@@ -1,0 +1,36 @@
+{
+  "name": "GlitchMatrixText",
+  "slug": "glitch-matrix-text",
+  "category": "text-animations",
+  "title": "Glitch Matrix Text",
+  "description": "High-craft RGB-split and clip-path slice glitch display text supporting idle, hover, and click-burst trigger modes.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "text": "SIGNAL INTERFERENCE",
+    "mode": "idle",
+    "primaryColor": "#38bdf8",
+    "secondaryColor": "#f472b6",
+    "intensity": 1.0,
+    "speed": 1.0
+  },
+  "controls": [
+    { "key": "text", "label": "Display Text", "type": "text" },
+    { "key": "mode", "label": "Trigger Mode", "type": "select", "options": ["idle", "hover", "burst"] },
+    { "key": "primaryColor", "label": "Channel A", "type": "color" },
+    { "key": "secondaryColor", "label": "Channel B", "type": "color" },
+    { "key": "intensity", "label": "Slice Amplitude", "type": "range", "min": 0.2, "max": 2, "step": 0.1 },
+    { "key": "speed", "label": "Glitch Speed", "type": "range", "min": 0.4, "max": 2.4, "step": 0.1 }
+  ],
+  "props": [
+    { "name": "text", "type": "string", "defaultValue": "\"SIGNAL INTERFERENCE\"", "description": "Headline text rendered across stacked RGB layers." },
+    { "name": "mode", "type": "\"idle\" | \"hover\" | \"burst\"", "defaultValue": "\"idle\"", "description": "Controls when clip-path slices trigger." },
+    { "name": "primaryColor", "type": "string", "defaultValue": "\"#38bdf8\"", "description": "First chromatic split channel tint." },
+    { "name": "secondaryColor", "type": "string", "defaultValue": "\"#f472b6\"", "description": "Second chromatic split channel tint." },
+    { "name": "intensity", "type": "number", "defaultValue": "1.0", "description": "Horizontal slice offset and opacity multiplier." },
+    { "name": "speed", "type": "number", "defaultValue": "1.0", "description": "Frequency of slice regeneration." }
+  ],
+  "usageTemplate": "import { GlitchMatrixText } from '@/components/pixel-kit/GlitchMatrixText';\n\nexport function Example() {\n  return (\n    <GlitchMatrixText\n      text={{text}}\n      mode={{mode}}\n      primaryColor={{primaryColor}}\n      secondaryColor={{secondaryColor}}\n      intensity={{{intensity}}}\n      speed={{{speed}}}\n    />\n  );\n}",
+  "promptNotes": "Uses CSS grid col/row stacking for zero layout shift, screen-blended RGB clone layers clipped with animated inset() strips, accessible aria-label, and reduced-motion guard."
+}

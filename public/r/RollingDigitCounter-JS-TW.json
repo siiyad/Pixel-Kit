@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "RollingDigitCounter-JS-TW",
+  "type": "registry:component",
+  "title": "Rolling Digit Counter (JS-TW)",
+  "description": "Smooth vertical odometer number roller supporting decimals, prefixes, suffixes, and live animated target transitions.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/RollingDigitCounter.jsx",
+      "content": "'use client';\n\nimport { motion } from 'motion/react';\nimport { useState } from 'react';\n\nconst DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];\n\nfunction DigitWheel({ digit, duration }) {\n  return (\n    <span className=\"relative inline-block h-[1.15em] w-[0.65em] overflow-hidden align-bottom tabular-nums\">\n      <motion.span\n        animate={{ y: `-${digit * 10}%` }}\n        transition={{ duration, ease: [0.22, 1, 0.36, 1] }}\n        className=\"flex flex-col leading-[1.15em]\"\n      >\n        {DIGITS.map((d) => (\n          <span key={d} className=\"block h-[1.15em] text-center\">\n            {d}\n          </span>\n        ))}\n      </motion.span>\n    </span>\n  );\n}\n\nexport function RollingDigitCounter({\n  value = 1248.5,\n  decimals = 1,\n  prefix = '$',\n  suffix = 'k',\n  accentColor = '#a78bfa',\n  duration = 0.75,\n  showControls = true,\n  className = '',\n}) {\n  const [offset, setOffset] = useState(0);\n  const current = Math.max(0, Number((value + offset).toFixed(3)));\n  const formatted = current.toFixed(Math.max(0, Math.min(3, Math.round(decimals))));\n\n  return (\n    <div className={`flex flex-col items-center gap-5 select-none ${className}`}>\n      <div className=\"inline-flex items-baseline rounded-3xl border border-white/14 bg-[#0d091c]/90 px-8 py-5 font-[family-name:var(--font-display)] text-5xl font-extrabold tracking-tight text-white shadow-[0_20px_54px_rgba(0,0,0,0.48)] sm:text-6xl\">\n        {prefix && (\n          <span className=\"mr-1.5 text-3xl font-bold\" style={{ color: accentColor }}>\n            {prefix}\n          </span>\n        )}\n        <span className=\"inline-flex items-baseline\" aria-live=\"polite\" aria-label={`${prefix}${formatted}${suffix}`}>\n          {Array.from(formatted).map((ch, idx) =>\n            ch >= '0' && ch <= '9' ? (\n              <DigitWheel key={`pos-${idx}`} digit={Number(ch)} duration={duration} />\n            ) : (\n              <span key={`sym-${idx}`} className=\"inline-block px-[0.04em] leading-[1.15em]\" style={{ color: accentColor }}>\n                {ch}\n              </span>\n            )\n          )}\n        </span>\n        {suffix && <span className=\"ml-1.5 text-2xl font-semibold text-[#a19cb8]\">{suffix}</span>}\n      </div>\n\n      {showControls && (\n        <div className=\"flex items-center gap-2\">\n          <button\n            type=\"button\"\n            onClick={() => setOffset((v) => Number((v - 142.4).toFixed(2)))}\n            className=\"cursor-pointer rounded-full border border-white/12 bg-white/[0.05] px-4 py-1.5 text-xs font-medium text-[#d7d2ec] transition hover:border-white/25 hover:text-white\"\n          >\n            -142\n          </button>\n          <button\n            type=\"button\"\n            onClick={() => setOffset((v) => Number((v + 286.8).toFixed(2)))}\n            style={{ backgroundColor: `${accentColor}33`, borderColor: `${accentColor}88` }}\n            className=\"cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold text-white transition hover:brightness-115\"\n          >\n            +287\n          </button>\n          <button\n            type=\"button\"\n            onClick={() => setOffset(Number((Math.random() * 6800 - value + 200).toFixed(2)))}\n            className=\"cursor-pointer rounded-full border border-white/12 bg-white/[0.05] px-4 py-1.5 text-xs font-medium text-[#d7d2ec] transition hover:border-white/25 hover:text-white\"\n          >\n            Shuffle\n          </button>\n        </div>\n      )}\n    </div>\n  );\n}\n\nexport default RollingDigitCounter;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/RollingDigitCounter.jsx"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "rolling-digit-counter",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/rolling-digit-counter"
+  }
+}

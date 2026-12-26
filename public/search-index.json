@@ -1,5 +1,31 @@
 [
   {
+    "title": "Components Marketplace",
+    "href": "/components",
+    "group": "Marketplace",
+    "description": "Browse all 67 open-source animated React components with live previews.",
+    "keywords": [
+      "browse",
+      "all",
+      "components",
+      "marketplace",
+      "react bits"
+    ]
+  },
+  {
+    "title": "Websites Marketplace",
+    "href": "/templates",
+    "group": "Marketplace",
+    "description": "Preview and download 6 complete standalone websites via Git or ZIP.",
+    "keywords": [
+      "websites",
+      "templates",
+      "git",
+      "clone",
+      "starter"
+    ]
+  },
+  {
     "title": "Introduction",
     "href": "/docs",
     "group": "Get Started",
@@ -73,26 +99,106 @@
     ]
   },
   {
-    "title": "Obsidian AI SaaS",
-    "href": "/templates/obsidian-ai",
-    "group": "Templates",
-    "description": "Dark-glass AI SaaS starter site with X-Ray copy and ZIP export.",
+    "title": "Chronicle Developer Docs",
+    "href": "/templates/chronicle-docs",
+    "group": "Websites",
+    "description": "Versioned developer documentation portal with interactive API sandbox",
     "keywords": [
+      "website",
       "template",
-      "saas",
-      "obsidian"
+      "git",
+      "chronicle-docs",
+      "developer docs",
+      "next.js 16",
+      "react 19",
+      "tailwind v4",
+      "lucide icons"
     ]
   },
   {
     "title": "Kinetix Creative Studio",
     "href": "/templates/kinetix-studio",
-    "group": "Templates",
-    "description": "Motion-forward agency template with Silk hero and case studies.",
+    "group": "Websites",
+    "description": "Editorial motion showcase for a design and engineering studio",
     "keywords": [
+      "website",
       "template",
-      "agency",
-      "kinetix",
-      "studio"
+      "git",
+      "kinetix-studio",
+      "creative agency",
+      "next.js 16",
+      "react 19",
+      "tailwind v4",
+      "motion"
+    ]
+  },
+  {
+    "title": "Lumen Hardware Store",
+    "href": "/templates/lumen-commerce",
+    "group": "Websites",
+    "description": "Editorial light-theme storefront with finish swatches and slide-over bag",
+    "keywords": [
+      "website",
+      "template",
+      "git",
+      "lumen-commerce",
+      "e-commerce",
+      "next.js 16",
+      "react 19",
+      "tailwind v4",
+      "lucide icons"
+    ]
+  },
+  {
+    "title": "Obsidian AI SaaS",
+    "href": "/templates/obsidian-ai",
+    "group": "Websites",
+    "description": "Dark-glass product launch site for an AI infrastructure platform",
+    "keywords": [
+      "website",
+      "template",
+      "git",
+      "obsidian-ai",
+      "ai / saas",
+      "next.js 16",
+      "react 19",
+      "tailwind v4",
+      "motion"
+    ]
+  },
+  {
+    "title": "Pulse Analytics",
+    "href": "/templates/pulse-analytics",
+    "group": "Websites",
+    "description": "Real-time observability dashboard with interactive charts and event filters",
+    "keywords": [
+      "website",
+      "template",
+      "git",
+      "pulse-analytics",
+      "analytics",
+      "next.js 16",
+      "react 19",
+      "tailwind v4",
+      "lucide icons"
+    ]
+  },
+  {
+    "title": "Velvet Grid",
+    "href": "/templates/velvet-grid",
+    "group": "Websites",
+    "description": "Monochrome DevTools SaaS landing template composed with Pixel-Kit shaders and modular X-Ray sections.",
+    "keywords": [
+      "website",
+      "template",
+      "git",
+      "velvet-grid",
+      "devtools",
+      "next.js 16",
+      "react 19",
+      "tailwind v4",
+      "motion",
+      "ogl webgl"
     ]
   },
   {
@@ -107,6 +213,29 @@
     ]
   },
   {
+    "title": "CircularOrbitText",
+    "href": "/docs/text-animations/circular-orbit-text",
+    "group": "text animations",
+    "description": "Continuously orbiting circular SVG badge typography that smoothly accelerates, slows, or reverses direction on hover.",
+    "keywords": [
+      "circular orbit text",
+      "circular-orbit-text",
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "title": "CurvedLoopMarquee",
+    "href": "/docs/text-animations/curved-loop-marquee",
+    "group": "text animations",
+    "description": "Interactive SVG curved-path text marquee with smooth drag-to-scrub inertia and configurable wave curvature.",
+    "keywords": [
+      "curved loop marquee",
+      "curved-loop-marquee",
+      "motion"
+    ]
+  },
+  {
     "title": "DecryptedText",
     "href": "/docs/text-animations/decrypted-text",
     "group": "text animations",
@@ -117,6 +246,51 @@
     ]
   },
   {
+    "title": "FallingWordPhysics",
+    "href": "/docs/text-animations/falling-word-physics",
+    "group": "text animations",
+    "description": "Click-to-shatter headline where words detach and fall, spin, and bounce inside the container using 2D gravity and elastic wall physics.",
+    "keywords": [
+      "falling word physics",
+      "falling-word-physics",
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "title": "GlitchMatrixText",
+    "href": "/docs/text-animations/glitch-matrix-text",
+    "group": "text animations",
+    "description": "High-craft RGB-split and clip-path slice glitch display text supporting idle, hover, and click-burst trigger modes.",
+    "keywords": [
+      "glitch matrix text",
+      "glitch-matrix-text",
+      "motion"
+    ]
+  },
+  {
+    "title": "GradientBeamText",
+    "href": "/docs/text-animations/gradient-beam-text",
+    "group": "text animations",
+    "description": "Specular metallic and iridescent light sweep gliding smoothly across bold display typography with adjustable angle, width, and speed.",
+    "keywords": [
+      "gradient beam text",
+      "gradient-beam-text",
+      "motion"
+    ]
+  },
+  {
+    "title": "KineticVariableText",
+    "href": "/docs/text-animations/kinetic-variable-text",
+    "group": "text animations",
+    "description": "Proximity-reactive typography wave where individual glyph weight, scale, vertical lift, and tracking morph smoothly near the cursor.",
+    "keywords": [
+      "kinetic variable text",
+      "kinetic-variable-text",
+      "motion"
+    ]
+  },
+  {
     "title": "RotatingText",
     "href": "/docs/text-animations/rotating-text",
     "group": "text animations",
@@ -124,6 +298,28 @@
     "keywords": [
       "rotating text",
       "rotating-text",
+      "motion"
+    ]
+  },
+  {
+    "title": "ScrambledRevealHeadline",
+    "href": "/docs/text-animations/scrambled-reveal-headline",
+    "group": "text animations",
+    "description": "Multi-pass glyph decoder reveal with directional sweep (left, center, random), custom charset, and accessible label.",
+    "keywords": [
+      "scrambled reveal headline",
+      "scrambled-reveal-headline",
+      "motion"
+    ]
+  },
+  {
+    "title": "ScrollVelocityTicker",
+    "href": "/docs/text-animations/scroll-velocity-ticker",
+    "group": "text animations",
+    "description": "Dual opposing typography marquee rows driven dynamically by scroll velocity with smooth spring decay and directional skew.",
+    "keywords": [
+      "scroll velocity ticker",
+      "scroll-velocity-ticker",
       "motion"
     ]
   },
@@ -160,6 +356,51 @@
     ]
   },
   {
+    "title": "ClickSparkBurst",
+    "href": "/docs/animations/click-spark-burst",
+    "group": "animations",
+    "description": "Ultra-crisp radial HTML5 Canvas spark burst triggered at exact click coordinates with configurable spark count, radius, and easing.",
+    "keywords": [
+      "click spark burst",
+      "click-spark-burst",
+      "motion"
+    ]
+  },
+  {
+    "title": "CrosshairFocusGuide",
+    "href": "/docs/animations/crosshair-focus-guide",
+    "group": "animations",
+    "description": "Precision architectural X/Y full-container crosshair tracker with live coordinate HUD and damped spring follow.",
+    "keywords": [
+      "crosshair focus guide",
+      "crosshair-focus-guide",
+      "motion"
+    ]
+  },
+  {
+    "title": "CursorRibbonTrail",
+    "href": "/docs/animations/cursor-ribbon-trail",
+    "group": "animations",
+    "description": "Smooth Verlet-integrated luminous ribbon trail following pointer movement inside a stage with velocity-based width taper.",
+    "keywords": [
+      "cursor ribbon trail",
+      "cursor-ribbon-trail",
+      "motion"
+    ]
+  },
+  {
+    "title": "ElectricBorderWrapper",
+    "href": "/docs/animations/electric-border-wrapper",
+    "group": "animations",
+    "description": "Animated SVG turbulence plasma arc border tracing smoothly around any rounded card container with adjustable chaos, thickness, and color.",
+    "keywords": [
+      "electric border wrapper",
+      "electric-border-wrapper",
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
     "title": "FadeContent",
     "href": "/docs/animations/fade-content",
     "group": "animations",
@@ -168,6 +409,18 @@
       "fade content",
       "fade-content",
       "motion"
+    ]
+  },
+  {
+    "title": "GlareSpecularHover",
+    "href": "/docs/animations/glare-specular-hover",
+    "group": "animations",
+    "description": "Physically-inspired 3D perspective tilt card with directional specular glass glare synchronized to normalized cursor coordinates.",
+    "keywords": [
+      "glare specular hover",
+      "glare-specular-hover",
+      "motion",
+      "lucide-react"
     ]
   },
   {
@@ -181,6 +434,30 @@
     ]
   },
   {
+    "title": "PixelDissolveTransition",
+    "href": "/docs/animations/pixel-dissolve-transition",
+    "group": "animations",
+    "description": "Stateful card swapper that dissolves cleanly between two rich inline-SVG states using randomized staggered pixel blocks.",
+    "keywords": [
+      "pixel dissolve transition",
+      "pixel-dissolve-transition",
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "title": "ScrollStackCards",
+    "href": "/docs/animations/scroll-stack-cards",
+    "group": "animations",
+    "description": "Sticky progressive vertical card stack where scrolling smoothly scales, offsets, and dims underlying cards into a layered deck.",
+    "keywords": [
+      "scroll stack cards",
+      "scroll-stack-cards",
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
     "title": "SpotlightCard",
     "href": "/docs/animations/spotlight-card",
     "group": "animations",
@@ -188,6 +465,17 @@
     "keywords": [
       "spotlight card",
       "spotlight-card"
+    ]
+  },
+  {
+    "title": "StickerPeelCard",
+    "href": "/docs/animations/sticker-peel-card",
+    "group": "animations",
+    "description": "Interactive peel-back sticker card where hovering or clicking curls the top-right corner with dynamic clip-path, sheen, and shadow physics.",
+    "keywords": [
+      "sticker peel card",
+      "sticker-peel-card",
+      "motion"
     ]
   },
   {
@@ -235,6 +523,17 @@
     ]
   },
   {
+    "title": "ChromaGridGallery",
+    "href": "/docs/components/chroma-grid-gallery",
+    "group": "components",
+    "description": "Multi-card showcase grid with a soft circular cursor spotlight mask revealing vibrant full color over a desaturated monochrome grid.",
+    "keywords": [
+      "chroma grid gallery",
+      "chroma-grid-gallery",
+      "motion"
+    ]
+  },
+  {
     "title": "Dock",
     "href": "/docs/components/dock",
     "group": "components",
@@ -244,6 +543,29 @@
       "dock",
       "motion",
       "lucide-react"
+    ]
+  },
+  {
+    "title": "ExpandingPillMenu",
+    "href": "/docs/components/expanding-pill-menu",
+    "group": "components",
+    "description": "Fluid morphing navigation pill that expands smoothly into a multi-link drawer panel with staggered entrances and Escape dismiss.",
+    "keywords": [
+      "expanding pill menu",
+      "expanding-pill-menu",
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "title": "FluidGlassNavbar",
+    "href": "/docs/components/fluid-glass-navbar",
+    "group": "components",
+    "description": "Refractive frosted-glass floating pill navbar with spring-animated layoutId active indicator and top specular edge rim.",
+    "keywords": [
+      "fluid glass navbar",
+      "fluid-glass-navbar",
+      "motion"
     ]
   },
   {
@@ -258,6 +580,29 @@
     ]
   },
   {
+    "title": "InfiniteMasonryWall",
+    "href": "/docs/components/infinite-masonry-wall",
+    "group": "components",
+    "description": "Responsive animated masonry showcase with staggered Motion reveals, hover sibling-dimming, and crisp card elevation.",
+    "keywords": [
+      "infinite masonry wall",
+      "infinite-masonry-wall",
+      "motion"
+    ]
+  },
+  {
+    "title": "InteractiveCardSwap",
+    "href": "/docs/components/interactive-card-swap",
+    "group": "components",
+    "description": "3D stacked card deck where cards cycle automatically or on click with spring depth reordering and fan rotation.",
+    "keywords": [
+      "interactive card swap",
+      "interactive-card-swap",
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
     "title": "MagicBento",
     "href": "/docs/components/magic-bento",
     "group": "components",
@@ -265,6 +610,41 @@
     "keywords": [
       "magic bento",
       "magic-bento"
+    ]
+  },
+  {
+    "title": "RadialOrbitMenu",
+    "href": "/docs/components/radial-orbit-menu",
+    "group": "components",
+    "description": "Floating tactile trigger button that fans action items along a customizable arc with spring overshoot and magnetic hover.",
+    "keywords": [
+      "radial orbit menu",
+      "radial-orbit-menu",
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "title": "RollingDigitCounter",
+    "href": "/docs/components/rolling-digit-counter",
+    "group": "components",
+    "description": "Smooth vertical odometer number roller supporting decimals, prefixes, suffixes, and live animated target transitions.",
+    "keywords": [
+      "rolling digit counter",
+      "rolling-digit-counter",
+      "motion"
+    ]
+  },
+  {
+    "title": "TiltedVinylCard",
+    "href": "/docs/components/tilted-vinyl-card",
+    "group": "components",
+    "description": "3D layered media sleeve card with spinning vinyl disc eject on hover, floating Z-depth caption badge, and spring tilt physics.",
+    "keywords": [
+      "tilted vinyl card",
+      "tilted-vinyl-card",
+      "motion",
+      "lucide-react"
     ]
   },
   {
@@ -280,6 +660,18 @@
     ]
   },
   {
+    "title": "DynamicIslandToast",
+    "href": "/docs/micro/dynamic-island-toast",
+    "group": "micro",
+    "description": "Fluid width-and-height morphing status pill cycling cleanly through idle, loading, success, and error states with spring layout physics.",
+    "keywords": [
+      "dynamic island toast",
+      "dynamic-island-toast",
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
     "title": "ElasticToggle",
     "href": "/docs/micro/elastic-toggle",
     "group": "micro",
@@ -288,6 +680,41 @@
       "elastic toggle",
       "elastic-toggle",
       "motion"
+    ]
+  },
+  {
+    "title": "GooeyToggleSwitch",
+    "href": "/docs/micro/gooey-toggle-switch",
+    "group": "micro",
+    "description": "SVG metaball gooey toggle switch with organic liquid droplet stretch driven by staggered spring physics during state transitions.",
+    "keywords": [
+      "gooey toggle switch",
+      "gooey-toggle-switch",
+      "motion"
+    ]
+  },
+  {
+    "title": "HoldToConfirmButton",
+    "href": "/docs/micro/hold-to-confirm-button",
+    "group": "micro",
+    "description": "Tactile press-and-hold action button with smooth progress fill, scale-down tension, and spring morph into a confirmed state.",
+    "keywords": [
+      "hold to confirm button",
+      "hold-to-confirm-button",
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "title": "LiquidFillButton",
+    "href": "/docs/micro/liquid-fill-button",
+    "group": "micro",
+    "description": "Direction-aware tactile button where an organic circular liquid fill expands radially from the exact cursor entry edge.",
+    "keywords": [
+      "liquid fill button",
+      "liquid-fill-button",
+      "motion",
+      "lucide-react"
     ]
   },
   {
@@ -312,6 +739,29 @@
     ]
   },
   {
+    "title": "SpringRangeSlider",
+    "href": "/docs/micro/spring-range-slider",
+    "group": "micro",
+    "description": "Tactile elastic range slider that rubber-bands past its track edges when over-dragged and snaps back with damped spring physics.",
+    "keywords": [
+      "spring range slider",
+      "spring-range-slider",
+      "motion"
+    ]
+  },
+  {
+    "title": "StarBorderButton",
+    "href": "/docs/micro/star-border-button",
+    "group": "micro",
+    "description": "High-craft dark pill button with dual luminous star-beams orbiting smoothly along its crisp rounded border.",
+    "keywords": [
+      "star border button",
+      "star-border-button",
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
     "title": "Aurora",
     "href": "/docs/backgrounds/aurora",
     "group": "backgrounds",
@@ -322,6 +772,28 @@
     ]
   },
   {
+    "title": "BalatroSwirl",
+    "href": "/docs/backgrounds/balatro-swirl",
+    "group": "backgrounds",
+    "description": "OGL hypnotic ink-in-water vortex swirl shader with spin torque, contrast controls, and smooth tri-color blending.",
+    "keywords": [
+      "balatro swirl",
+      "balatro-swirl",
+      "ogl"
+    ]
+  },
+  {
+    "title": "DitherNoise",
+    "href": "/docs/backgrounds/dither-noise",
+    "group": "backgrounds",
+    "description": "OGL ordered Bayer-matrix retro dithering shader layered over animated domain-warped waves with crisp palette quantization.",
+    "keywords": [
+      "dither noise",
+      "dither-noise",
+      "ogl"
+    ]
+  },
+  {
     "title": "DotGrid",
     "href": "/docs/backgrounds/dot-grid",
     "group": "backgrounds",
@@ -329,6 +801,39 @@
     "keywords": [
       "dot grid",
       "dot-grid"
+    ]
+  },
+  {
+    "title": "GalaxyVortex",
+    "href": "/docs/backgrounds/galaxy-vortex",
+    "group": "backgrounds",
+    "description": "OGL GPU spiral starfield vortex with logarithmic nebula arms, multi-depth parallax drift, and subtle cursor gravitational lensing.",
+    "keywords": [
+      "galaxy vortex",
+      "galaxy-vortex",
+      "ogl"
+    ]
+  },
+  {
+    "title": "GridScan",
+    "href": "/docs/backgrounds/grid-scan",
+    "group": "backgrounds",
+    "description": "OGL architectural grid with sweeping volumetric laser scanline, radial depth pulse, and smoothed cursor reticle tracking.",
+    "keywords": [
+      "grid scan",
+      "grid-scan",
+      "ogl"
+    ]
+  },
+  {
+    "title": "HyperspeedGrid",
+    "href": "/docs/backgrounds/hyperspeed-grid",
+    "group": "backgrounds",
+    "description": "OGL 3D perspective infinite cyber-grid highway with smooth road curvature, horizon fog, lane light pulses, and pointer-hold velocity warp.",
+    "keywords": [
+      "hyperspeed grid",
+      "hyperspeed-grid",
+      "ogl"
     ]
   },
   {
@@ -352,6 +857,17 @@
     ]
   },
   {
+    "title": "LiquidChrome",
+    "href": "/docs/backgrounds/liquid-chrome",
+    "group": "backgrounds",
+    "description": "OGL metallic liquid mercury shader using domain-warped FBM normals, studio Fresnel reflections, and interactive pointer ripple impulses.",
+    "keywords": [
+      "liquid chrome",
+      "liquid-chrome",
+      "ogl"
+    ]
+  },
+  {
     "title": "Particles",
     "href": "/docs/backgrounds/particles",
     "group": "backgrounds",
@@ -362,6 +878,39 @@
     ]
   },
   {
+    "title": "PixelBlast",
+    "href": "/docs/backgrounds/pixel-blast",
+    "group": "backgrounds",
+    "description": "Interactive OGL pixel-matrix background that detonates crisp expanding ripple shockwaves on click and pointer drag.",
+    "keywords": [
+      "pixel blast",
+      "pixel-blast",
+      "ogl"
+    ]
+  },
+  {
+    "title": "PlasmaWave",
+    "href": "/docs/backgrounds/plasma-wave",
+    "group": "backgrounds",
+    "description": "OGL volumetric layered plasma ribbons with trigonometric domain warping, customizable 3-color palette, and anti-banding film grain.",
+    "keywords": [
+      "plasma wave",
+      "plasma-wave",
+      "ogl"
+    ]
+  },
+  {
+    "title": "PrismRefraction",
+    "href": "/docs/backgrounds/prism-refraction",
+    "group": "backgrounds",
+    "description": "Real-time OGL chromatic dispersion prism light field with mouse-steered refraction angle, spectral split, and soft filmic bloom.",
+    "keywords": [
+      "prism refraction",
+      "prism-refraction",
+      "ogl"
+    ]
+  },
+  {
     "title": "Silk",
     "href": "/docs/backgrounds/silk",
     "group": "backgrounds",
@@ -369,6 +918,28 @@
     "keywords": [
       "silk",
       "silk"
+    ]
+  },
+  {
+    "title": "ThreadsFlow",
+    "href": "/docs/backgrounds/threads-flow",
+    "group": "backgrounds",
+    "description": "OGL sine-harmonic luminous silk wave threads reacting smoothly to pointer repulsion and amplitude tuning.",
+    "keywords": [
+      "threads flow",
+      "threads-flow",
+      "ogl"
+    ]
+  },
+  {
+    "title": "VelvetAurora",
+    "href": "/docs/backgrounds/velvet-aurora",
+    "group": "backgrounds",
+    "description": "OGL WebGL2 domain-warped silk aurora ribbons with specular iridescence, micro film-grain, and mouse-reactive currents",
+    "keywords": [
+      "velvet aurora",
+      "velvet-aurora",
+      "ogl"
     ]
   }
 ]

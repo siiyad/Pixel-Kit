@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ElectricBorderWrapper-JS-CSS",
+  "type": "registry:component",
+  "title": "Electric Border Wrapper (JS-CSS)",
+  "description": "Animated SVG turbulence plasma arc border tracing smoothly around any rounded card container with adjustable chaos, thickness, and color.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/ElectricBorderWrapper.jsx",
+      "content": "'use client';\n\nimport { Zap } from 'lucide-react';\nimport { useReducedMotion } from 'motion/react';\nimport { useEffect, useId, useMemo, useRef } from 'react';\nimport './ElectricBorderWrapper.css';\n\nexport function ElectricBorderWrapper({\n  color = '#a78bfa',\n  chaos = 1.0,\n  speed = 1.0,\n  thickness = 2,\n  radius = 24,\n  glow = 0.85,\n  children,\n  className = '',\n}) {\n  const rawId = useId();\n  const filterId = useMemo(() => `pk-elec-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`, [rawId]);\n  const turbRef = useRef(null);\n  const prefersReduced = useReducedMotion();\n\n  useEffect(() => {\n    const turb = turbRef.current;\n    if (!turb || prefersReduced) return;\n\n    let rafId = 0;\n    const start = performance.now();\n    let lastUpdate = 0;\n\n    const step = (now) => {\n      if (now - lastUpdate >= 65) {\n        lastUpdate = now;\n        const t = (now - start) * 0.001 * speed;\n        const fx = 0.02 + Math.sin(t * 2.1) * 0.007;\n        const fy = 0.03 + Math.cos(t * 1.7) * 0.009;\n        turb.setAttribute('baseFrequency', `${fx.toFixed(4)} ${fy.toFixed(4)}`);\n        turb.setAttribute('seed', String(Math.floor(t * 8) % 100));\n      }\n      rafId = window.requestAnimationFrame(step);\n    };\n\n    rafId = window.requestAnimationFrame(step);\n    return () => window.cancelAnimationFrame(rafId);\n  }, [speed, prefersReduced]);\n\n  return (\n    <div className={`pk-electric-wrap ${className}`} style={{ borderRadius: `${radius}px` }}>\n      <svg className=\"pk-electric-defs\" aria-hidden=\"true\">\n        <defs>\n          <filter id={filterId} x=\"-12%\" y=\"-12%\" width=\"124%\" height=\"124%\">\n            <feTurbulence ref={turbRef} type=\"fractalNoise\" baseFrequency=\"0.022 0.035\" numOctaves=\"2\" seed=\"1\" result=\"noise\" />\n            <feDisplacementMap in=\"SourceGraphic\" in2=\"noise\" scale={String(Math.round(8 * chaos))} xChannelSelector=\"R\" yChannelSelector=\"G\" />\n          </filter>\n        </defs>\n      </svg>\n      <div\n        className=\"pk-electric-ring\"\n        style={{\n          borderRadius: `${radius}px`,\n          border: `${Math.max(1, thickness + 1)}px solid ${color}`,\n          filter: prefersReduced ? `blur(${Math.round(6 * glow)}px)` : `url(#${filterId}) blur(${Math.round(5 * glow)}px)`,\n          opacity: Math.min(0.95, 0.55 * glow),\n        }}\n        aria-hidden=\"true\"\n      />\n      <div\n        className=\"pk-electric-ring\"\n        style={{\n          borderRadius: `${radius}px`,\n          border: `${thickness}px solid ${color}`,\n          filter: prefersReduced ? 'none' : `url(#${filterId})`,\n        }}\n        aria-hidden=\"true\"\n      />\n      <div className=\"pk-electric-body\" style={{ borderRadius: `${Math.max(4, radius - 2)}px` }}>\n        {children ?? (\n          <div className=\"pk-electric-demo\">\n            <div className=\"pk-electric-icon\" style={{ color }}>\n              <Zap size={20} />\n            </div>\n            <div>\n              <h3 className=\"pk-electric-title\">High-Voltage Surface</h3>\n              <p className=\"pk-electric-desc\">\n                Live SVG turbulence displacement traces ionized plasma arcs around any rounded card container.\n              </p>\n            </div>\n            <div className=\"pk-electric-meta\">\n              <span>Arc Displacement</span>\n              <span style={{ color }}>{Math.round(8 * chaos)}px</span>\n            </div>\n          </div>\n        )}\n      </div>\n    </div>\n  );\n}\n\nexport default ElectricBorderWrapper;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/ElectricBorderWrapper.jsx"
+    },
+    {
+      "path": "components/pixel-kit/ElectricBorderWrapper.css",
+      "content": ".pk-electric-wrap {\n  position: relative;\n  display: inline-flex;\n  width: 100%;\n  max-width: 380px;\n  padding: 4px;\n}\n\n.pk-electric-defs {\n  pointer-events: none;\n  position: absolute;\n  width: 0;\n  height: 0;\n  overflow: hidden;\n}\n\n.pk-electric-ring {\n  pointer-events: none;\n  position: absolute;\n  inset: 0;\n}\n\n.pk-electric-body {\n  position: relative;\n  z-index: 2;\n  width: 100%;\n  overflow: hidden;\n  border: 1px solid rgba(255, 255, 255, 0.1);\n  background: rgba(11, 7, 24, 0.92);\n  padding: 1.75rem;\n  text-align: left;\n  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);\n  backdrop-filter: blur(12px);\n}\n\n.pk-electric-demo {\n  display: flex;\n  flex-direction: column;\n  gap: 1rem;\n}\n\n.pk-electric-icon {\n  display: inline-flex;\n  width: 2.5rem;\n  height: 2.5rem;\n  align-items: center;\n  justify-content: center;\n  border-radius: 0.75rem;\n  border: 1px solid rgba(255, 255, 255, 0.15);\n  background: rgba(255, 255, 255, 0.06);\n}\n\n.pk-electric-title {\n  margin: 0;\n  font-size: 1.125rem;\n  font-weight: 600;\n  color: #ffffff;\n}\n\n.pk-electric-desc {\n  margin: 0.375rem 0 0;\n  font-size: 0.875rem;\n  line-height: 1.55;\n  color: #a19cb8;\n}\n\n.pk-electric-meta {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  border-top: 1px solid rgba(255, 255, 255, 0.1);\n  padding-top: 0.75rem;\n  font-size: 0.75rem;\n  color: #a19cb8;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/ElectricBorderWrapper.css"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "electric-border-wrapper",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/electric-border-wrapper"
+  }
+}

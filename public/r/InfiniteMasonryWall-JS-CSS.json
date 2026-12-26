@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "InfiniteMasonryWall-JS-CSS",
+  "type": "registry:component",
+  "title": "Infinite Masonry Wall (JS-CSS)",
+  "description": "Responsive animated masonry showcase with staggered Motion reveals, hover sibling-dimming, and crisp card elevation.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/InfiniteMasonryWall.jsx",
+      "content": "'use client';\n\nimport { motion } from 'motion/react';\nimport { useState } from 'react';\nimport './InfiniteMasonryWall.css';\n\nconst TILES = [\n  { id: 'm1', title: 'Spectral Glass', tag: 'Optics', h: 128, bg: 'linear-gradient(135deg, #3b1c7a, #0f0a22)' },\n  { id: 'm2', title: 'Chrome Study', tag: 'Surface', h: 176, bg: 'linear-gradient(135deg, #162d54, #0a0c1d)' },\n  { id: 'm3', title: 'Kinetic Type', tag: 'Motion', h: 112, bg: 'linear-gradient(135deg, #4c1d59, #12081b)' },\n  { id: 'm4', title: 'Ray Highway', tag: 'WebGL', h: 160, bg: 'linear-gradient(135deg, #0e3f5c, #090819)' },\n  { id: 'm5', title: 'Ribbon Flow', tag: 'Physics', h: 128, bg: 'linear-gradient(135deg, #2e1a66, #090517)' },\n  { id: 'm6', title: 'Matrix Pulse', tag: 'Grid', h: 144, bg: 'linear-gradient(135deg, #1f294d, #0a0818)' },\n];\n\nexport function InfiniteMasonryWall({\n  accentColor = '#8b5cf6',\n  dimSiblings = true,\n  gap = 12,\n  hoverScale = 1.03,\n  className = '',\n}) {\n  const [hovered, setHovered] = useState(null);\n\n  return (\n    <div className={`pk-masonry ${className}`} style={{ columnGap: `${gap}px` }}>\n      {TILES.map((tile, idx) => {\n        const isDimmed = dimSiblings && hovered !== null && hovered !== tile.id;\n        return (\n          <motion.div\n            key={tile.id}\n            initial={{ opacity: 0, y: 18 }}\n            animate={{ opacity: isDimmed ? 0.38 : 1, y: 0, scale: hovered === tile.id ? hoverScale : 1 }}\n            transition={{\n              opacity: { duration: 0.22 },\n              scale: { type: 'spring', stiffness: 320, damping: 24 },\n              y: { duration: 0.45, delay: idx * 0.05 },\n            }}\n            onPointerEnter={() => setHovered(tile.id)}\n            onPointerLeave={() => setHovered(null)}\n            style={{\n              height: `${tile.h}px`,\n              marginBottom: `${gap}px`,\n              background: tile.bg,\n              borderColor: hovered === tile.id ? `${accentColor}aa` : 'rgba(255,255,255,0.1)',\n            }}\n            className=\"pk-masonry-tile\"\n          >\n            <div className=\"pk-masonry-head\">\n              <span className=\"pk-masonry-dot\" style={{ backgroundColor: accentColor }} />\n              <span className=\"pk-masonry-tag\">{tile.tag}</span>\n            </div>\n            <p className=\"pk-masonry-title\">{tile.title}</p>\n          </motion.div>\n        );\n      })}\n    </div>\n  );\n}\n\nexport default InfiniteMasonryWall;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/InfiniteMasonryWall.jsx"
+    },
+    {
+      "path": "components/pixel-kit/InfiniteMasonryWall.css",
+      "content": ".pk-masonry {\n  width: 100%;\n  max-width: 640px;\n  columns: 2;\n}\n\n@media (min-width: 640px) {\n  .pk-masonry {\n    columns: 3;\n  }\n}\n\n.pk-masonry-tile {\n  break-inside: avoid;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  border-radius: 1rem;\n  border: 1px solid rgba(255, 255, 255, 0.1);\n  padding: 1rem;\n  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);\n  cursor: pointer;\n}\n\n.pk-masonry-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n\n.pk-masonry-dot {\n  width: 0.5rem;\n  height: 0.5rem;\n  border-radius: 9999px;\n}\n\n.pk-masonry-tag {\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n  font-size: 10px;\n  color: rgba(255, 255, 255, 0.55);\n}\n\n.pk-masonry-title {\n  margin: 0;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: #ffffff;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/InfiniteMasonryWall.css"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "infinite-masonry-wall",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/infinite-masonry-wall"
+  }
+}

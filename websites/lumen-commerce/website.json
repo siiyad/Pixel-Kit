@@ -1,0 +1,50 @@
+{
+  "slug": "lumen-commerce",
+  "name": "Lumen Hardware Store",
+  "tagline": "Editorial light-theme storefront with finish swatches and slide-over bag",
+  "category": "E-Commerce",
+  "description": "Warm-stone industrial design storefront showcasing a near-field speaker with interactive finish switching, quantity controls, working slide-over cart drawer, and hairline spec sheet.",
+  "accent": "#b45309",
+  "theme": "light",
+  "license": "MIT",
+  "stack": [
+    "Next.js 16",
+    "React 19",
+    "Tailwind v4",
+    "Lucide Icons"
+  ],
+  "componentsUsed": [],
+  "features": [
+    "Light Editorial Palette",
+    "Interactive Finish Picker",
+    "Working Slide-Over Bag Drawer",
+    "Technical Spec Table"
+  ],
+  "gitRepo": "",
+  "sections": [
+    {
+      "id": "navbar",
+      "label": "Store Header",
+      "file": "src/components/Navbar.tsx",
+      "summary": "Minimal light-mode store header with live bag counter button."
+    },
+    {
+      "id": "hero",
+      "label": "Product Showcase",
+      "file": "src/components/ProductHero.tsx",
+      "summary": "Two-column sculptural hardware showcase with finish swatches and add-to-bag."
+    },
+    {
+      "id": "specs",
+      "label": "Specifications",
+      "file": "src/components/Specs.tsx",
+      "summary": "Clean hairline-divided technical specification table."
+    },
+    {
+      "id": "footer",
+      "label": "Store Footer",
+      "file": "src/components/Footer.tsx",
+      "summary": "Minimal colophon and demo checkout attribution."
+    }
+  ]
+}

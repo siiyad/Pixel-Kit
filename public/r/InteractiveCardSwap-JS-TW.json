@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "InteractiveCardSwap-JS-TW",
+  "type": "registry:component",
+  "title": "Interactive Card Swap (JS-TW)",
+  "description": "3D stacked card deck where cards cycle automatically or on click with spring depth reordering and fan rotation.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/InteractiveCardSwap.jsx",
+      "content": "'use client';\n\nimport { Cpu, Layers, Sparkles } from 'lucide-react';\nimport { motion } from 'motion/react';\nimport { useEffect, useState } from 'react';\n\nconst DECK = [\n  { id: 'c1', tag: '01 / SHADERS', title: 'GPU Fragment Fields', copy: 'Real OGL WebGL2 light refraction, mercury normals, and anti-banding film grain.', icon: Sparkles },\n  { id: 'c2', tag: '02 / DEPTH', title: 'Spring Card Stacking', copy: 'Cards arc smoothly from front to back with damped physics and crisp z-reordering.', icon: Layers },\n  { id: 'c3', tag: '03 / ENGINE', title: 'Static-First Registry', copy: 'Zero-backend 4-variant component JSON ready for shadcn, jsrepo, and AI agents.', icon: Cpu },\n];\n\nexport function InteractiveCardSwap({\n  autoPlay = true,\n  intervalMs = 2600,\n  accentColor = '#8b5cf6',\n  stackSpread = 22,\n  tiltAngle = 4,\n  className = '',\n}) {\n  const [order, setOrder] = useState([0, 1, 2]);\n\n  const swapNext = () => {\n    setOrder((prev) => [...prev.slice(1), prev[0]]);\n  };\n\n  useEffect(() => {\n    if (!autoPlay) return;\n    const id = window.setInterval(swapNext, Math.max(900, intervalMs));\n    return () => window.clearInterval(id);\n  }, [autoPlay, intervalMs]);\n\n  return (\n    <div\n      className={`relative flex h-[270px] w-full max-w-[380px] cursor-pointer items-center justify-center select-none ${className}`}\n      onClick={swapNext}\n      role=\"button\"\n      tabIndex={0}\n      onKeyDown={(e) => {\n        if (e.key === 'Enter' || e.key === ' ') {\n          e.preventDefault();\n          swapNext();\n        }\n      }}\n      aria-label=\"Swap stacked cards\"\n    >\n      {order.map((cardIdx, slot) => {\n        const card = DECK[cardIdx];\n        const Icon = card.icon;\n        const isFront = slot === 0;\n        return (\n          <motion.div\n            key={card.id}\n            animate={{\n              y: -slot * stackSpread,\n              x: slot * (stackSpread * 0.45),\n              scale: 1 - slot * 0.06,\n              rotate: slot * tiltAngle,\n              opacity: 1 - slot * 0.18,\n              zIndex: DECK.length - slot,\n            }}\n            transition={{ type: 'spring', stiffness: 260, damping: 24 }}\n            style={{ borderColor: isFront ? `${accentColor}aa` : 'rgba(255,255,255,0.12)' }}\n            className=\"absolute flex h-[210px] w-[310px] flex-col justify-between rounded-3xl border bg-gradient-to-br from-[#191230] via-[#100b21] to-[#080412] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.58)]\"\n          >\n            <div className=\"flex items-center justify-between\">\n              <span\n                className=\"inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06]\"\n                style={{ color: accentColor }}\n              >\n                <Icon className=\"h-4 w-4\" />\n              </span>\n              <span className=\"font-mono text-[10px] tracking-widest text-[#a19cb8]\">{card.tag}</span>\n            </div>\n            <div className=\"space-y-1.5\">\n              <h3 className=\"font-[family-name:var(--font-display)] text-xl font-bold text-white\">{card.title}</h3>\n              <p className=\"text-xs leading-relaxed text-[#a19cb8]\">{card.copy}</p>\n            </div>\n          </motion.div>\n        );\n      })}\n    </div>\n  );\n}\n\nexport default InteractiveCardSwap;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/InteractiveCardSwap.jsx"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "interactive-card-swap",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/interactive-card-swap"
+  }
+}

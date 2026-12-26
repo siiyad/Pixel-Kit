@@ -1,0 +1,14 @@
+.pk-hyperspeed-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #060010;
+}
+
+.pk-hyperspeed-grid canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

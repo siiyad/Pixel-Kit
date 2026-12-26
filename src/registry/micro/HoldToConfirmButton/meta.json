@@ -1,0 +1,33 @@
+{
+  "name": "HoldToConfirmButton",
+  "slug": "hold-to-confirm-button",
+  "category": "micro",
+  "title": "Hold To Confirm Button",
+  "description": "Tactile press-and-hold action button with smooth progress fill, scale-down tension, and spring morph into a confirmed state.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "label": "Hold to Deploy",
+    "confirmedLabel": "Deployed",
+    "holdMs": 1100,
+    "accentColor": "#8b5cf6",
+    "successColor": "#10b981"
+  },
+  "controls": [
+    { "key": "label", "label": "Idle Label", "type": "text" },
+    { "key": "confirmedLabel", "label": "Confirmed Label", "type": "text" },
+    { "key": "holdMs", "label": "Hold Duration", "type": "range", "min": 400, "max": 2600, "step": 100, "unit": "ms" },
+    { "key": "accentColor", "label": "Progress Color", "type": "color" },
+    { "key": "successColor", "label": "Success Color", "type": "color" }
+  ],
+  "props": [
+    { "name": "label", "type": "string", "defaultValue": "\"Hold to Deploy\"", "description": "Default action label before holding." },
+    { "name": "confirmedLabel", "type": "string", "defaultValue": "\"Deployed\"", "description": "Label shown after hold completes." },
+    { "name": "holdMs", "type": "number", "defaultValue": "1100", "description": "Milliseconds required to confirm the action." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Charging fill color while holding." },
+    { "name": "successColor", "type": "string", "defaultValue": "\"#10b981\"", "description": "Confirmation check and highlight color." }
+  ],
+  "usageTemplate": "import { HoldToConfirmButton } from '@/components/pixel-kit/HoldToConfirmButton';\n\nexport function Example() {\n  return (\n    <HoldToConfirmButton\n      label={{label}}\n      confirmedLabel={{confirmedLabel}}\n      holdMs={{{holdMs}}}\n      accentColor={{accentColor}}\n      successColor={{successColor}}\n    />\n  );\n}",
+  "promptNotes": "Tracks pointer and keyboard Space/Enter hold progress via requestAnimationFrame, shrinking slightly under tension before locking into confirmed state."
+}

@@ -1,0 +1,37 @@
+{
+  "name": "ElectricBorderWrapper",
+  "slug": "electric-border-wrapper",
+  "category": "animations",
+  "title": "Electric Border Wrapper",
+  "description": "Animated SVG turbulence plasma arc border tracing smoothly around any rounded card container with adjustable chaos, thickness, and color.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": true,
+  "defaults": {
+    "color": "#a78bfa",
+    "chaos": 1.0,
+    "speed": 1.0,
+    "thickness": 2,
+    "radius": 24,
+    "glow": 0.85
+  },
+  "controls": [
+    { "key": "color", "label": "Arc Color", "type": "color" },
+    { "key": "chaos", "label": "Turbulence Chaos", "type": "range", "min": 0.2, "max": 2.4, "step": 0.1 },
+    { "key": "speed", "label": "Arc Speed", "type": "range", "min": 0.2, "max": 2.6, "step": 0.1 },
+    { "key": "thickness", "label": "Stroke Width", "type": "range", "min": 1, "max": 5, "step": 1, "unit": "px" },
+    { "key": "radius", "label": "Corner Radius", "type": "range", "min": 8, "max": 40, "step": 2, "unit": "px" },
+    { "key": "glow", "label": "Bloom Strength", "type": "range", "min": 0.2, "max": 1.6, "step": 0.05 }
+  ],
+  "props": [
+    { "name": "color", "type": "string", "defaultValue": "\"#a78bfa\"", "description": "Primary ionized border arc color." },
+    { "name": "chaos", "type": "number", "defaultValue": "1.0", "description": "Displacement magnitude multiplier for feDisplacementMap." },
+    { "name": "speed", "type": "number", "defaultValue": "1.0", "description": "Noise frequency and seed animation speed." },
+    { "name": "thickness", "type": "number", "defaultValue": "2", "description": "Core border stroke width in pixels." },
+    { "name": "radius", "type": "number", "defaultValue": "24", "description": "Border radius in pixels." },
+    { "name": "glow", "type": "number", "defaultValue": "0.85", "description": "Blur and opacity strength of the outer plasma halo." },
+    { "name": "children", "type": "React.ReactNode", "defaultValue": "demo card", "description": "Optional inner card content." }
+  ],
+  "usageTemplate": "import { ElectricBorderWrapper } from '@/components/pixel-kit/ElectricBorderWrapper';\n\nexport function Example() {\n  return (\n    <ElectricBorderWrapper\n      color={{color}}\n      chaos={{{chaos}}}\n      speed={{{speed}}}\n      thickness={{{thickness}}}\n      radius={{{radius}}}\n      glow={{{glow}}}\n    />\n  );\n}",
+  "promptNotes": "Uses dual absolute border rings passed through an animated SVG feTurbulence + feDisplacementMap filter with SSR-safe useId() IDs and reduced-motion static fallback."
+}

@@ -1,0 +1,65 @@
+{
+  "slug": "obsidian-ai",
+  "name": "Obsidian AI SaaS",
+  "tagline": "Dark-glass product launch site for an AI infrastructure platform",
+  "category": "AI / SaaS",
+  "description": "A complete multi-section marketing site combining Aurora shader backdrops, MagicBento capabilities, pipeline workflow steps, interactive billing toggle, and clean registry wiring.",
+  "accent": "#8b5cf6",
+  "theme": "dark",
+  "license": "MIT",
+  "stack": [
+    "Next.js 16",
+    "React 19",
+    "Tailwind v4",
+    "Motion"
+  ],
+  "componentsUsed": [
+    "Aurora",
+    "MagicBento"
+  ],
+  "features": [
+    "Live Canvas Aurora Hero",
+    "Spotlight Bento Grid",
+    "Annual/Monthly Pricing Toggle",
+    "Responsive Pill Navbar"
+  ],
+  "gitRepo": "",
+  "sections": [
+    {
+      "id": "navbar",
+      "label": "Floating Navbar",
+      "file": "src/components/Navbar.tsx",
+      "summary": "Centered translucent pill header with section anchors and primary action."
+    },
+    {
+      "id": "hero",
+      "label": "Aurora Hero",
+      "file": "src/components/Hero.tsx",
+      "summary": "Full-bleed aurora field with animated display title, release pill, and dual CTAs."
+    },
+    {
+      "id": "bento",
+      "label": "Capability Bento",
+      "file": "src/components/Bento.tsx",
+      "summary": "Four-tile spotlight bento grid with live latency bars and deployment telemetry."
+    },
+    {
+      "id": "workflow",
+      "label": "Pipeline Strip",
+      "file": "src/components/Workflow.tsx",
+      "summary": "Three-stage execution workflow strip with monospaced step indicators."
+    },
+    {
+      "id": "pricing",
+      "label": "Tiered Pricing",
+      "file": "src/components/Pricing.tsx",
+      "summary": "Monthly and annual billing toggle across three transparent plans."
+    },
+    {
+      "id": "footer",
+      "label": "Minimal Footer",
+      "file": "src/components/Footer.tsx",
+      "summary": "Clean footer with brand attribution and open-source link."
+    }
+  ]
+}

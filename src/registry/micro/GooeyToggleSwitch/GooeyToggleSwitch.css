@@ -1,0 +1,69 @@
+.pk-gooey-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  user-select: none;
+}
+
+.pk-gooey-toggle-btn {
+  position: relative;
+  display: inline-flex;
+  width: 116px;
+  height: 56px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0d091b;
+  padding: 2px;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pk-gooey-toggle-btn:focus-visible {
+  box-shadow: 0 0 0 2px #060010, 0 0 0 4px rgba(167, 139, 250, 0.8);
+}
+
+.pk-gooey-toggle-wash {
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  border-radius: 9999px;
+  transition: opacity 0.3s ease;
+}
+
+.pk-gooey-toggle-svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pk-gooey-toggle-core {
+  pointer-events: none;
+  transform-origin: center;
+}
+
+.pk-gooey-toggle-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.75rem;
+}
+
+.pk-gooey-toggle-label {
+  font-weight: 500;
+  color: #e4e4e7;
+}
+
+.pk-gooey-toggle-state {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.125rem 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}

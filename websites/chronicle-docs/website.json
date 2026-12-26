@@ -1,0 +1,62 @@
+{
+  "slug": "chronicle-docs",
+  "name": "Chronicle Developer Docs",
+  "tagline": "Versioned developer documentation portal with interactive API sandbox",
+  "category": "Developer Docs",
+  "description": "Deep-navy documentation starter featuring a sticky sidebar, version dropdown, multi-language SDK snippet switcher (TypeScript / cURL / Python), mock response tester, and release changelog.",
+  "accent": "#38bdf8",
+  "theme": "dark",
+  "license": "MIT",
+  "stack": [
+    "Next.js 16",
+    "React 19",
+    "Tailwind v4",
+    "Lucide Icons"
+  ],
+  "componentsUsed": [],
+  "features": [
+    "Version Switcher (v2.4/v2.3/v1.9)",
+    "SDK Code Tabs (TS/cURL/Python)",
+    "Interactive Sample Runner",
+    "Release Changelog"
+  ],
+  "gitRepo": "",
+  "sections": [
+    {
+      "id": "navbar",
+      "label": "Docs Header",
+      "file": "src/components/DocsHeader.tsx",
+      "summary": "Sticky documentation header with version switcher dropdown."
+    },
+    {
+      "id": "sidebar",
+      "label": "Sidebar Nav",
+      "file": "src/components/Sidebar.tsx",
+      "summary": "Grouped documentation rail for guides and CLI commands."
+    },
+    {
+      "id": "hero",
+      "label": "Endpoint Guide",
+      "file": "src/components/EndpointGuide.tsx",
+      "summary": "Structured endpoint introduction synced to active version."
+    },
+    {
+      "id": "sandbox",
+      "label": "API Sandbox",
+      "file": "src/components/ApiSandbox.tsx",
+      "summary": "Interactive SDK snippet switcher with mock JSON response tester."
+    },
+    {
+      "id": "changelog",
+      "label": "Release Timeline",
+      "file": "src/components/Changelog.tsx",
+      "summary": "Clean versioned changelog timeline with semantic tags."
+    },
+    {
+      "id": "footer",
+      "label": "Docs Footer",
+      "file": "src/components/Footer.tsx",
+      "summary": "Compact MIT open-source footer."
+    }
+  ]
+}

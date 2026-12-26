@@ -1,0 +1,38 @@
+{
+  "name": "GradientBeamText",
+  "slug": "gradient-beam-text",
+  "category": "text-animations",
+  "title": "Gradient Beam Text",
+  "description": "Specular metallic and iridescent light sweep gliding smoothly across bold display typography with adjustable angle, width, and speed.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "text": "Optical Chrome Precision",
+    "baseColor": "#645c82",
+    "beamColor": "#ffffff",
+    "accentColor": "#a78bfa",
+    "angle": 112,
+    "speed": 1.0,
+    "beamWidth": 22
+  },
+  "controls": [
+    { "key": "text", "label": "Headline", "type": "text" },
+    { "key": "baseColor", "label": "Base Metallic", "type": "color" },
+    { "key": "accentColor", "label": "Halo Color", "type": "color" },
+    { "key": "beamColor", "label": "Specular Core", "type": "color" },
+    { "key": "angle", "label": "Beam Angle", "type": "range", "min": 60, "max": 160, "step": 2, "unit": "°" },
+    { "key": "speed", "label": "Sweep Speed", "type": "range", "min": 0.2, "max": 2.6, "step": 0.1 }
+  ],
+  "props": [
+    { "name": "text", "type": "string", "defaultValue": "\"Optical Chrome Precision\"", "description": "Display headline receiving the specular sweep." },
+    { "name": "baseColor", "type": "string", "defaultValue": "\"#645c82\"", "description": "Muted metallic resting letter color." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#a78bfa\"", "description": "Outer iridescent halo tint flanking the beam." },
+    { "name": "beamColor", "type": "string", "defaultValue": "\"#ffffff\"", "description": "Peak specular reflection band color." },
+    { "name": "angle", "type": "number", "defaultValue": "112", "description": "Gradient beam angle in degrees." },
+    { "name": "speed", "type": "number", "defaultValue": "1.0", "description": "Sweep cycle speed multiplier." },
+    { "name": "beamWidth", "type": "number", "defaultValue": "22", "description": "Half-width of the light sweep in percent." }
+  ],
+  "usageTemplate": "import { GradientBeamText } from '@/components/pixel-kit/GradientBeamText';\n\nexport function Example() {\n  return (\n    <GradientBeamText\n      text={{text}}\n      baseColor={{baseColor}}\n      accentColor={{accentColor}}\n      beamColor={{beamColor}}\n      angle={{{angle}}}\n      speed={{{speed}}}\n    />\n  );\n}",
+  "promptNotes": "Ref-driven linear-gradient clipped to text inside requestAnimationFrame for buttery-smooth angle and speed reactivity with zero per-frame React re-renders."
+}

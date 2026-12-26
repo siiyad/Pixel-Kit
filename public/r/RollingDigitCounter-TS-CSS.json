@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "RollingDigitCounter-TS-CSS",
+  "type": "registry:component",
+  "title": "Rolling Digit Counter (TS-CSS)",
+  "description": "Smooth vertical odometer number roller supporting decimals, prefixes, suffixes, and live animated target transitions.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/RollingDigitCounter.tsx",
+      "content": "'use client';\n\nimport { motion } from 'motion/react';\nimport { useState } from 'react';\nimport './RollingDigitCounter.css';\n\nexport interface RollingDigitCounterProps {\n  value?: number;\n  decimals?: number;\n  prefix?: string;\n  suffix?: string;\n  accentColor?: string;\n  duration?: number;\n  showControls?: boolean;\n  className?: string;\n}\n\nconst DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];\n\nfunction DigitWheel({ digit, duration }: { digit: number; duration: number }) {\n  return (\n    <span className=\"pk-odometer-col\">\n      <motion.span\n        animate={{ y: `-${digit * 10}%` }}\n        transition={{ duration, ease: [0.22, 1, 0.36, 1] }}\n        className=\"pk-odometer-strip\"\n      >\n        {DIGITS.map((d) => (\n          <span key={d} className=\"pk-odometer-digit\">\n            {d}\n          </span>\n        ))}\n      </motion.span>\n    </span>\n  );\n}\n\nexport function RollingDigitCounter({\n  value = 1248.5,\n  decimals = 1,\n  prefix = '$',\n  suffix = 'k',\n  accentColor = '#a78bfa',\n  duration = 0.75,\n  showControls = true,\n  className = '',\n}: RollingDigitCounterProps) {\n  const [offset, setOffset] = useState(0);\n  const current = Math.max(0, Number((value + offset).toFixed(3)));\n  const formatted = current.toFixed(Math.max(0, Math.min(3, Math.round(decimals))));\n\n  return (\n    <div className={`pk-odometer-wrap ${className}`}>\n      <div className=\"pk-odometer-box\">\n        {prefix && <span className=\"pk-odometer-prefix\" style={{ color: accentColor }}>{prefix}</span>}\n        <span className=\"pk-odometer-digits\" aria-live=\"polite\" aria-label={`${prefix}${formatted}${suffix}`}>\n          {Array.from(formatted).map((ch, idx) =>\n            ch >= '0' && ch <= '9' ? (\n              <DigitWheel key={`pos-${idx}`} digit={Number(ch)} duration={duration} />\n            ) : (\n              <span key={`sym-${idx}`} className=\"pk-odometer-sep\" style={{ color: accentColor }}>\n                {ch}\n              </span>\n            )\n          )}\n        </span>\n        {suffix && <span className=\"pk-odometer-suffix\">{suffix}</span>}\n      </div>\n\n      {showControls && (\n        <div className=\"pk-odometer-controls\">\n          <button type=\"button\" onClick={() => setOffset((v) => Number((v - 142.4).toFixed(2)))} className=\"pk-odometer-btn\">-142</button>\n          <button\n            type=\"button\"\n            onClick={() => setOffset((v) => Number((v + 286.8).toFixed(2)))}\n            style={{ backgroundColor: `${accentColor}33`, borderColor: `${accentColor}88` }}\n            className=\"pk-odometer-btn is-accent\"\n          >\n            +287\n          </button>\n          <button type=\"button\" onClick={() => setOffset(Number((Math.random() * 6800 - value + 200).toFixed(2)))} className=\"pk-odometer-btn\">Shuffle</button>\n        </div>\n      )}\n    </div>\n  );\n}\n\nexport default RollingDigitCounter;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/RollingDigitCounter.tsx"
+    },
+    {
+      "path": "components/pixel-kit/RollingDigitCounter.css",
+      "content": ".pk-odometer-wrap {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 1.25rem;\n  user-select: none;\n}\n\n.pk-odometer-box {\n  display: inline-flex;\n  align-items: baseline;\n  border-radius: 1.5rem;\n  border: 1px solid rgba(255, 255, 255, 0.14);\n  background: rgba(13, 9, 28, 0.9);\n  padding: 1.25rem 2rem;\n  font-size: clamp(2.5rem, 5vw, 3.75rem);\n  font-weight: 800;\n  color: #ffffff;\n  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.48);\n}\n\n.pk-odometer-prefix {\n  margin-right: 0.35rem;\n  font-size: 0.6em;\n  font-weight: 700;\n}\n\n.pk-odometer-digits {\n  display: inline-flex;\n  align-items: baseline;\n}\n\n.pk-odometer-col {\n  position: relative;\n  display: inline-block;\n  width: 0.65em;\n  height: 1.15em;\n  overflow: hidden;\n  font-variant-numeric: tabular-nums;\n}\n\n.pk-odometer-strip {\n  display: flex;\n  flex-direction: column;\n  line-height: 1.15em;\n}\n\n.pk-odometer-digit {\n  display: block;\n  height: 1.15em;\n  text-align: center;\n}\n\n.pk-odometer-sep {\n  display: inline-block;\n  padding: 0 0.04em;\n}\n\n.pk-odometer-suffix {\n  margin-left: 0.35rem;\n  font-size: 0.48em;\n  font-weight: 600;\n  color: #a19cb8;\n}\n\n.pk-odometer-controls {\n  display: flex;\n  align-items: center;\n  gap: 0.5rem;\n}\n\n.pk-odometer-btn {\n  border-radius: 9999px;\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  background: rgba(255, 255, 255, 0.05);\n  padding: 0.375rem 1rem;\n  font-size: 0.75rem;\n  font-weight: 500;\n  color: #d7d2ec;\n  cursor: pointer;\n}\n\n.pk-odometer-btn.is-accent {\n  color: #ffffff;\n  font-weight: 600;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/RollingDigitCounter.css"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "rolling-digit-counter",
+    "flavor": "TS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/rolling-digit-counter"
+  }
+}

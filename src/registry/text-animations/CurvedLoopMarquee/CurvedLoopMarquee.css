@@ -1,0 +1,39 @@
+.pk-curved-marquee {
+  position: relative;
+  display: flex;
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.pk-curved-marquee-svg {
+  width: 100%;
+  height: 220px;
+  overflow: visible;
+}
+
+.pk-curved-marquee-svg.is-draggable {
+  cursor: grab;
+}
+
+.pk-curved-marquee-svg.is-draggable:active {
+  cursor: grabbing;
+}
+
+.pk-curved-marquee-text,
+.pk-curved-marquee-measure {
+  font-size: 44px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pk-curved-marquee-measure {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}

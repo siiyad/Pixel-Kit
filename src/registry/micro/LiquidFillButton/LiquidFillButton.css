@@ -1,0 +1,41 @@
+.pk-liquid-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #0e091e;
+  padding: 0.875rem 2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: border-color 200ms ease;
+}
+
+.pk-liquid-fill {
+  pointer-events: none;
+  position: absolute;
+  width: 180%;
+  height: 320%;
+  border-radius: 9999px;
+}
+
+.pk-liquid-label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 200ms ease;
+}
+
+.pk-liquid-arrow {
+  transition: transform 200ms ease;
+}
+
+.pk-liquid-arrow.is-shifted {
+  transform: translateX(4px);
+}

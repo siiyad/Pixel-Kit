@@ -1,0 +1,51 @@
+.pk-click-spark {
+  position: relative;
+  display: flex;
+  height: 100%;
+  width: 100%;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(6, 0, 16, 0.7);
+  user-select: none;
+}
+
+.pk-click-spark-canvas {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+.pk-click-spark-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pk-click-spark-card {
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1.5rem 2rem;
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.pk-click-spark-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pk-click-spark-sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  color: #a19cb8;
+}

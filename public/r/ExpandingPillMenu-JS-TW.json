@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ExpandingPillMenu-JS-TW",
+  "type": "registry:component",
+  "title": "Expanding Pill Menu (JS-TW)",
+  "description": "Fluid morphing navigation pill that expands smoothly into a multi-link drawer panel with staggered entrances and Escape dismiss.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/ExpandingPillMenu.jsx",
+      "content": "'use client';\n\nimport { ArrowUpRight, Menu, X } from 'lucide-react';\nimport { AnimatePresence, motion } from 'motion/react';\nimport { useEffect, useState } from 'react';\n\nconst ITEMS = [\n  { title: 'Shader Gallery', desc: '10 GPU WebGL backgrounds' },\n  { title: 'Kinetic Text', desc: 'Spring & cipher headlines' },\n  { title: 'Motion Wrappers', desc: 'Physics decks & hover glare' },\n  { title: 'MCP Registry', desc: '4-flavor shadcn compatible' },\n];\n\nexport function ExpandingPillMenu({\n  label = 'Explore',\n  accentColor = '#8b5cf6',\n  expandedWidth = 320,\n  defaultOpen = false,\n  className = '',\n}) {\n  const [open, setOpen] = useState(defaultOpen);\n\n  useEffect(() => {\n    const onKey = (e) => {\n      if (e.key === 'Escape') setOpen(false);\n    };\n    window.addEventListener('keydown', onKey);\n    return () => window.removeEventListener('keydown', onKey);\n  }, []);\n\n  return (\n    <div className={`flex min-h-[260px] w-full items-start justify-center pt-4 ${className}`}>\n      <motion.div\n        layout\n        transition={{ type: 'spring', stiffness: 360, damping: 30 }}\n        style={{\n          width: open ? `${expandedWidth}px` : '142px',\n          borderColor: open ? `${accentColor}66` : 'rgba(255,255,255,0.14)',\n        }}\n        className=\"overflow-hidden rounded-[26px] border bg-[#0e0a1d]/92 shadow-[0_24px_60px_rgba(0,0,0,0.58)] backdrop-blur-xl\"\n      >\n        <button\n          type=\"button\"\n          onClick={() => setOpen((o) => !o)}\n          aria-expanded={open}\n          className=\"flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-white\"\n        >\n          <span className=\"inline-flex items-center gap-2\">\n            <span className=\"h-2 w-2 rounded-full\" style={{ backgroundColor: accentColor }} />\n            {label}\n          </span>\n          {open ? <X className=\"h-4 w-4 text-[#a19cb8]\" /> : <Menu className=\"h-4 w-4 text-[#a19cb8]\" />}\n        </button>\n\n        <AnimatePresence initial={false}>\n          {open && (\n            <motion.ul\n              initial={{ opacity: 0, height: 0 }}\n              animate={{ opacity: 1, height: 'auto' }}\n              exit={{ opacity: 0, height: 0 }}\n              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}\n              className=\"border-t border-white/10 p-2\"\n            >\n              {ITEMS.map((item, idx) => (\n                <motion.li\n                  key={item.title}\n                  initial={{ opacity: 0, y: 8 }}\n                  animate={{ opacity: 1, y: 0 }}\n                  transition={{ delay: idx * 0.045, duration: 0.22 }}\n                >\n                  <button\n                    type=\"button\"\n                    onClick={() => setOpen(false)}\n                    className=\"group flex w-full cursor-pointer items-center justify-between rounded-2xl px-3.5 py-2.5 text-left transition hover:bg-white/[0.06]\"\n                  >\n                    <div>\n                      <p className=\"text-sm font-medium text-white\">{item.title}</p>\n                      <p className=\"text-[11px] text-[#a19cb8]\">{item.desc}</p>\n                    </div>\n                    <ArrowUpRight className=\"h-3.5 w-3.5 text-[#a19cb8] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white\" />\n                  </button>\n                </motion.li>\n              ))}\n            </motion.ul>\n          )}\n        </AnimatePresence>\n      </motion.div>\n    </div>\n  );\n}\n\nexport default ExpandingPillMenu;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/ExpandingPillMenu.jsx"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "expanding-pill-menu",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/expanding-pill-menu"
+  }
+}

@@ -1,12 +1,12 @@
 import { notFound } from 'next/navigation';
 import { ComponentPlayground } from '@/components/ComponentPlayground';
-import { REGISTRY_ORDER } from '@/lib/catalog';
+import { GENERATED_REGISTRY_ORDER } from '@/generated/registry-index';
 import { getComponentByRoute, getNeighbors } from '@/lib/registry.server';
 import { highlightCode } from '@/lib/shiki';
 import type { FlavorId } from '@/lib/utils';
 
 export function generateStaticParams() {
-  return REGISTRY_ORDER.map(({ category, slug }) => ({ category, slug }));
+  return GENERATED_REGISTRY_ORDER.map(({ category, slug }) => ({ category, slug }));
 }
 
 export async function generateMetadata({

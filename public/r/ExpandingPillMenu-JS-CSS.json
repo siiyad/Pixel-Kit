@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ExpandingPillMenu-JS-CSS",
+  "type": "registry:component",
+  "title": "Expanding Pill Menu (JS-CSS)",
+  "description": "Fluid morphing navigation pill that expands smoothly into a multi-link drawer panel with staggered entrances and Escape dismiss.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/ExpandingPillMenu.jsx",
+      "content": "'use client';\n\nimport { ArrowUpRight, Menu, X } from 'lucide-react';\nimport { AnimatePresence, motion } from 'motion/react';\nimport { useEffect, useState } from 'react';\nimport './ExpandingPillMenu.css';\n\nconst ITEMS = [\n  { title: 'Shader Gallery', desc: '10 GPU WebGL backgrounds' },\n  { title: 'Kinetic Text', desc: 'Spring & cipher headlines' },\n  { title: 'Motion Wrappers', desc: 'Physics decks & hover glare' },\n  { title: 'MCP Registry', desc: '4-flavor shadcn compatible' },\n];\n\nexport function ExpandingPillMenu({\n  label = 'Explore',\n  accentColor = '#8b5cf6',\n  expandedWidth = 320,\n  defaultOpen = false,\n  className = '',\n}) {\n  const [open, setOpen] = useState(defaultOpen);\n\n  useEffect(() => {\n    const onKey = (e) => {\n      if (e.key === 'Escape') setOpen(false);\n    };\n    window.addEventListener('keydown', onKey);\n    return () => window.removeEventListener('keydown', onKey);\n  }, []);\n\n  return (\n    <div className={`pk-expand-menu-wrap ${className}`}>\n      <motion.div\n        layout\n        transition={{ type: 'spring', stiffness: 360, damping: 30 }}\n        style={{\n          width: open ? `${expandedWidth}px` : '142px',\n          borderColor: open ? `${accentColor}66` : 'rgba(255,255,255,0.14)',\n        }}\n        className=\"pk-expand-menu\"\n      >\n        <button type=\"button\" onClick={() => setOpen((o) => !o)} aria-expanded={open} className=\"pk-expand-menu-trigger\">\n          <span className=\"pk-expand-menu-brand\">\n            <span className=\"pk-expand-menu-dot\" style={{ backgroundColor: accentColor }} />\n            {label}\n          </span>\n          {open ? <X size={16} /> : <Menu size={16} />}\n        </button>\n\n        <AnimatePresence initial={false}>\n          {open && (\n            <motion.ul\n              initial={{ opacity: 0, height: 0 }}\n              animate={{ opacity: 1, height: 'auto' }}\n              exit={{ opacity: 0, height: 0 }}\n              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}\n              className=\"pk-expand-menu-list\"\n            >\n              {ITEMS.map((item, idx) => (\n                <motion.li\n                  key={item.title}\n                  initial={{ opacity: 0, y: 8 }}\n                  animate={{ opacity: 1, y: 0 }}\n                  transition={{ delay: idx * 0.045, duration: 0.22 }}\n                >\n                  <button type=\"button\" onClick={() => setOpen(false)} className=\"pk-expand-menu-item\">\n                    <div>\n                      <p className=\"pk-expand-menu-title\">{item.title}</p>\n                      <p className=\"pk-expand-menu-desc\">{item.desc}</p>\n                    </div>\n                    <ArrowUpRight size={14} />\n                  </button>\n                </motion.li>\n              ))}\n            </motion.ul>\n          )}\n        </AnimatePresence>\n      </motion.div>\n    </div>\n  );\n}\n\nexport default ExpandingPillMenu;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/ExpandingPillMenu.jsx"
+    },
+    {
+      "path": "components/pixel-kit/ExpandingPillMenu.css",
+      "content": ".pk-expand-menu-wrap {\n  display: flex;\n  min-height: 260px;\n  width: 100%;\n  align-items: flex-start;\n  justify-content: center;\n  padding-top: 1rem;\n}\n\n.pk-expand-menu {\n  overflow: hidden;\n  border-radius: 26px;\n  border: 1px solid rgba(255, 255, 255, 0.14);\n  background: rgba(14, 10, 29, 0.92);\n  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);\n  backdrop-filter: blur(20px);\n}\n\n.pk-expand-menu-trigger {\n  display: flex;\n  width: 100%;\n  align-items: center;\n  justify-content: space-between;\n  gap: 0.75rem;\n  border: 0;\n  background: transparent;\n  padding: 0.75rem 1rem;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: #ffffff;\n  cursor: pointer;\n}\n\n.pk-expand-menu-brand {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.5rem;\n}\n\n.pk-expand-menu-dot {\n  width: 0.5rem;\n  height: 0.5rem;\n  border-radius: 9999px;\n}\n\n.pk-expand-menu-list {\n  margin: 0;\n  list-style: none;\n  border-top: 1px solid rgba(255, 255, 255, 0.1);\n  padding: 0.5rem;\n}\n\n.pk-expand-menu-item {\n  display: flex;\n  width: 100%;\n  align-items: center;\n  justify-content: space-between;\n  border: 0;\n  border-radius: 1rem;\n  background: transparent;\n  padding: 0.625rem 0.875rem;\n  text-align: left;\n  color: #a19cb8;\n  cursor: pointer;\n}\n\n.pk-expand-menu-item:hover {\n  background: rgba(255, 255, 255, 0.06);\n  color: #ffffff;\n}\n\n.pk-expand-menu-title {\n  margin: 0;\n  font-size: 0.875rem;\n  font-weight: 500;\n  color: #ffffff;\n}\n\n.pk-expand-menu-desc {\n  margin: 0.1rem 0 0;\n  font-size: 11px;\n  color: #a19cb8;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/ExpandingPillMenu.css"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "expanding-pill-menu",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/expanding-pill-menu"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "GridScan",
+  "slug": "grid-scan",
+  "category": "backgrounds",
+  "title": "Grid Scan",
+  "description": "OGL architectural grid with sweeping volumetric laser scanline, radial depth pulse, and smoothed cursor reticle tracking.",
+  "dependencies": ["ogl"],
+  "stageHint": "fill",
+  "featured": false,
+  "defaults": {
+    "gridColor": "#5b21b6",
+    "scanColor": "#38bdf8",
+    "gridScale": 1.1,
+    "scanSpeed": 1.0,
+    "glowIntensity": 1.05,
+    "showReticle": true
+  },
+  "controls": [
+    { "key": "gridColor", "label": "Grid Color", "type": "color" },
+    { "key": "scanColor", "label": "Scanline & Reticle", "type": "color" },
+    { "key": "gridScale", "label": "Grid Scale", "type": "range", "min": 0.5, "max": 2.4, "step": 0.05 },
+    { "key": "scanSpeed", "label": "Scan Speed", "type": "range", "min": 0.2, "max": 2.5, "step": 0.05 },
+    { "key": "glowIntensity", "label": "Glow Intensity", "type": "range", "min": 0.4, "max": 1.8, "step": 0.05 },
+    { "key": "showReticle", "label": "Cursor Reticle", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "gridColor", "type": "string", "defaultValue": "\"#5b21b6\"", "description": "Base architectural lattice and floor plane tint." },
+    { "name": "scanColor", "type": "string", "defaultValue": "\"#38bdf8\"", "description": "Laser scan beam, intersection flare, and reticle color." },
+    { "name": "gridScale", "type": "number", "defaultValue": "1.1", "description": "Density multiplier for the major and minor grids." },
+    { "name": "scanSpeed", "type": "number", "defaultValue": "1.0", "description": "Oscillation velocity of the laser beam and depth rings." },
+    { "name": "glowIntensity", "type": "number", "defaultValue": "1.05", "description": "Additive glow gain for beam and reticle highlights." },
+    { "name": "showReticle", "type": "boolean", "defaultValue": "true", "description": "Displays the precision bracket reticle locked to the cursor." },
+    { "name": "interactive", "type": "boolean", "defaultValue": "true", "description": "Enables subtle grid parallax and cursor reticle tracking." }
+  ],
+  "usageTemplate": "import { GridScan } from '@/components/pixel-kit/GridScan';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[420px] w-full overflow-hidden rounded-3xl\">\n      <GridScan\n        gridColor={{gridColor}}\n        scanColor={{scanColor}}\n        gridScale={{{gridScale}}}\n        scanSpeed={{{scanSpeed}}}\n        glowIntensity={{{glowIntensity}}}\n        showReticle={{{showReticle}}}\n      />\n    </div>\n  );\n}",
+  "promptNotes": "Combines a parallax architectural wall grid, recessed perspective floor lattice, volumetric sweeping scanline, intersection node flashes, and a smoothed SDF corner-bracket cursor reticle."
+}

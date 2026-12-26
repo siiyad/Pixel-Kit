@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "InfiniteMasonryWall-TS-TW",
+  "type": "registry:component",
+  "title": "Infinite Masonry Wall (TS-TW)",
+  "description": "Responsive animated masonry showcase with staggered Motion reveals, hover sibling-dimming, and crisp card elevation.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/InfiniteMasonryWall.tsx",
+      "content": "'use client';\n\nimport { motion } from 'motion/react';\nimport { useState } from 'react';\n\nexport interface InfiniteMasonryWallProps {\n  accentColor?: string;\n  dimSiblings?: boolean;\n  gap?: number;\n  hoverScale?: number;\n  className?: string;\n}\n\nconst TILES = [\n  { id: 'm1', title: 'Spectral Glass', tag: 'Optics', h: 'h-32', grad: 'from-[#3b1c7a] to-[#0f0a22]' },\n  { id: 'm2', title: 'Chrome Study', tag: 'Surface', h: 'h-44', grad: 'from-[#162d54] to-[#0a0c1d]' },\n  { id: 'm3', title: 'Kinetic Type', tag: 'Motion', h: 'h-28', grad: 'from-[#4c1d59] to-[#12081b]' },\n  { id: 'm4', title: 'Ray Highway', tag: 'WebGL', h: 'h-40', grad: 'from-[#0e3f5c] to-[#090819]' },\n  { id: 'm5', title: 'Ribbon Flow', tag: 'Physics', h: 'h-32', grad: 'from-[#2e1a66] to-[#090517]' },\n  { id: 'm6', title: 'Matrix Pulse', tag: 'Grid', h: 'h-36', grad: 'from-[#1f294d] to-[#0a0818]' },\n];\n\nexport function InfiniteMasonryWall({\n  accentColor = '#8b5cf6',\n  dimSiblings = true,\n  gap = 12,\n  hoverScale = 1.03,\n  className = '',\n}: InfiniteMasonryWallProps) {\n  const [hovered, setHovered] = useState<string | null>(null);\n\n  return (\n    <div\n      className={`columns-2 gap-3 w-full max-w-[640px] sm:columns-3 ${className}`}\n      style={{ columnGap: `${gap}px` }}\n    >\n      {TILES.map((tile, idx) => {\n        const isDimmed = dimSiblings && hovered !== null && hovered !== tile.id;\n        return (\n          <motion.div\n            key={tile.id}\n            initial={{ opacity: 0, y: 18 }}\n            animate={{\n              opacity: isDimmed ? 0.38 : 1,\n              y: 0,\n              scale: hovered === tile.id ? hoverScale : 1,\n            }}\n            transition={{\n              opacity: { duration: 0.22 },\n              scale: { type: 'spring', stiffness: 320, damping: 24 },\n              y: { duration: 0.45, delay: idx * 0.05 },\n            }}\n            onPointerEnter={() => setHovered(tile.id)}\n            onPointerLeave={() => setHovered(null)}\n            style={{\n              marginBottom: `${gap}px`,\n              borderColor: hovered === tile.id ? `${accentColor}aa` : 'rgba(255,255,255,0.1)',\n            }}\n            className={`break-inside-avoid flex flex-col justify-between rounded-2xl border bg-gradient-to-br p-4 shadow-[0_14px_34px_rgba(0,0,0,0.42)] cursor-pointer ${tile.h} ${tile.grad}`}\n          >\n            <div className=\"flex items-center justify-between\">\n              <span className=\"h-2 w-2 rounded-full\" style={{ backgroundColor: accentColor }} />\n              <span className=\"font-mono text-[10px] text-white/55\">{tile.tag}</span>\n            </div>\n            <p className=\"font-[family-name:var(--font-display)] text-sm font-semibold text-white\">\n              {tile.title}\n            </p>\n          </motion.div>\n        );\n      })}\n    </div>\n  );\n}\n\nexport default InfiniteMasonryWall;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/InfiniteMasonryWall.tsx"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "infinite-masonry-wall",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/infinite-masonry-wall"
+  }
+}

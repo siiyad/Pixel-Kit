@@ -16,22 +16,22 @@ export function Footer() {
         </div>
 
         <div className="space-y-3">
-          <div className="text-xs font-semibold text-white">Library</div>
+          <div className="text-xs font-semibold text-white">Marketplace</div>
           <ul className="space-y-2 text-sm text-[#a19cb8]">
-            <li><Link href="/docs" className="transition hover:text-white">Introduction</Link></li>
+            <li><Link href="/components" className="transition hover:text-white">Components Browser</Link></li>
+            <li><Link href="/templates" className="transition hover:text-white">Websites Marketplace</Link></li>
+            <li><Link href="/docs" className="transition hover:text-white">Documentation</Link></li>
             <li><Link href="/docs/get-started/installation" className="transition hover:text-white">Installation</Link></li>
-            <li><Link href="/docs/text-animations/split-text" className="transition hover:text-white">Text Animations</Link></li>
-            <li><Link href="/docs/backgrounds/aurora" className="transition hover:text-white">Shaders &amp; Backgrounds</Link></li>
           </ul>
         </div>
 
         <div className="space-y-3">
-          <div className="text-xs font-semibold text-white">Studio &amp; Templates</div>
+          <div className="text-xs font-semibold text-white">Studio &amp; Tools</div>
           <ul className="space-y-2 text-sm text-[#a19cb8]">
             <li><Link href="/tools/background-studio" className="transition hover:text-white">Background Studio</Link></li>
             <li><Link href="/tools/center-stage" className="transition hover:text-white">Center Stage</Link></li>
-            <li><Link href="/templates" className="transition hover:text-white">Website Templates</Link></li>
             <li><Link href="/builder" className="transition hover:text-white">Landing Builder</Link></li>
+            <li><a href="https://github.com/siiyad/Pixel-Kit" target="_blank" rel="noreferrer" className="transition hover:text-white">GitHub Source</a></li>
           </ul>
         </div>
 
@@ -41,15 +41,15 @@ export function Footer() {
             <li><Link href="/docs/mcp" className="transition hover:text-white">MCP &amp; Agent Kit</Link></li>
             <li><a href="/llms.txt" className="transition hover:text-white">llms.txt</a></li>
             <li><a href="/r/registry.json" className="transition hover:text-white">registry.json</a></li>
-            <li><a href="/search-index.json" className="transition hover:text-white">search-index.json</a></li>
+            <li><a href="/websites/index.json" className="transition hover:text-white">websites/index.json</a></li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-white/8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5 text-xs text-[#7c7696]">
-          <span>Pixel-Kit · 100% original static-first React library</span>
-          <span className="font-mono">JS · TS · CSS · Tailwind v4</span>
+          <span>Pixel-Kit · 100% free &amp; open-source (MIT) · zero Pro paywalls</span>
+          <span className="font-mono">JS · TS · CSS · Tailwind v4 · Git</span>
         </div>
       </div>
     </footer>

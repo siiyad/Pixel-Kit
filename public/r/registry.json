@@ -72,6 +72,146 @@
       ]
     },
     {
+      "name": "CircularOrbitText-JS-CSS",
+      "type": "registry:component",
+      "title": "Circular Orbit Text (JS-CSS)",
+      "description": "Continuously orbiting circular SVG badge typography that smoothly accelerates, slows, or reverses direction on hover.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CircularOrbitText.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/CircularOrbitText.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "CircularOrbitText-JS-TW",
+      "type": "registry:component",
+      "title": "Circular Orbit Text (JS-TW)",
+      "description": "Continuously orbiting circular SVG badge typography that smoothly accelerates, slows, or reverses direction on hover.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CircularOrbitText.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "CircularOrbitText-TS-CSS",
+      "type": "registry:component",
+      "title": "Circular Orbit Text (TS-CSS)",
+      "description": "Continuously orbiting circular SVG badge typography that smoothly accelerates, slows, or reverses direction on hover.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CircularOrbitText.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/CircularOrbitText.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "CircularOrbitText-TS-TW",
+      "type": "registry:component",
+      "title": "Circular Orbit Text (TS-TW)",
+      "description": "Continuously orbiting circular SVG badge typography that smoothly accelerates, slows, or reverses direction on hover.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CircularOrbitText.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "CurvedLoopMarquee-JS-CSS",
+      "type": "registry:component",
+      "title": "Curved Loop Marquee (JS-CSS)",
+      "description": "Interactive SVG curved-path text marquee with smooth drag-to-scrub inertia and configurable wave curvature.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CurvedLoopMarquee.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/CurvedLoopMarquee.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "CurvedLoopMarquee-JS-TW",
+      "type": "registry:component",
+      "title": "Curved Loop Marquee (JS-TW)",
+      "description": "Interactive SVG curved-path text marquee with smooth drag-to-scrub inertia and configurable wave curvature.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CurvedLoopMarquee.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "CurvedLoopMarquee-TS-CSS",
+      "type": "registry:component",
+      "title": "Curved Loop Marquee (TS-CSS)",
+      "description": "Interactive SVG curved-path text marquee with smooth drag-to-scrub inertia and configurable wave curvature.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CurvedLoopMarquee.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/CurvedLoopMarquee.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "CurvedLoopMarquee-TS-TW",
+      "type": "registry:component",
+      "title": "Curved Loop Marquee (TS-TW)",
+      "description": "Interactive SVG curved-path text marquee with smooth drag-to-scrub inertia and configurable wave curvature.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CurvedLoopMarquee.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "DecryptedText-JS-CSS",
       "type": "registry:component",
       "title": "Decrypted Text (JS-CSS)",
@@ -127,6 +267,282 @@
       "files": [
         {
           "path": "components/pixel-kit/DecryptedText.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "FallingWordPhysics-JS-CSS",
+      "type": "registry:component",
+      "title": "Falling Word Physics (JS-CSS)",
+      "description": "Click-to-shatter headline where words detach and fall, spin, and bounce inside the container using 2D gravity and elastic wall physics.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/FallingWordPhysics.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/FallingWordPhysics.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "FallingWordPhysics-JS-TW",
+      "type": "registry:component",
+      "title": "Falling Word Physics (JS-TW)",
+      "description": "Click-to-shatter headline where words detach and fall, spin, and bounce inside the container using 2D gravity and elastic wall physics.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/FallingWordPhysics.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "FallingWordPhysics-TS-CSS",
+      "type": "registry:component",
+      "title": "Falling Word Physics (TS-CSS)",
+      "description": "Click-to-shatter headline where words detach and fall, spin, and bounce inside the container using 2D gravity and elastic wall physics.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/FallingWordPhysics.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/FallingWordPhysics.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "FallingWordPhysics-TS-TW",
+      "type": "registry:component",
+      "title": "Falling Word Physics (TS-TW)",
+      "description": "Click-to-shatter headline where words detach and fall, spin, and bounce inside the container using 2D gravity and elastic wall physics.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/FallingWordPhysics.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GlitchMatrixText-JS-CSS",
+      "type": "registry:component",
+      "title": "Glitch Matrix Text (JS-CSS)",
+      "description": "High-craft RGB-split and clip-path slice glitch display text supporting idle, hover, and click-burst trigger modes.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GlitchMatrixText.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/GlitchMatrixText.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GlitchMatrixText-JS-TW",
+      "type": "registry:component",
+      "title": "Glitch Matrix Text (JS-TW)",
+      "description": "High-craft RGB-split and clip-path slice glitch display text supporting idle, hover, and click-burst trigger modes.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GlitchMatrixText.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GlitchMatrixText-TS-CSS",
+      "type": "registry:component",
+      "title": "Glitch Matrix Text (TS-CSS)",
+      "description": "High-craft RGB-split and clip-path slice glitch display text supporting idle, hover, and click-burst trigger modes.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GlitchMatrixText.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/GlitchMatrixText.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GlitchMatrixText-TS-TW",
+      "type": "registry:component",
+      "title": "Glitch Matrix Text (TS-TW)",
+      "description": "High-craft RGB-split and clip-path slice glitch display text supporting idle, hover, and click-burst trigger modes.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GlitchMatrixText.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GradientBeamText-JS-CSS",
+      "type": "registry:component",
+      "title": "Gradient Beam Text (JS-CSS)",
+      "description": "Specular metallic and iridescent light sweep gliding smoothly across bold display typography with adjustable angle, width, and speed.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GradientBeamText.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/GradientBeamText.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GradientBeamText-JS-TW",
+      "type": "registry:component",
+      "title": "Gradient Beam Text (JS-TW)",
+      "description": "Specular metallic and iridescent light sweep gliding smoothly across bold display typography with adjustable angle, width, and speed.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GradientBeamText.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GradientBeamText-TS-CSS",
+      "type": "registry:component",
+      "title": "Gradient Beam Text (TS-CSS)",
+      "description": "Specular metallic and iridescent light sweep gliding smoothly across bold display typography with adjustable angle, width, and speed.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GradientBeamText.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/GradientBeamText.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GradientBeamText-TS-TW",
+      "type": "registry:component",
+      "title": "Gradient Beam Text (TS-TW)",
+      "description": "Specular metallic and iridescent light sweep gliding smoothly across bold display typography with adjustable angle, width, and speed.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GradientBeamText.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "KineticVariableText-JS-CSS",
+      "type": "registry:component",
+      "title": "Kinetic Variable Text (JS-CSS)",
+      "description": "Proximity-reactive typography wave where individual glyph weight, scale, vertical lift, and tracking morph smoothly near the cursor.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/KineticVariableText.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/KineticVariableText.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "KineticVariableText-JS-TW",
+      "type": "registry:component",
+      "title": "Kinetic Variable Text (JS-TW)",
+      "description": "Proximity-reactive typography wave where individual glyph weight, scale, vertical lift, and tracking morph smoothly near the cursor.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/KineticVariableText.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "KineticVariableText-TS-CSS",
+      "type": "registry:component",
+      "title": "Kinetic Variable Text (TS-CSS)",
+      "description": "Proximity-reactive typography wave where individual glyph weight, scale, vertical lift, and tracking morph smoothly near the cursor.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/KineticVariableText.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/KineticVariableText.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "KineticVariableText-TS-TW",
+      "type": "registry:component",
+      "title": "Kinetic Variable Text (TS-TW)",
+      "description": "Proximity-reactive typography wave where individual glyph weight, scale, vertical lift, and tracking morph smoothly near the cursor.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/KineticVariableText.tsx",
           "type": "registry:component"
         }
       ]
@@ -195,6 +611,142 @@
       "files": [
         {
           "path": "components/pixel-kit/RotatingText.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ScrambledRevealHeadline-JS-CSS",
+      "type": "registry:component",
+      "title": "Scrambled Reveal Headline (JS-CSS)",
+      "description": "Multi-pass glyph decoder reveal with directional sweep (left, center, random), custom charset, and accessible label.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ScrambledRevealHeadline.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ScrambledRevealHeadline.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ScrambledRevealHeadline-JS-TW",
+      "type": "registry:component",
+      "title": "Scrambled Reveal Headline (JS-TW)",
+      "description": "Multi-pass glyph decoder reveal with directional sweep (left, center, random), custom charset, and accessible label.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ScrambledRevealHeadline.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ScrambledRevealHeadline-TS-CSS",
+      "type": "registry:component",
+      "title": "Scrambled Reveal Headline (TS-CSS)",
+      "description": "Multi-pass glyph decoder reveal with directional sweep (left, center, random), custom charset, and accessible label.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ScrambledRevealHeadline.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ScrambledRevealHeadline.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ScrambledRevealHeadline-TS-TW",
+      "type": "registry:component",
+      "title": "Scrambled Reveal Headline (TS-TW)",
+      "description": "Multi-pass glyph decoder reveal with directional sweep (left, center, random), custom charset, and accessible label.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ScrambledRevealHeadline.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ScrollVelocityTicker-JS-CSS",
+      "type": "registry:component",
+      "title": "Scroll Velocity Ticker (JS-CSS)",
+      "description": "Dual opposing typography marquee rows driven dynamically by scroll velocity with smooth spring decay and directional skew.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ScrollVelocityTicker.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ScrollVelocityTicker.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ScrollVelocityTicker-JS-TW",
+      "type": "registry:component",
+      "title": "Scroll Velocity Ticker (JS-TW)",
+      "description": "Dual opposing typography marquee rows driven dynamically by scroll velocity with smooth spring decay and directional skew.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ScrollVelocityTicker.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ScrollVelocityTicker-TS-CSS",
+      "type": "registry:component",
+      "title": "Scroll Velocity Ticker (TS-CSS)",
+      "description": "Dual opposing typography marquee rows driven dynamically by scroll velocity with smooth spring decay and directional skew.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ScrollVelocityTicker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ScrollVelocityTicker.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ScrollVelocityTicker-TS-TW",
+      "type": "registry:component",
+      "title": "Scroll Velocity Ticker (TS-TW)",
+      "description": "Dual opposing typography marquee rows driven dynamically by scroll velocity with smooth spring decay and directional skew.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ScrollVelocityTicker.tsx",
           "type": "registry:component"
         }
       ]
@@ -396,6 +948,282 @@
       ]
     },
     {
+      "name": "ClickSparkBurst-JS-CSS",
+      "type": "registry:component",
+      "title": "Click Spark Burst (JS-CSS)",
+      "description": "Ultra-crisp radial HTML5 Canvas spark burst triggered at exact click coordinates with configurable spark count, radius, and easing.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ClickSparkBurst.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ClickSparkBurst.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ClickSparkBurst-JS-TW",
+      "type": "registry:component",
+      "title": "Click Spark Burst (JS-TW)",
+      "description": "Ultra-crisp radial HTML5 Canvas spark burst triggered at exact click coordinates with configurable spark count, radius, and easing.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ClickSparkBurst.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ClickSparkBurst-TS-CSS",
+      "type": "registry:component",
+      "title": "Click Spark Burst (TS-CSS)",
+      "description": "Ultra-crisp radial HTML5 Canvas spark burst triggered at exact click coordinates with configurable spark count, radius, and easing.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ClickSparkBurst.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ClickSparkBurst.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ClickSparkBurst-TS-TW",
+      "type": "registry:component",
+      "title": "Click Spark Burst (TS-TW)",
+      "description": "Ultra-crisp radial HTML5 Canvas spark burst triggered at exact click coordinates with configurable spark count, radius, and easing.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ClickSparkBurst.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "CrosshairFocusGuide-JS-CSS",
+      "type": "registry:component",
+      "title": "Crosshair Focus Guide (JS-CSS)",
+      "description": "Precision architectural X/Y full-container crosshair tracker with live coordinate HUD and damped spring follow.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CrosshairFocusGuide.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/CrosshairFocusGuide.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "CrosshairFocusGuide-JS-TW",
+      "type": "registry:component",
+      "title": "Crosshair Focus Guide (JS-TW)",
+      "description": "Precision architectural X/Y full-container crosshair tracker with live coordinate HUD and damped spring follow.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CrosshairFocusGuide.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "CrosshairFocusGuide-TS-CSS",
+      "type": "registry:component",
+      "title": "Crosshair Focus Guide (TS-CSS)",
+      "description": "Precision architectural X/Y full-container crosshair tracker with live coordinate HUD and damped spring follow.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CrosshairFocusGuide.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/CrosshairFocusGuide.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "CrosshairFocusGuide-TS-TW",
+      "type": "registry:component",
+      "title": "Crosshair Focus Guide (TS-TW)",
+      "description": "Precision architectural X/Y full-container crosshair tracker with live coordinate HUD and damped spring follow.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CrosshairFocusGuide.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "CursorRibbonTrail-JS-CSS",
+      "type": "registry:component",
+      "title": "Cursor Ribbon Trail (JS-CSS)",
+      "description": "Smooth Verlet-integrated luminous ribbon trail following pointer movement inside a stage with velocity-based width taper.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CursorRibbonTrail.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/CursorRibbonTrail.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "CursorRibbonTrail-JS-TW",
+      "type": "registry:component",
+      "title": "Cursor Ribbon Trail (JS-TW)",
+      "description": "Smooth Verlet-integrated luminous ribbon trail following pointer movement inside a stage with velocity-based width taper.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CursorRibbonTrail.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "CursorRibbonTrail-TS-CSS",
+      "type": "registry:component",
+      "title": "Cursor Ribbon Trail (TS-CSS)",
+      "description": "Smooth Verlet-integrated luminous ribbon trail following pointer movement inside a stage with velocity-based width taper.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CursorRibbonTrail.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/CursorRibbonTrail.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "CursorRibbonTrail-TS-TW",
+      "type": "registry:component",
+      "title": "Cursor Ribbon Trail (TS-TW)",
+      "description": "Smooth Verlet-integrated luminous ribbon trail following pointer movement inside a stage with velocity-based width taper.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/CursorRibbonTrail.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ElectricBorderWrapper-JS-CSS",
+      "type": "registry:component",
+      "title": "Electric Border Wrapper (JS-CSS)",
+      "description": "Animated SVG turbulence plasma arc border tracing smoothly around any rounded card container with adjustable chaos, thickness, and color.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ElectricBorderWrapper.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ElectricBorderWrapper.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ElectricBorderWrapper-JS-TW",
+      "type": "registry:component",
+      "title": "Electric Border Wrapper (JS-TW)",
+      "description": "Animated SVG turbulence plasma arc border tracing smoothly around any rounded card container with adjustable chaos, thickness, and color.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ElectricBorderWrapper.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ElectricBorderWrapper-TS-CSS",
+      "type": "registry:component",
+      "title": "Electric Border Wrapper (TS-CSS)",
+      "description": "Animated SVG turbulence plasma arc border tracing smoothly around any rounded card container with adjustable chaos, thickness, and color.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ElectricBorderWrapper.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ElectricBorderWrapper.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ElectricBorderWrapper-TS-TW",
+      "type": "registry:component",
+      "title": "Electric Border Wrapper (TS-TW)",
+      "description": "Animated SVG turbulence plasma arc border tracing smoothly around any rounded card container with adjustable chaos, thickness, and color.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ElectricBorderWrapper.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "FadeContent-JS-CSS",
       "type": "registry:component",
       "title": "Fade Content (JS-CSS)",
@@ -464,6 +1292,78 @@
       ]
     },
     {
+      "name": "GlareSpecularHover-JS-CSS",
+      "type": "registry:component",
+      "title": "Glare Specular Hover (JS-CSS)",
+      "description": "Physically-inspired 3D perspective tilt card with directional specular glass glare synchronized to normalized cursor coordinates.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GlareSpecularHover.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/GlareSpecularHover.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GlareSpecularHover-JS-TW",
+      "type": "registry:component",
+      "title": "Glare Specular Hover (JS-TW)",
+      "description": "Physically-inspired 3D perspective tilt card with directional specular glass glare synchronized to normalized cursor coordinates.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GlareSpecularHover.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GlareSpecularHover-TS-CSS",
+      "type": "registry:component",
+      "title": "Glare Specular Hover (TS-CSS)",
+      "description": "Physically-inspired 3D perspective tilt card with directional specular glass glare synchronized to normalized cursor coordinates.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GlareSpecularHover.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/GlareSpecularHover.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GlareSpecularHover-TS-TW",
+      "type": "registry:component",
+      "title": "Glare Specular Hover (TS-TW)",
+      "description": "Physically-inspired 3D perspective tilt card with directional specular glass glare synchronized to normalized cursor coordinates.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GlareSpecularHover.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "Magnet-JS-CSS",
       "type": "registry:component",
       "title": "Magnet (JS-CSS)",
@@ -524,6 +1424,150 @@
       ]
     },
     {
+      "name": "PixelDissolveTransition-JS-CSS",
+      "type": "registry:component",
+      "title": "Pixel Dissolve Transition (JS-CSS)",
+      "description": "Stateful card swapper that dissolves cleanly between two rich inline-SVG states using randomized staggered pixel blocks.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PixelDissolveTransition.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/PixelDissolveTransition.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "PixelDissolveTransition-JS-TW",
+      "type": "registry:component",
+      "title": "Pixel Dissolve Transition (JS-TW)",
+      "description": "Stateful card swapper that dissolves cleanly between two rich inline-SVG states using randomized staggered pixel blocks.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PixelDissolveTransition.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "PixelDissolveTransition-TS-CSS",
+      "type": "registry:component",
+      "title": "Pixel Dissolve Transition (TS-CSS)",
+      "description": "Stateful card swapper that dissolves cleanly between two rich inline-SVG states using randomized staggered pixel blocks.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PixelDissolveTransition.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/PixelDissolveTransition.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "PixelDissolveTransition-TS-TW",
+      "type": "registry:component",
+      "title": "Pixel Dissolve Transition (TS-TW)",
+      "description": "Stateful card swapper that dissolves cleanly between two rich inline-SVG states using randomized staggered pixel blocks.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PixelDissolveTransition.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ScrollStackCards-JS-CSS",
+      "type": "registry:component",
+      "title": "Scroll Stack Cards (JS-CSS)",
+      "description": "Sticky progressive vertical card stack where scrolling smoothly scales, offsets, and dims underlying cards into a layered deck.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ScrollStackCards.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ScrollStackCards.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ScrollStackCards-JS-TW",
+      "type": "registry:component",
+      "title": "Scroll Stack Cards (JS-TW)",
+      "description": "Sticky progressive vertical card stack where scrolling smoothly scales, offsets, and dims underlying cards into a layered deck.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ScrollStackCards.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ScrollStackCards-TS-CSS",
+      "type": "registry:component",
+      "title": "Scroll Stack Cards (TS-CSS)",
+      "description": "Sticky progressive vertical card stack where scrolling smoothly scales, offsets, and dims underlying cards into a layered deck.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ScrollStackCards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ScrollStackCards.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ScrollStackCards-TS-TW",
+      "type": "registry:component",
+      "title": "Scroll Stack Cards (TS-TW)",
+      "description": "Sticky progressive vertical card stack where scrolling smoothly scales, offsets, and dims underlying cards into a layered deck.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ScrollStackCards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "SpotlightCard-JS-CSS",
       "type": "registry:component",
       "title": "Spotlight Card (JS-CSS)",
@@ -579,6 +1623,74 @@
       "files": [
         {
           "path": "components/pixel-kit/SpotlightCard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "StickerPeelCard-JS-CSS",
+      "type": "registry:component",
+      "title": "Sticker Peel Card (JS-CSS)",
+      "description": "Interactive peel-back sticker card where hovering or clicking curls the top-right corner with dynamic clip-path, sheen, and shadow physics.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/StickerPeelCard.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/StickerPeelCard.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "StickerPeelCard-JS-TW",
+      "type": "registry:component",
+      "title": "Sticker Peel Card (JS-TW)",
+      "description": "Interactive peel-back sticker card where hovering or clicking curls the top-right corner with dynamic clip-path, sheen, and shadow physics.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/StickerPeelCard.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "StickerPeelCard-TS-CSS",
+      "type": "registry:component",
+      "title": "Sticker Peel Card (TS-CSS)",
+      "description": "Interactive peel-back sticker card where hovering or clicking curls the top-right corner with dynamic clip-path, sheen, and shadow physics.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/StickerPeelCard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/StickerPeelCard.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "StickerPeelCard-TS-TW",
+      "type": "registry:component",
+      "title": "Sticker Peel Card (TS-TW)",
+      "description": "Interactive peel-back sticker card where hovering or clicking curls the top-right corner with dynamic clip-path, sheen, and shadow physics.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/StickerPeelCard.tsx",
           "type": "registry:component"
         }
       ]
@@ -852,6 +1964,74 @@
       ]
     },
     {
+      "name": "ChromaGridGallery-JS-CSS",
+      "type": "registry:component",
+      "title": "Chroma Grid Gallery (JS-CSS)",
+      "description": "Multi-card showcase grid with a soft circular cursor spotlight mask revealing vibrant full color over a desaturated monochrome grid.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ChromaGridGallery.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ChromaGridGallery.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ChromaGridGallery-JS-TW",
+      "type": "registry:component",
+      "title": "Chroma Grid Gallery (JS-TW)",
+      "description": "Multi-card showcase grid with a soft circular cursor spotlight mask revealing vibrant full color over a desaturated monochrome grid.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ChromaGridGallery.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ChromaGridGallery-TS-CSS",
+      "type": "registry:component",
+      "title": "Chroma Grid Gallery (TS-CSS)",
+      "description": "Multi-card showcase grid with a soft circular cursor spotlight mask revealing vibrant full color over a desaturated monochrome grid.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ChromaGridGallery.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ChromaGridGallery.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ChromaGridGallery-TS-TW",
+      "type": "registry:component",
+      "title": "Chroma Grid Gallery (TS-TW)",
+      "description": "Multi-card showcase grid with a soft circular cursor spotlight mask revealing vibrant full color over a desaturated monochrome grid.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ChromaGridGallery.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "Dock-JS-CSS",
       "type": "registry:component",
       "title": "Dock (JS-CSS)",
@@ -919,6 +2099,146 @@
       "files": [
         {
           "path": "components/pixel-kit/Dock.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ExpandingPillMenu-JS-CSS",
+      "type": "registry:component",
+      "title": "Expanding Pill Menu (JS-CSS)",
+      "description": "Fluid morphing navigation pill that expands smoothly into a multi-link drawer panel with staggered entrances and Escape dismiss.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ExpandingPillMenu.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ExpandingPillMenu.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ExpandingPillMenu-JS-TW",
+      "type": "registry:component",
+      "title": "Expanding Pill Menu (JS-TW)",
+      "description": "Fluid morphing navigation pill that expands smoothly into a multi-link drawer panel with staggered entrances and Escape dismiss.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ExpandingPillMenu.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ExpandingPillMenu-TS-CSS",
+      "type": "registry:component",
+      "title": "Expanding Pill Menu (TS-CSS)",
+      "description": "Fluid morphing navigation pill that expands smoothly into a multi-link drawer panel with staggered entrances and Escape dismiss.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ExpandingPillMenu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ExpandingPillMenu.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ExpandingPillMenu-TS-TW",
+      "type": "registry:component",
+      "title": "Expanding Pill Menu (TS-TW)",
+      "description": "Fluid morphing navigation pill that expands smoothly into a multi-link drawer panel with staggered entrances and Escape dismiss.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ExpandingPillMenu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "FluidGlassNavbar-JS-CSS",
+      "type": "registry:component",
+      "title": "Fluid Glass Navbar (JS-CSS)",
+      "description": "Refractive frosted-glass floating pill navbar with spring-animated layoutId active indicator and top specular edge rim.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/FluidGlassNavbar.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/FluidGlassNavbar.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "FluidGlassNavbar-JS-TW",
+      "type": "registry:component",
+      "title": "Fluid Glass Navbar (JS-TW)",
+      "description": "Refractive frosted-glass floating pill navbar with spring-animated layoutId active indicator and top specular edge rim.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/FluidGlassNavbar.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "FluidGlassNavbar-TS-CSS",
+      "type": "registry:component",
+      "title": "Fluid Glass Navbar (TS-CSS)",
+      "description": "Refractive frosted-glass floating pill navbar with spring-animated layoutId active indicator and top specular edge rim.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/FluidGlassNavbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/FluidGlassNavbar.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "FluidGlassNavbar-TS-TW",
+      "type": "registry:component",
+      "title": "Fluid Glass Navbar (TS-TW)",
+      "description": "Refractive frosted-glass floating pill navbar with spring-animated layoutId active indicator and top specular edge rim.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/FluidGlassNavbar.tsx",
           "type": "registry:component"
         }
       ]
@@ -992,6 +2312,146 @@
       ]
     },
     {
+      "name": "InfiniteMasonryWall-JS-CSS",
+      "type": "registry:component",
+      "title": "Infinite Masonry Wall (JS-CSS)",
+      "description": "Responsive animated masonry showcase with staggered Motion reveals, hover sibling-dimming, and crisp card elevation.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/InfiniteMasonryWall.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/InfiniteMasonryWall.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "InfiniteMasonryWall-JS-TW",
+      "type": "registry:component",
+      "title": "Infinite Masonry Wall (JS-TW)",
+      "description": "Responsive animated masonry showcase with staggered Motion reveals, hover sibling-dimming, and crisp card elevation.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/InfiniteMasonryWall.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "InfiniteMasonryWall-TS-CSS",
+      "type": "registry:component",
+      "title": "Infinite Masonry Wall (TS-CSS)",
+      "description": "Responsive animated masonry showcase with staggered Motion reveals, hover sibling-dimming, and crisp card elevation.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/InfiniteMasonryWall.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/InfiniteMasonryWall.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "InfiniteMasonryWall-TS-TW",
+      "type": "registry:component",
+      "title": "Infinite Masonry Wall (TS-TW)",
+      "description": "Responsive animated masonry showcase with staggered Motion reveals, hover sibling-dimming, and crisp card elevation.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/InfiniteMasonryWall.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "InteractiveCardSwap-JS-CSS",
+      "type": "registry:component",
+      "title": "Interactive Card Swap (JS-CSS)",
+      "description": "3D stacked card deck where cards cycle automatically or on click with spring depth reordering and fan rotation.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/InteractiveCardSwap.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/InteractiveCardSwap.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "InteractiveCardSwap-JS-TW",
+      "type": "registry:component",
+      "title": "Interactive Card Swap (JS-TW)",
+      "description": "3D stacked card deck where cards cycle automatically or on click with spring depth reordering and fan rotation.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/InteractiveCardSwap.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "InteractiveCardSwap-TS-CSS",
+      "type": "registry:component",
+      "title": "Interactive Card Swap (TS-CSS)",
+      "description": "3D stacked card deck where cards cycle automatically or on click with spring depth reordering and fan rotation.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/InteractiveCardSwap.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/InteractiveCardSwap.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "InteractiveCardSwap-TS-TW",
+      "type": "registry:component",
+      "title": "Interactive Card Swap (TS-TW)",
+      "description": "3D stacked card deck where cards cycle automatically or on click with spring depth reordering and fan rotation.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/InteractiveCardSwap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "MagicBento-JS-CSS",
       "type": "registry:component",
       "title": "Magic Bento (JS-CSS)",
@@ -1047,6 +2507,218 @@
       "files": [
         {
           "path": "components/pixel-kit/MagicBento.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "RadialOrbitMenu-JS-CSS",
+      "type": "registry:component",
+      "title": "Radial Orbit Menu (JS-CSS)",
+      "description": "Floating tactile trigger button that fans action items along a customizable arc with spring overshoot and magnetic hover.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/RadialOrbitMenu.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/RadialOrbitMenu.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "RadialOrbitMenu-JS-TW",
+      "type": "registry:component",
+      "title": "Radial Orbit Menu (JS-TW)",
+      "description": "Floating tactile trigger button that fans action items along a customizable arc with spring overshoot and magnetic hover.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/RadialOrbitMenu.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "RadialOrbitMenu-TS-CSS",
+      "type": "registry:component",
+      "title": "Radial Orbit Menu (TS-CSS)",
+      "description": "Floating tactile trigger button that fans action items along a customizable arc with spring overshoot and magnetic hover.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/RadialOrbitMenu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/RadialOrbitMenu.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "RadialOrbitMenu-TS-TW",
+      "type": "registry:component",
+      "title": "Radial Orbit Menu (TS-TW)",
+      "description": "Floating tactile trigger button that fans action items along a customizable arc with spring overshoot and magnetic hover.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/RadialOrbitMenu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "RollingDigitCounter-JS-CSS",
+      "type": "registry:component",
+      "title": "Rolling Digit Counter (JS-CSS)",
+      "description": "Smooth vertical odometer number roller supporting decimals, prefixes, suffixes, and live animated target transitions.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/RollingDigitCounter.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/RollingDigitCounter.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "RollingDigitCounter-JS-TW",
+      "type": "registry:component",
+      "title": "Rolling Digit Counter (JS-TW)",
+      "description": "Smooth vertical odometer number roller supporting decimals, prefixes, suffixes, and live animated target transitions.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/RollingDigitCounter.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "RollingDigitCounter-TS-CSS",
+      "type": "registry:component",
+      "title": "Rolling Digit Counter (TS-CSS)",
+      "description": "Smooth vertical odometer number roller supporting decimals, prefixes, suffixes, and live animated target transitions.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/RollingDigitCounter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/RollingDigitCounter.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "RollingDigitCounter-TS-TW",
+      "type": "registry:component",
+      "title": "Rolling Digit Counter (TS-TW)",
+      "description": "Smooth vertical odometer number roller supporting decimals, prefixes, suffixes, and live animated target transitions.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/RollingDigitCounter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "TiltedVinylCard-JS-CSS",
+      "type": "registry:component",
+      "title": "Tilted Vinyl Card (JS-CSS)",
+      "description": "3D layered media sleeve card with spinning vinyl disc eject on hover, floating Z-depth caption badge, and spring tilt physics.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/TiltedVinylCard.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/TiltedVinylCard.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "TiltedVinylCard-JS-TW",
+      "type": "registry:component",
+      "title": "Tilted Vinyl Card (JS-TW)",
+      "description": "3D layered media sleeve card with spinning vinyl disc eject on hover, floating Z-depth caption badge, and spring tilt physics.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/TiltedVinylCard.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "TiltedVinylCard-TS-CSS",
+      "type": "registry:component",
+      "title": "Tilted Vinyl Card (TS-CSS)",
+      "description": "3D layered media sleeve card with spinning vinyl disc eject on hover, floating Z-depth caption badge, and spring tilt physics.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/TiltedVinylCard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/TiltedVinylCard.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "TiltedVinylCard-TS-TW",
+      "type": "registry:component",
+      "title": "Tilted Vinyl Card (TS-TW)",
+      "description": "3D layered media sleeve card with spinning vinyl disc eject on hover, floating Z-depth caption badge, and spring tilt physics.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/TiltedVinylCard.tsx",
           "type": "registry:component"
         }
       ]
@@ -1124,6 +2796,78 @@
       ]
     },
     {
+      "name": "DynamicIslandToast-JS-CSS",
+      "type": "registry:component",
+      "title": "Dynamic Island Toast (JS-CSS)",
+      "description": "Fluid width-and-height morphing status pill cycling cleanly through idle, loading, success, and error states with spring layout physics.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/DynamicIslandToast.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/DynamicIslandToast.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "DynamicIslandToast-JS-TW",
+      "type": "registry:component",
+      "title": "Dynamic Island Toast (JS-TW)",
+      "description": "Fluid width-and-height morphing status pill cycling cleanly through idle, loading, success, and error states with spring layout physics.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/DynamicIslandToast.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "DynamicIslandToast-TS-CSS",
+      "type": "registry:component",
+      "title": "Dynamic Island Toast (TS-CSS)",
+      "description": "Fluid width-and-height morphing status pill cycling cleanly through idle, loading, success, and error states with spring layout physics.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/DynamicIslandToast.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/DynamicIslandToast.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "DynamicIslandToast-TS-TW",
+      "type": "registry:component",
+      "title": "Dynamic Island Toast (TS-TW)",
+      "description": "Fluid width-and-height morphing status pill cycling cleanly through idle, loading, success, and error states with spring layout physics.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/DynamicIslandToast.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "ElasticToggle-JS-CSS",
       "type": "registry:component",
       "title": "Elastic Toggle (JS-CSS)",
@@ -1187,6 +2931,218 @@
       "files": [
         {
           "path": "components/pixel-kit/ElasticToggle.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GooeyToggleSwitch-JS-CSS",
+      "type": "registry:component",
+      "title": "Gooey Toggle Switch (JS-CSS)",
+      "description": "SVG metaball gooey toggle switch with organic liquid droplet stretch driven by staggered spring physics during state transitions.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GooeyToggleSwitch.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/GooeyToggleSwitch.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GooeyToggleSwitch-JS-TW",
+      "type": "registry:component",
+      "title": "Gooey Toggle Switch (JS-TW)",
+      "description": "SVG metaball gooey toggle switch with organic liquid droplet stretch driven by staggered spring physics during state transitions.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GooeyToggleSwitch.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GooeyToggleSwitch-TS-CSS",
+      "type": "registry:component",
+      "title": "Gooey Toggle Switch (TS-CSS)",
+      "description": "SVG metaball gooey toggle switch with organic liquid droplet stretch driven by staggered spring physics during state transitions.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GooeyToggleSwitch.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/GooeyToggleSwitch.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GooeyToggleSwitch-TS-TW",
+      "type": "registry:component",
+      "title": "Gooey Toggle Switch (TS-TW)",
+      "description": "SVG metaball gooey toggle switch with organic liquid droplet stretch driven by staggered spring physics during state transitions.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GooeyToggleSwitch.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "HoldToConfirmButton-JS-CSS",
+      "type": "registry:component",
+      "title": "Hold To Confirm Button (JS-CSS)",
+      "description": "Tactile press-and-hold action button with smooth progress fill, scale-down tension, and spring morph into a confirmed state.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/HoldToConfirmButton.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/HoldToConfirmButton.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "HoldToConfirmButton-JS-TW",
+      "type": "registry:component",
+      "title": "Hold To Confirm Button (JS-TW)",
+      "description": "Tactile press-and-hold action button with smooth progress fill, scale-down tension, and spring morph into a confirmed state.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/HoldToConfirmButton.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "HoldToConfirmButton-TS-CSS",
+      "type": "registry:component",
+      "title": "Hold To Confirm Button (TS-CSS)",
+      "description": "Tactile press-and-hold action button with smooth progress fill, scale-down tension, and spring morph into a confirmed state.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/HoldToConfirmButton.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/HoldToConfirmButton.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "HoldToConfirmButton-TS-TW",
+      "type": "registry:component",
+      "title": "Hold To Confirm Button (TS-TW)",
+      "description": "Tactile press-and-hold action button with smooth progress fill, scale-down tension, and spring morph into a confirmed state.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/HoldToConfirmButton.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "LiquidFillButton-JS-CSS",
+      "type": "registry:component",
+      "title": "Liquid Fill Button (JS-CSS)",
+      "description": "Direction-aware tactile button where an organic circular liquid fill expands radially from the exact cursor entry edge.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/LiquidFillButton.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/LiquidFillButton.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "LiquidFillButton-JS-TW",
+      "type": "registry:component",
+      "title": "Liquid Fill Button (JS-TW)",
+      "description": "Direction-aware tactile button where an organic circular liquid fill expands radially from the exact cursor entry edge.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/LiquidFillButton.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "LiquidFillButton-TS-CSS",
+      "type": "registry:component",
+      "title": "Liquid Fill Button (TS-CSS)",
+      "description": "Direction-aware tactile button where an organic circular liquid fill expands radially from the exact cursor entry edge.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/LiquidFillButton.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/LiquidFillButton.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "LiquidFillButton-TS-TW",
+      "type": "registry:component",
+      "title": "Liquid Fill Button (TS-TW)",
+      "description": "Direction-aware tactile button where an organic circular liquid fill expands radially from the exact cursor entry edge.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/LiquidFillButton.tsx",
           "type": "registry:component"
         }
       ]
@@ -1320,6 +3276,146 @@
       ]
     },
     {
+      "name": "SpringRangeSlider-JS-CSS",
+      "type": "registry:component",
+      "title": "Spring Range Slider (JS-CSS)",
+      "description": "Tactile elastic range slider that rubber-bands past its track edges when over-dragged and snaps back with damped spring physics.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/SpringRangeSlider.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/SpringRangeSlider.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "SpringRangeSlider-JS-TW",
+      "type": "registry:component",
+      "title": "Spring Range Slider (JS-TW)",
+      "description": "Tactile elastic range slider that rubber-bands past its track edges when over-dragged and snaps back with damped spring physics.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/SpringRangeSlider.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "SpringRangeSlider-TS-CSS",
+      "type": "registry:component",
+      "title": "Spring Range Slider (TS-CSS)",
+      "description": "Tactile elastic range slider that rubber-bands past its track edges when over-dragged and snaps back with damped spring physics.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/SpringRangeSlider.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/SpringRangeSlider.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "SpringRangeSlider-TS-TW",
+      "type": "registry:component",
+      "title": "Spring Range Slider (TS-TW)",
+      "description": "Tactile elastic range slider that rubber-bands past its track edges when over-dragged and snaps back with damped spring physics.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/SpringRangeSlider.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "StarBorderButton-JS-CSS",
+      "type": "registry:component",
+      "title": "Star Border Button (JS-CSS)",
+      "description": "High-craft dark pill button with dual luminous star-beams orbiting smoothly along its crisp rounded border.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/StarBorderButton.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/StarBorderButton.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "StarBorderButton-JS-TW",
+      "type": "registry:component",
+      "title": "Star Border Button (JS-TW)",
+      "description": "High-craft dark pill button with dual luminous star-beams orbiting smoothly along its crisp rounded border.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/StarBorderButton.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "StarBorderButton-TS-CSS",
+      "type": "registry:component",
+      "title": "Star Border Button (TS-CSS)",
+      "description": "High-craft dark pill button with dual luminous star-beams orbiting smoothly along its crisp rounded border.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/StarBorderButton.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/StarBorderButton.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "StarBorderButton-TS-TW",
+      "type": "registry:component",
+      "title": "Star Border Button (TS-TW)",
+      "description": "High-craft dark pill button with dual luminous star-beams orbiting smoothly along its crisp rounded border.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/StarBorderButton.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "Aurora-JS-CSS",
       "type": "registry:component",
       "title": "Aurora (JS-CSS)",
@@ -1380,6 +3476,142 @@
       ]
     },
     {
+      "name": "BalatroSwirl-JS-CSS",
+      "type": "registry:component",
+      "title": "Balatro Swirl (JS-CSS)",
+      "description": "OGL hypnotic ink-in-water vortex swirl shader with spin torque, contrast controls, and smooth tri-color blending.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/BalatroSwirl.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/BalatroSwirl.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "BalatroSwirl-JS-TW",
+      "type": "registry:component",
+      "title": "Balatro Swirl (JS-TW)",
+      "description": "OGL hypnotic ink-in-water vortex swirl shader with spin torque, contrast controls, and smooth tri-color blending.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/BalatroSwirl.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "BalatroSwirl-TS-CSS",
+      "type": "registry:component",
+      "title": "Balatro Swirl (TS-CSS)",
+      "description": "OGL hypnotic ink-in-water vortex swirl shader with spin torque, contrast controls, and smooth tri-color blending.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/BalatroSwirl.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/BalatroSwirl.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "BalatroSwirl-TS-TW",
+      "type": "registry:component",
+      "title": "Balatro Swirl (TS-TW)",
+      "description": "OGL hypnotic ink-in-water vortex swirl shader with spin torque, contrast controls, and smooth tri-color blending.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/BalatroSwirl.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "DitherNoise-JS-CSS",
+      "type": "registry:component",
+      "title": "Dither Noise (JS-CSS)",
+      "description": "OGL ordered Bayer-matrix retro dithering shader layered over animated domain-warped waves with crisp palette quantization.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/DitherNoise.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/DitherNoise.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "DitherNoise-JS-TW",
+      "type": "registry:component",
+      "title": "Dither Noise (JS-TW)",
+      "description": "OGL ordered Bayer-matrix retro dithering shader layered over animated domain-warped waves with crisp palette quantization.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/DitherNoise.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "DitherNoise-TS-CSS",
+      "type": "registry:component",
+      "title": "Dither Noise (TS-CSS)",
+      "description": "OGL ordered Bayer-matrix retro dithering shader layered over animated domain-warped waves with crisp palette quantization.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/DitherNoise.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/DitherNoise.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "DitherNoise-TS-TW",
+      "type": "registry:component",
+      "title": "Dither Noise (TS-TW)",
+      "description": "OGL ordered Bayer-matrix retro dithering shader layered over animated domain-warped waves with crisp palette quantization.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/DitherNoise.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "DotGrid-JS-CSS",
       "type": "registry:component",
       "title": "Dot Grid (JS-CSS)",
@@ -1435,6 +3667,210 @@
       "files": [
         {
           "path": "components/pixel-kit/DotGrid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GalaxyVortex-JS-CSS",
+      "type": "registry:component",
+      "title": "Galaxy Vortex (JS-CSS)",
+      "description": "OGL GPU spiral starfield vortex with logarithmic nebula arms, multi-depth parallax drift, and subtle cursor gravitational lensing.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GalaxyVortex.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/GalaxyVortex.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GalaxyVortex-JS-TW",
+      "type": "registry:component",
+      "title": "Galaxy Vortex (JS-TW)",
+      "description": "OGL GPU spiral starfield vortex with logarithmic nebula arms, multi-depth parallax drift, and subtle cursor gravitational lensing.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GalaxyVortex.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GalaxyVortex-TS-CSS",
+      "type": "registry:component",
+      "title": "Galaxy Vortex (TS-CSS)",
+      "description": "OGL GPU spiral starfield vortex with logarithmic nebula arms, multi-depth parallax drift, and subtle cursor gravitational lensing.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GalaxyVortex.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/GalaxyVortex.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GalaxyVortex-TS-TW",
+      "type": "registry:component",
+      "title": "Galaxy Vortex (TS-TW)",
+      "description": "OGL GPU spiral starfield vortex with logarithmic nebula arms, multi-depth parallax drift, and subtle cursor gravitational lensing.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GalaxyVortex.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GridScan-JS-CSS",
+      "type": "registry:component",
+      "title": "Grid Scan (JS-CSS)",
+      "description": "OGL architectural grid with sweeping volumetric laser scanline, radial depth pulse, and smoothed cursor reticle tracking.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GridScan.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/GridScan.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GridScan-JS-TW",
+      "type": "registry:component",
+      "title": "Grid Scan (JS-TW)",
+      "description": "OGL architectural grid with sweeping volumetric laser scanline, radial depth pulse, and smoothed cursor reticle tracking.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GridScan.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GridScan-TS-CSS",
+      "type": "registry:component",
+      "title": "Grid Scan (TS-CSS)",
+      "description": "OGL architectural grid with sweeping volumetric laser scanline, radial depth pulse, and smoothed cursor reticle tracking.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GridScan.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/GridScan.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "GridScan-TS-TW",
+      "type": "registry:component",
+      "title": "Grid Scan (TS-TW)",
+      "description": "OGL architectural grid with sweeping volumetric laser scanline, radial depth pulse, and smoothed cursor reticle tracking.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/GridScan.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "HyperspeedGrid-JS-CSS",
+      "type": "registry:component",
+      "title": "Hyperspeed Grid (JS-CSS)",
+      "description": "OGL 3D perspective infinite cyber-grid highway with smooth road curvature, horizon fog, lane light pulses, and pointer-hold velocity warp.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/HyperspeedGrid.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/HyperspeedGrid.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "HyperspeedGrid-JS-TW",
+      "type": "registry:component",
+      "title": "Hyperspeed Grid (JS-TW)",
+      "description": "OGL 3D perspective infinite cyber-grid highway with smooth road curvature, horizon fog, lane light pulses, and pointer-hold velocity warp.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/HyperspeedGrid.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "HyperspeedGrid-TS-CSS",
+      "type": "registry:component",
+      "title": "Hyperspeed Grid (TS-CSS)",
+      "description": "OGL 3D perspective infinite cyber-grid highway with smooth road curvature, horizon fog, lane light pulses, and pointer-hold velocity warp.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/HyperspeedGrid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/HyperspeedGrid.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "HyperspeedGrid-TS-TW",
+      "type": "registry:component",
+      "title": "Hyperspeed Grid (TS-TW)",
+      "description": "OGL 3D perspective infinite cyber-grid highway with smooth road curvature, horizon fog, lane light pulses, and pointer-hold velocity warp.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/HyperspeedGrid.tsx",
           "type": "registry:component"
         }
       ]
@@ -1560,6 +3996,74 @@
       ]
     },
     {
+      "name": "LiquidChrome-JS-CSS",
+      "type": "registry:component",
+      "title": "Liquid Chrome (JS-CSS)",
+      "description": "OGL metallic liquid mercury shader using domain-warped FBM normals, studio Fresnel reflections, and interactive pointer ripple impulses.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/LiquidChrome.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/LiquidChrome.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "LiquidChrome-JS-TW",
+      "type": "registry:component",
+      "title": "Liquid Chrome (JS-TW)",
+      "description": "OGL metallic liquid mercury shader using domain-warped FBM normals, studio Fresnel reflections, and interactive pointer ripple impulses.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/LiquidChrome.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "LiquidChrome-TS-CSS",
+      "type": "registry:component",
+      "title": "Liquid Chrome (TS-CSS)",
+      "description": "OGL metallic liquid mercury shader using domain-warped FBM normals, studio Fresnel reflections, and interactive pointer ripple impulses.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/LiquidChrome.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/LiquidChrome.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "LiquidChrome-TS-TW",
+      "type": "registry:component",
+      "title": "Liquid Chrome (TS-TW)",
+      "description": "OGL metallic liquid mercury shader using domain-warped FBM normals, studio Fresnel reflections, and interactive pointer ripple impulses.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/LiquidChrome.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "Particles-JS-CSS",
       "type": "registry:component",
       "title": "Particles (JS-CSS)",
@@ -1620,6 +4124,210 @@
       ]
     },
     {
+      "name": "PixelBlast-JS-CSS",
+      "type": "registry:component",
+      "title": "Pixel Blast (JS-CSS)",
+      "description": "Interactive OGL pixel-matrix background that detonates crisp expanding ripple shockwaves on click and pointer drag.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PixelBlast.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/PixelBlast.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "PixelBlast-JS-TW",
+      "type": "registry:component",
+      "title": "Pixel Blast (JS-TW)",
+      "description": "Interactive OGL pixel-matrix background that detonates crisp expanding ripple shockwaves on click and pointer drag.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PixelBlast.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "PixelBlast-TS-CSS",
+      "type": "registry:component",
+      "title": "Pixel Blast (TS-CSS)",
+      "description": "Interactive OGL pixel-matrix background that detonates crisp expanding ripple shockwaves on click and pointer drag.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PixelBlast.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/PixelBlast.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "PixelBlast-TS-TW",
+      "type": "registry:component",
+      "title": "Pixel Blast (TS-TW)",
+      "description": "Interactive OGL pixel-matrix background that detonates crisp expanding ripple shockwaves on click and pointer drag.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PixelBlast.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "PlasmaWave-JS-CSS",
+      "type": "registry:component",
+      "title": "Plasma Wave (JS-CSS)",
+      "description": "OGL volumetric layered plasma ribbons with trigonometric domain warping, customizable 3-color palette, and anti-banding film grain.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PlasmaWave.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/PlasmaWave.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "PlasmaWave-JS-TW",
+      "type": "registry:component",
+      "title": "Plasma Wave (JS-TW)",
+      "description": "OGL volumetric layered plasma ribbons with trigonometric domain warping, customizable 3-color palette, and anti-banding film grain.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PlasmaWave.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "PlasmaWave-TS-CSS",
+      "type": "registry:component",
+      "title": "Plasma Wave (TS-CSS)",
+      "description": "OGL volumetric layered plasma ribbons with trigonometric domain warping, customizable 3-color palette, and anti-banding film grain.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PlasmaWave.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/PlasmaWave.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "PlasmaWave-TS-TW",
+      "type": "registry:component",
+      "title": "Plasma Wave (TS-TW)",
+      "description": "OGL volumetric layered plasma ribbons with trigonometric domain warping, customizable 3-color palette, and anti-banding film grain.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PlasmaWave.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "PrismRefraction-JS-CSS",
+      "type": "registry:component",
+      "title": "Prism Refraction (JS-CSS)",
+      "description": "Real-time OGL chromatic dispersion prism light field with mouse-steered refraction angle, spectral split, and soft filmic bloom.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PrismRefraction.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/PrismRefraction.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "PrismRefraction-JS-TW",
+      "type": "registry:component",
+      "title": "Prism Refraction (JS-TW)",
+      "description": "Real-time OGL chromatic dispersion prism light field with mouse-steered refraction angle, spectral split, and soft filmic bloom.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PrismRefraction.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "PrismRefraction-TS-CSS",
+      "type": "registry:component",
+      "title": "Prism Refraction (TS-CSS)",
+      "description": "Real-time OGL chromatic dispersion prism light field with mouse-steered refraction angle, spectral split, and soft filmic bloom.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PrismRefraction.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/PrismRefraction.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "PrismRefraction-TS-TW",
+      "type": "registry:component",
+      "title": "Prism Refraction (TS-TW)",
+      "description": "Real-time OGL chromatic dispersion prism light field with mouse-steered refraction angle, spectral split, and soft filmic bloom.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/PrismRefraction.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "Silk-JS-CSS",
       "type": "registry:component",
       "title": "Silk (JS-CSS)",
@@ -1675,6 +4383,142 @@
       "files": [
         {
           "path": "components/pixel-kit/Silk.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ThreadsFlow-JS-CSS",
+      "type": "registry:component",
+      "title": "Threads Flow (JS-CSS)",
+      "description": "OGL sine-harmonic luminous silk wave threads reacting smoothly to pointer repulsion and amplitude tuning.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ThreadsFlow.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ThreadsFlow.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ThreadsFlow-JS-TW",
+      "type": "registry:component",
+      "title": "Threads Flow (JS-TW)",
+      "description": "OGL sine-harmonic luminous silk wave threads reacting smoothly to pointer repulsion and amplitude tuning.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ThreadsFlow.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ThreadsFlow-TS-CSS",
+      "type": "registry:component",
+      "title": "Threads Flow (TS-CSS)",
+      "description": "OGL sine-harmonic luminous silk wave threads reacting smoothly to pointer repulsion and amplitude tuning.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ThreadsFlow.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/ThreadsFlow.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ThreadsFlow-TS-TW",
+      "type": "registry:component",
+      "title": "Threads Flow (TS-TW)",
+      "description": "OGL sine-harmonic luminous silk wave threads reacting smoothly to pointer repulsion and amplitude tuning.",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/ThreadsFlow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "VelvetAurora-JS-CSS",
+      "type": "registry:component",
+      "title": "Velvet Aurora (JS-CSS)",
+      "description": "OGL WebGL2 domain-warped silk aurora ribbons with specular iridescence, micro film-grain, and mouse-reactive currents",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/VelvetAurora.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/VelvetAurora.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "VelvetAurora-JS-TW",
+      "type": "registry:component",
+      "title": "Velvet Aurora (JS-TW)",
+      "description": "OGL WebGL2 domain-warped silk aurora ribbons with specular iridescence, micro film-grain, and mouse-reactive currents",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/VelvetAurora.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "VelvetAurora-TS-CSS",
+      "type": "registry:component",
+      "title": "Velvet Aurora (TS-CSS)",
+      "description": "OGL WebGL2 domain-warped silk aurora ribbons with specular iridescence, micro film-grain, and mouse-reactive currents",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/VelvetAurora.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/pixel-kit/VelvetAurora.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "VelvetAurora-TS-TW",
+      "type": "registry:component",
+      "title": "Velvet Aurora (TS-TW)",
+      "description": "OGL WebGL2 domain-warped silk aurora ribbons with specular iridescence, micro film-grain, and mouse-reactive currents",
+      "dependencies": [
+        "ogl"
+      ],
+      "files": [
+        {
+          "path": "components/pixel-kit/VelvetAurora.tsx",
           "type": "registry:component"
         }
       ]

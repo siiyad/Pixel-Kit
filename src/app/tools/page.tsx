@@ -1,5 +1,6 @@
 import { ArrowRight, Layers, LayoutTemplate, Wand2 } from 'lucide-react';
 import Link from 'next/link';
+import { GENERATED_COMPONENT_SUMMARIES } from '@/generated/registry-index';
 
 export const metadata = {
   title: 'Tools & Studios — Pixel-Kit',
@@ -7,13 +8,14 @@ export const metadata = {
 };
 
 export default function ToolsIndexPage() {
+  const bgCount = GENERATED_COMPONENT_SUMMARIES.filter((c) => c.category === 'backgrounds').length;
   const tools = [
     {
       href: '/tools/background-studio',
       title: 'Background Studio',
-      description: 'Explore all six animated Pixel-Kit backdrops, jump between curated presets, tune colors, speed, scale, and noise live, and export React TSX or a PNG snapshot.',
+      description: `Explore all ${bgCount} animated Pixel-Kit backdrops, jump between curated presets, tune colors, speed, scale, and noise live, and export React TSX or PNG snapshots.`,
       icon: Wand2,
-      tag: 'Canvas Export',
+      tag: `${bgCount} Shaders`,
     },
     {
       href: '/tools/center-stage',

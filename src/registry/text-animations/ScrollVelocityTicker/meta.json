@@ -1,0 +1,36 @@
+{
+  "name": "ScrollVelocityTicker",
+  "slug": "scroll-velocity-ticker",
+  "category": "text-animations",
+  "title": "Scroll Velocity Ticker",
+  "description": "Dual opposing typography marquee rows driven dynamically by scroll velocity with smooth spring decay and directional skew.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "topText": "MOTION SYSTEMS  •  PIXEL-KIT  •  ",
+    "bottomText": "WEBGL SHADERS  •  REACT PHYSICS  •  ",
+    "baseVelocity": 5.5,
+    "velocityFactor": 4.5,
+    "accentColor": "#a78bfa",
+    "skewAmount": 4
+  },
+  "controls": [
+    { "key": "topText", "label": "Top Row", "type": "text" },
+    { "key": "bottomText", "label": "Bottom Row", "type": "text" },
+    { "key": "baseVelocity", "label": "Base Drift", "type": "range", "min": 1, "max": 18, "step": 0.5 },
+    { "key": "velocityFactor", "label": "Scroll Boost", "type": "range", "min": 0, "max": 12, "step": 0.5 },
+    { "key": "accentColor", "label": "Outline Accent", "type": "color" },
+    { "key": "skewAmount", "label": "Velocity Skew", "type": "range", "min": 0, "max": 12, "step": 1, "unit": "°" }
+  ],
+  "props": [
+    { "name": "topText", "type": "string", "defaultValue": "\"MOTION SYSTEMS  •  PIXEL-KIT  •  \"", "description": "Solid uppercase copy scrolling along the top row." },
+    { "name": "bottomText", "type": "string", "defaultValue": "\"WEBGL SHADERS  •  REACT PHYSICS  •  \"", "description": "Outlined uppercase copy scrolling in opposition." },
+    { "name": "baseVelocity", "type": "number", "defaultValue": "5.5", "description": "Baseline marquee velocity percentage per second." },
+    { "name": "velocityFactor", "type": "number", "defaultValue": "4.5", "description": "Additional surge proportional to spring-smoothed scroll speed." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#a78bfa\"", "description": "Stroke color for the opposing outlined track." },
+    { "name": "skewAmount", "type": "number", "defaultValue": "4", "description": "Dynamic italic skew angle at high scroll speeds." }
+  ],
+  "usageTemplate": "import { ScrollVelocityTicker } from '@/components/pixel-kit/ScrollVelocityTicker';\n\nexport function Example() {\n  return (\n    <ScrollVelocityTicker\n      topText={{topText}}\n      bottomText={{bottomText}}\n      baseVelocity={{{baseVelocity}}}\n      velocityFactor={{{velocityFactor}}}\n      accentColor={{accentColor}}\n      skewAmount={{{skewAmount}}}\n    />\n  );\n}",
+  "promptNotes": "Pairs motion/react useScroll + useVelocity + useSpring + useAnimationFrame to drive seamless modulo-wrapped opposing tracks directly on DOM refs."
+}

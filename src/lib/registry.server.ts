@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { REGISTRY_ORDER, type CategorySlug, type ComponentMeta } from './catalog';
+import { type CategorySlug, type ComponentMeta } from './catalog';
+import { GENERATED_REGISTRY_ORDER } from '@/generated/registry-index';
 import type { FlavorId } from './utils';
 
 const REGISTRY_ROOT = path.join(process.cwd(), 'src', 'registry');
@@ -22,7 +23,7 @@ export function getAllComponents(): RegistryRecord[] {
     return cache;
   }
 
-  const records: RegistryRecord[] = REGISTRY_ORDER.map(({ category, name }) => {
+  const records: RegistryRecord[] = GENERATED_REGISTRY_ORDER.map(({ category, name }) => {
     const dir = path.join(REGISTRY_ROOT, category, name);
     const meta = JSON.parse(readText(path.join(dir, 'meta.json'))) as ComponentMeta;
     const sources: Record<FlavorId, string> = {

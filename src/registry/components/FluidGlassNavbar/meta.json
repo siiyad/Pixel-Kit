@@ -1,0 +1,33 @@
+{
+  "name": "FluidGlassNavbar",
+  "slug": "fluid-glass-navbar",
+  "category": "components",
+  "title": "Fluid Glass Navbar",
+  "description": "Refractive frosted-glass floating pill navbar with spring-animated layoutId active indicator and top specular edge rim.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": true,
+  "defaults": {
+    "brand": "pixel-kit",
+    "accentColor": "#8b5cf6",
+    "blurAmount": 20,
+    "showCta": true,
+    "ctaLabel": "Get Started"
+  },
+  "controls": [
+    { "key": "brand", "label": "Brand Name", "type": "text" },
+    { "key": "accentColor", "label": "Accent Tint", "type": "color" },
+    { "key": "blurAmount", "label": "Glass Blur", "type": "range", "min": 4, "max": 36, "step": 2, "unit": "px" },
+    { "key": "showCta", "label": "Show Action Pill", "type": "boolean" },
+    { "key": "ctaLabel", "label": "CTA Label", "type": "text" }
+  ],
+  "props": [
+    { "name": "brand", "type": "string", "defaultValue": "\"pixel-kit\"", "description": "Compact brand mark text rendered left." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Color for the brand dot, active pill, specular rim, and CTA." },
+    { "name": "blurAmount", "type": "number", "defaultValue": "20", "description": "Backdrop blur intensity in pixels." },
+    { "name": "showCta", "type": "boolean", "defaultValue": "true", "description": "Toggles the trailing call-to-action pill button." },
+    { "name": "ctaLabel", "type": "string", "defaultValue": "\"Get Started\"", "description": "Label text for the CTA pill." }
+  ],
+  "usageTemplate": "import { FluidGlassNavbar } from '@/components/pixel-kit/FluidGlassNavbar';\n\nexport function Example() {\n  return (\n    <FluidGlassNavbar\n      brand={{brand}}\n      accentColor={{accentColor}}\n      blurAmount={{{blurAmount}}}\n      showCta={{{showCta}}}\n      ctaLabel={{ctaLabel}}\n    />\n  );\n}",
+  "promptNotes": "Uses motion/react layoutId scoped with useId() so multiple floating navbars safely animate independent spring pill indicators."
+}

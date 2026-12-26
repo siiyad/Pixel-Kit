@@ -1,0 +1,65 @@
+{
+  "slug": "kinetix-studio",
+  "name": "Kinetix Creative Studio",
+  "tagline": "Editorial motion showcase for a design and engineering studio",
+  "category": "Creative Agency",
+  "description": "High-contrast studio site built around woven Silk shaders, asymmetric case study cards, interactive discipline rows, and a copyable contact band.",
+  "accent": "#a78bfa",
+  "theme": "dark",
+  "license": "MIT",
+  "stack": [
+    "Next.js 16",
+    "React 19",
+    "Tailwind v4",
+    "Motion"
+  ],
+  "componentsUsed": [
+    "Silk",
+    "CopyCommandPill"
+  ],
+  "features": [
+    "Fluid Silk Shader Hero",
+    "Selected Work Showcase",
+    "Discipline Index",
+    "One-Click Contact Copy"
+  ],
+  "gitRepo": "",
+  "sections": [
+    {
+      "id": "navbar",
+      "label": "Studio Header",
+      "file": "src/components/Navbar.tsx",
+      "summary": "Minimal sticky wordmark and pill navigation tailored for editorial pacing."
+    },
+    {
+      "id": "hero",
+      "label": "Silk Hero",
+      "file": "src/components/Hero.tsx",
+      "summary": "Fluid diagonal silk canvas behind oversized typography and studio thesis."
+    },
+    {
+      "id": "work",
+      "label": "Selected Work",
+      "file": "src/components/Work.tsx",
+      "summary": "Asymmetric 2-column project gallery with tilt hover states and discipline tags."
+    },
+    {
+      "id": "capabilities",
+      "label": "Discipline Index",
+      "file": "src/components/Disciplines.tsx",
+      "summary": "Hairline-divided interactive capability list with deliverables."
+    },
+    {
+      "id": "cta",
+      "label": "Engagement Band",
+      "file": "src/components/ContactBand.tsx",
+      "summary": "Full-width booking invitation with copyable studio email micro-interaction."
+    },
+    {
+      "id": "footer",
+      "label": "Studio Footer",
+      "file": "src/components/Footer.tsx",
+      "summary": "Compact colophon with template attribution."
+    }
+  ]
+}

@@ -106,6 +106,16 @@ export const TOOL_ITEMS = [
   },
 ];
 
+export interface TemplateCloneCommands {
+  degit: string;
+  gitSparseBash: string;
+  gitSparsePowerShell: string;
+  gitStandalone?: string;
+  curlZip: string;
+  gitUrl: string;
+  gitBranchUrl: string;
+}
+
 export interface TemplateSpec {
   slug: string;
   name: string;
@@ -113,10 +123,24 @@ export interface TemplateSpec {
   category: string;
   description: string;
   accent: string;
+  theme?: 'dark' | 'light';
+  license?: string;
+  stack?: string[];
+  features?: string[];
+  componentsUsed?: string[];
+  gitPath?: string;
+  gitRepo?: string;
+  fileCount?: number;
+  zipSizeBytes?: number;
+  cloneCommands?: TemplateCloneCommands;
+  promptMd?: string;
+  isGenerated?: boolean;
   sections: {
     id: string;
     label: string;
     summary: string;
+    file?: string;
+    code?: string;
   }[];
 }
 

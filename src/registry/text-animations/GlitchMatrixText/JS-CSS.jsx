@@ -1,0 +1,133 @@
+'use client';
+
+import { useReducedMotion } from 'motion/react';
+import { useCallback, useEffect, useRef } from 'react';
+import './GlitchMatrixText.css';
+
+export function GlitchMatrixText({
+  text = 'SIGNAL INTERFERENCE',
+  mode = 'idle',
+  primaryColor = '#38bdf8',
+  secondaryColor = '#f472b6',
+  intensity = 1.0,
+  speed = 1.0,
+  className = '',
+}) {
+  const layerARef = useRef(null);
+  const layerBRef = useRef(null);
+  const baseRef = useRef(null);
+  const hoveredRef = useRef(false);
+  const burstUntilRef = useRef(0);
+  const prefersReduced = useReducedMotion();
+
+  const triggerBurst = useCallback(() => {
+    burstUntilRef.current = performance.now() + 950;
+  }, []);
+
+  useEffect(() => {
+    if (mode === 'burst') triggerBurst();
+  }, [mode, triggerBurst]);
+
+  useEffect(() => {
+    let rafId = 0;
+    let lastSliceAt = 0;
+
+    const resetLayers = () => {
+      if (layerARef.current) {
+        layerARef.current.style.opacity = '0';
+        layerARef.current.style.transform = 'translate3d(0,0,0)';
+      }
+      if (layerBRef.current) {
+        layerBRef.current.style.opacity = '0';
+        layerBRef.current.style.transform = 'translate3d(0,0,0)';
+      }
+      if (baseRef.current) {
+        baseRef.current.style.transform = 'translate3d(0,0,0)';
+      }
+    };
+
+    const tick = (now) => {
+      if (prefersReduced) {
+        resetLayers();
+        return;
+      }
+
+      const interval = Math.max(45, 110 / Math.max(speed, 0.3));
+      const bursting = now < burstUntilRef.current;
+      const idleActive = mode === 'idle' && Math.sin(now * 0.0022 * speed) > -0.15;
+      const hoverActive = mode === 'hover' && hoveredRef.current;
+      const shouldGlitch = bursting || idleActive || hoverActive;
+
+      if (!shouldGlitch) {
+        resetLayers();
+      } else if (now - lastSliceAt >= interval) {
+        lastSliceAt = now;
+        const amp = intensity * (bursting ? 1.45 : 1.0);
+        const topA = Math.floor(Math.random() * 64);
+        const bottomA = Math.max(5, 100 - topA - Math.floor(14 + Math.random() * 28));
+        const topB = Math.floor(Math.random() * 72);
+        const bottomB = Math.max(5, 100 - topB - Math.floor(12 + Math.random() * 24));
+        const shiftA = (Math.random() * 14 - 7) * amp;
+        const shiftB = (Math.random() * 14 - 7) * amp;
+        const jitterX = (Math.random() * 4 - 2) * amp;
+
+        if (layerARef.current) {
+          layerARef.current.style.opacity = String(Math.min(0.95, 0.65 * amp));
+          layerARef.current.style.clipPath = `inset(${topA}% 0 ${bottomA}% 0)`;
+          layerARef.current.style.transform = `translate3d(${shiftA.toFixed(1)}px, ${(Math.random() * 2 - 1).toFixed(1)}px, 0)`;
+        }
+        if (layerBRef.current) {
+          layerBRef.current.style.opacity = String(Math.min(0.95, 0.65 * amp));
+          layerBRef.current.style.clipPath = `inset(${topB}% 0 ${bottomB}% 0)`;
+          layerBRef.current.style.transform = `translate3d(${shiftB.toFixed(1)}px, ${(Math.random() * 2 - 1).toFixed(1)}px, 0)`;
+        }
+        if (baseRef.current) {
+          baseRef.current.style.transform = `translate3d(${jitterX.toFixed(1)}px, 0, 0)`;
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [mode, intensity, speed, prefersReduced]);
+
+  return (
+    <button
+      type="button"
+      onPointerEnter={() => {
+        hoveredRef.current = true;
+        if (mode === 'hover') triggerBurst();
+      }}
+      onPointerLeave={() => {
+        hoveredRef.current = false;
+      }}
+      onClick={triggerBurst}
+      aria-label={text}
+      className={`pk-glitch-matrix ${className}`}
+    >
+      <span ref={baseRef} className="pk-glitch-layer" aria-hidden="true">
+        {text}
+      </span>
+      <span
+        ref={layerARef}
+        className="pk-glitch-layer pk-glitch-split"
+        style={{ color: primaryColor }}
+        aria-hidden="true"
+      >
+        {text}
+      </span>
+      <span
+        ref={layerBRef}
+        className="pk-glitch-layer pk-glitch-split"
+        style={{ color: secondaryColor }}
+        aria-hidden="true"
+      >
+        {text}
+      </span>
+    </button>
+  );
+}
+
+export default GlitchMatrixText;

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "StarBorderButton-JS-TW",
+  "type": "registry:component",
+  "title": "Star Border Button (JS-TW)",
+  "description": "High-craft dark pill button with dual luminous star-beams orbiting smoothly along its crisp rounded border.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/StarBorderButton.jsx",
+      "content": "'use client';\n\nimport { Sparkles } from 'lucide-react';\nimport { motion } from 'motion/react';\n\nexport function StarBorderButton({\n  label = 'Launch Studio',\n  colorA = '#a78bfa',\n  colorB = '#38bdf8',\n  speed = 4,\n  borderWidth = 1.5,\n  onClick,\n  className = '',\n}) {\n  return (\n    <motion.button\n      type=\"button\"\n      onClick={onClick}\n      whileHover={{ scale: 1.03 }}\n      whileTap={{ scale: 0.97 }}\n      style={{ padding: `${borderWidth}px` }}\n      className={`group relative inline-flex cursor-pointer overflow-hidden rounded-full bg-white/10 shadow-[0_14px_40px_rgba(0,0,0,0.45)] ${className}`}\n    >\n      <motion.span\n        animate={{ rotate: 360 }}\n        transition={{ duration: Math.max(1.2, speed), repeat: Infinity, ease: 'linear' }}\n        style={{\n          background: `conic-gradient(from 0deg, transparent 0deg, ${colorA} 42deg, transparent 90deg, transparent 180deg, ${colorB} 222deg, transparent 270deg)`,\n        }}\n        className=\"pointer-events-none absolute -inset-[120%] opacity-90\"\n        aria-hidden=\"true\"\n      />\n      <span className=\"relative z-10 inline-flex items-center gap-2.5 rounded-full bg-[#0a0616] px-7 py-3 text-sm font-semibold tracking-tight text-white transition group-hover:bg-[#100a22]\">\n        <Sparkles className=\"h-4 w-4\" style={{ color: colorA }} />\n        <span>{label}</span>\n      </span>\n    </motion.button>\n  );\n}\n\nexport default StarBorderButton;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/StarBorderButton.jsx"
+    }
+  ],
+  "meta": {
+    "category": "micro",
+    "slug": "star-border-button",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/micro/star-border-button"
+  }
+}

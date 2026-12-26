@@ -4,22 +4,28 @@ import {
   ArrowLeft,
   ArrowRight,
   Code2,
+  Download,
   Eye,
+  Maximize2,
   Monitor,
   RotateCcw,
   Smartphone,
   Sparkles,
+  Star,
   Tablet,
   Terminal,
+  X,
 } from 'lucide-react';
+import { strToU8, zipSync } from 'fflate';
 import { motion } from 'motion/react';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { buildAiPrompt, formatUsage, type ComponentMeta } from '@/lib/catalog';
 import { flavorFrom, SITE_URL, type FlavorId } from '@/lib/utils';
 import { CopyButton } from './CopyButton';
 import { usePrefs, type PackageManager } from './PreferencesProvider';
 import { RegistryPreview } from './RegistryPreview';
+import { useFavoriteComponents } from './useFavorites';
 
 interface PlaygroundProps {
   meta: ComponentMeta;
@@ -54,12 +60,25 @@ export function ComponentPlayground({
   next,
 }: PlaygroundProps) {
   const { lang, style, pm, setLang, setStyle, setPm } = usePrefs();
+  const { has, toggle } = useFavoriteComponents();
   const [tab, setTab] = useState<ActiveTab>('preview');
   const [stageBg, setStageBg] = useState<StageBg>('grid');
   const [viewport, setViewport] = useState<ViewportMode>('full');
   const [installMode, setInstallMode] = useState<'cli' | 'manual'>('cli');
   const [replayKey, setReplayKey] = useState(0);
+  const [fullscreen, setFullscreen] = useState(false);
   const [values, setValues] = useState<Record<string, string | number | boolean>>(meta.defaults);
+
+  const isSaved = has(meta.name);
+
+  useEffect(() => {
+    if (!fullscreen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFullscreen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [fullscreen]);
 
   const flavor = flavorFrom(lang, style);
   const currentSource = sources[flavor];
@@ -97,21 +116,73 @@ export function ComponentPlayground({
     setValues((prev) => ({ ...prev, [key]: val }));
   };
 
+  const downloadBundle = () => {
+    const ext = lang === 'TS' ? 'tsx' : 'jsx';
+    const entries: Record<string, Uint8Array> = {
+      [`${meta.name}.${ext}`]: strToU8(currentSource),
+      'README.md': strToU8(
+        `# ${meta.name} (${flavor})\n\n${meta.description}\n\n## Install Dependencies\n${
+          meta.dependencies.length ? `npm install ${meta.dependencies.join(' ')}` : 'Zero external dependencies required.'
+        }\n\n## Registry Docs\n${SITE_URL}/docs/${meta.category}/${meta.slug}\n\nLicense: MIT (Open Source)\n`
+      ),
+    };
+    if (style === 'CSS' && cssSource) {
+      entries[`${meta.name}.css`] = strToU8(cssSource);
+    }
+    const archive = zipSync(entries);
+    const buffer = archive.buffer.slice(archive.byteOffset, archive.byteOffset + archive.byteLength) as ArrayBuffer;
+    const blob = new Blob([buffer], { type: 'application/zip' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${meta.name}-${flavor}.zip`;
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
   return (
     <article className="space-y-8">
       {/* Header */}
-      <header className="space-y-3 border-b border-white/10 pb-6">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#a19cb8]">
-          <Link href="/docs" className="hover:text-white">Docs</Link>
-          <span>/</span>
-          <span className="capitalize">{meta.category.replace('-', ' ')}</span>
-          <span>/</span>
-          <span className="text-white">{meta.name}</span>
+      <header className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-6">
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#a19cb8]">
+            <Link href="/components" className="hover:text-white">Components</Link>
+            <span>/</span>
+            <span className="capitalize">{meta.category.replace('-', ' ')}</span>
+            <span>/</span>
+            <span className="text-white">{meta.name}</span>
+            <span className="ml-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+              MIT · Free
+            </span>
+          </div>
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+            {meta.name}
+          </h1>
+          <p className="max-w-2xl text-base leading-relaxed text-[#a19cb8]">{meta.description}</p>
         </div>
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
-          {meta.name}
-        </h1>
-        <p className="max-w-2xl text-base leading-relaxed text-[#a19cb8]">{meta.description}</p>
+
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <button
+            type="button"
+            onClick={() => toggle(meta.name)}
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium transition ${
+              isSaved
+                ? 'border-amber-400/50 bg-amber-500/15 text-amber-200'
+                : 'border-white/12 bg-white/[0.04] text-[#d7d2ec] hover:border-white/24 hover:text-white'
+            }`}
+          >
+            <Star className={`h-3.5 w-3.5 ${isSaved ? 'fill-amber-300 text-amber-300' : ''}`} />
+            {isSaved ? 'Saved' : 'Save'}
+          </button>
+          <button
+            type="button"
+            onClick={downloadBundle}
+            className="pk-btn-primary !px-4 !py-2 !text-xs"
+          >
+            <Download className="h-3.5 w-3.5" />
+            Download .zip ({flavor})
+          </button>
+        </div>
       </header>
 
       {/* Segmented Tab Bar */}
@@ -222,6 +293,15 @@ export function ComponentPlayground({
                     </button>
                   ))}
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setFullscreen(true)}
+                  aria-label="Open fullscreen preview"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-white transition hover:border-[#8b5cf6] hover:bg-[#8b5cf6]/20"
+                >
+                  <Maximize2 className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Expand</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => setReplayKey((k) => k + 1)}
@@ -541,6 +621,49 @@ export function ComponentPlayground({
           <span />
         )}
       </nav>
+      {/* Fullscreen Stage Modal */}
+      {fullscreen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${meta.name} fullscreen preview`}
+          onClick={() => setFullscreen(false)}
+          className="fixed inset-0 z-50 flex flex-col bg-[#040008]/95 p-5 backdrop-blur-md"
+        >
+          <div className="mb-3 flex items-center justify-between" onClick={(e) => e.stopPropagation()}>
+            <div className="font-[family-name:var(--font-display)] text-base font-semibold text-white">
+              {meta.name} — Live Fullscreen Stage
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setReplayKey((k) => k + 1)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs text-white"
+              >
+                <RotateCcw className="h-3.5 w-3.5" /> Replay
+              </button>
+              <button
+                type="button"
+                aria-label="Close fullscreen preview"
+                onClick={() => setFullscreen(false)}
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className={`relative flex flex-1 items-center justify-center overflow-hidden rounded-3xl border border-white/14 ${stageBgClass} ${
+              isFill ? 'p-0' : 'p-10'
+            }`}
+          >
+            <div key={`fs-${replayKey}`} className={isFill ? 'h-full w-full' : 'flex w-full items-center justify-center'}>
+              <RegistryPreview name={meta.name} props={values} />
+            </div>
+          </div>
+        </div>
+      )}
     </article>
   );
 }

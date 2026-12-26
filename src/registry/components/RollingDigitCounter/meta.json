@@ -1,0 +1,38 @@
+{
+  "name": "RollingDigitCounter",
+  "slug": "rolling-digit-counter",
+  "category": "components",
+  "title": "Rolling Digit Counter",
+  "description": "Smooth vertical odometer number roller supporting decimals, prefixes, suffixes, and live animated target transitions.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "value": 1248.5,
+    "decimals": 1,
+    "prefix": "$",
+    "suffix": "k",
+    "accentColor": "#a78bfa",
+    "duration": 0.75,
+    "showControls": true
+  },
+  "controls": [
+    { "key": "value", "label": "Target Value", "type": "range", "min": 0, "max": 9999, "step": 1.5 },
+    { "key": "decimals", "label": "Decimals", "type": "range", "min": 0, "max": 3, "step": 1 },
+    { "key": "prefix", "label": "Prefix", "type": "text" },
+    { "key": "suffix", "label": "Suffix", "type": "text" },
+    { "key": "accentColor", "label": "Accent Color", "type": "color" },
+    { "key": "duration", "label": "Roll Duration", "type": "range", "min": 0.25, "max": 1.6, "step": 0.05, "unit": "s" }
+  ],
+  "props": [
+    { "name": "value", "type": "number", "defaultValue": "1248.5", "description": "Numeric value displayed across the rolling wheels." },
+    { "name": "decimals", "type": "number", "defaultValue": "1", "description": "Fixed decimal precision places." },
+    { "name": "prefix", "type": "string", "defaultValue": "\"$\"", "description": "Currency or unit prefix before the digits." },
+    { "name": "suffix", "type": "string", "defaultValue": "\"k\"", "description": "Trailing unit suffix." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#a78bfa\"", "description": "Color applied to prefix, decimal point, and increment action." },
+    { "name": "duration", "type": "number", "defaultValue": "0.75", "description": "Wheel ease duration in seconds." },
+    { "name": "showControls", "type": "boolean", "defaultValue": "true", "description": "Renders interactive increment/decrement/shuffle demo buttons." }
+  ],
+  "usageTemplate": "import { RollingDigitCounter } from '@/components/pixel-kit/RollingDigitCounter';\n\nexport function Example() {\n  return (\n    <RollingDigitCounter\n      value={{{value}}}\n      decimals={{{decimals}}}\n      prefix={{prefix}}\n      suffix={{suffix}}\n      accentColor={{accentColor}}\n      duration={{{duration}}}\n    />\n  );\n}",
+  "promptNotes": "Each decimal digit position renders a vertical 0–9 strip animated with cubic-bezier y-translation and tabular-nums alignment."
+}

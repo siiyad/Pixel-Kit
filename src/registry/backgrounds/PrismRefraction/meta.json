@@ -1,0 +1,37 @@
+{
+  "name": "PrismRefraction",
+  "slug": "prism-refraction",
+  "category": "backgrounds",
+  "title": "Prism Refraction",
+  "description": "Real-time OGL chromatic dispersion prism light field with mouse-steered refraction angle, spectral split, and soft filmic bloom.",
+  "dependencies": ["ogl"],
+  "stageHint": "fill",
+  "featured": true,
+  "defaults": {
+    "primaryColor": "#8b5cf6",
+    "secondaryColor": "#38bdf8",
+    "accentColor": "#f472b6",
+    "dispersion": 0.85,
+    "speed": 0.9,
+    "intensity": 1.1
+  },
+  "controls": [
+    { "key": "primaryColor", "label": "Mid Spectrum", "type": "color" },
+    { "key": "secondaryColor", "label": "Cool Band", "type": "color" },
+    { "key": "accentColor", "label": "Warm Band", "type": "color" },
+    { "key": "dispersion", "label": "Dispersion", "type": "range", "min": 0.2, "max": 1.8, "step": 0.05 },
+    { "key": "speed", "label": "Flow Speed", "type": "range", "min": 0.1, "max": 2.4, "step": 0.05 },
+    { "key": "intensity", "label": "Bloom Intensity", "type": "range", "min": 0.4, "max": 1.8, "step": 0.05 }
+  ],
+  "props": [
+    { "name": "primaryColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Center spectral band and ambient tint." },
+    { "name": "secondaryColor", "type": "string", "defaultValue": "\"#38bdf8\"", "description": "Short-wavelength cool refraction band color." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#f472b6\"", "description": "Long-wavelength warm refraction band color." },
+    { "name": "dispersion", "type": "number", "defaultValue": "0.85", "description": "Angular spread between the 5 refracted spectral bands." },
+    { "name": "speed", "type": "number", "defaultValue": "0.9", "description": "Ambient prism tilt and caustic drift speed." },
+    { "name": "intensity", "type": "number", "defaultValue": "1.1", "description": "Gain multiplier before soft filmic tone-mapping." },
+    { "name": "interactive", "type": "boolean", "defaultValue": "true", "description": "Steers beam incidence and prism tilt with the pointer." }
+  ],
+  "usageTemplate": "import { PrismRefraction } from '@/components/pixel-kit/PrismRefraction';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[420px] w-full overflow-hidden rounded-3xl\">\n      <PrismRefraction\n        primaryColor={{primaryColor}}\n        secondaryColor={{secondaryColor}}\n        accentColor={{accentColor}}\n        dispersion={{{dispersion}}}\n        speed={{{speed}}}\n        intensity={{{intensity}}}\n      />\n    </div>\n  );\n}",
+  "promptNotes": "Full-screen OGL Triangle + Program + Mesh rendering an analytical equilateral crystal SDF, chromatic edge fringe, collimated incoming beam, and 5-band dispersed output fan. Live uniform updates avoid WebGL context teardown when controls change."
+}

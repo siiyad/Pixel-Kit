@@ -1,0 +1,33 @@
+{
+  "name": "PixelDissolveTransition",
+  "slug": "pixel-dissolve-transition",
+  "category": "animations",
+  "title": "Pixel Dissolve Transition",
+  "description": "Stateful card swapper that dissolves cleanly between two rich inline-SVG states using randomized staggered pixel blocks.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "gridSize": 8,
+    "pixelColor": "#8b5cf6",
+    "secondaryColor": "#38bdf8",
+    "duration": 650,
+    "autoCycle": true
+  },
+  "controls": [
+    { "key": "gridSize", "label": "Matrix Size", "type": "range", "min": 4, "max": 12, "step": 1 },
+    { "key": "pixelColor", "label": "Block Color A", "type": "color" },
+    { "key": "secondaryColor", "label": "Block Color B", "type": "color" },
+    { "key": "duration", "label": "Transition", "type": "range", "min": 300, "max": 1400, "step": 50, "unit": "ms" },
+    { "key": "autoCycle", "label": "Auto Swap", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "gridSize", "type": "number", "defaultValue": "8", "description": "Rows and columns of dissolve matrix blocks." },
+    { "name": "pixelColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Primary pixel block color during transitions." },
+    { "name": "secondaryColor", "type": "string", "defaultValue": "\"#38bdf8\"", "description": "Alternating pixel block color during transitions." },
+    { "name": "duration", "type": "number", "defaultValue": "650", "description": "Total dissolve sweep duration in milliseconds." },
+    { "name": "autoCycle", "type": "boolean", "defaultValue": "true", "description": "Periodically cycles between State A and State B." }
+  ],
+  "usageTemplate": "import { PixelDissolveTransition } from '@/components/pixel-kit/PixelDissolveTransition';\n\nexport function Example() {\n  return (\n    <PixelDissolveTransition\n      gridSize={{{gridSize}}}\n      pixelColor={{pixelColor}}\n      secondaryColor={{secondaryColor}}\n      duration={{{duration}}}\n      autoCycle={{{autoCycle}}}\n    />\n  );\n}",
+  "promptNotes": "Deterministic permutation shuffles block reveal delays inside an absolute CSS grid overlay for smooth two-phase dissolve swaps without external image assets."
+}

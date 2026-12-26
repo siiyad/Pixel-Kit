@@ -1,0 +1,20 @@
+.pk-gradient-beam-wrap {
+  display: flex;
+  min-height: 120px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+.pk-gradient-beam-text {
+  display: inline-block;
+  font-size: clamp(2.1rem, 5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}

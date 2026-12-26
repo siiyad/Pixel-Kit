@@ -1,0 +1,62 @@
+{
+  "slug": "pulse-analytics",
+  "name": "Pulse Analytics",
+  "tagline": "Real-time observability dashboard with interactive charts and event filters",
+  "category": "Analytics",
+  "description": "High-contrast emerald-and-obsidian telemetry dashboard featuring timeframe switching, responsive SVG throughput graphs, KPI telemetry strips, and live region/status log filtering.",
+  "accent": "#10b981",
+  "theme": "dark",
+  "license": "MIT",
+  "stack": [
+    "Next.js 16",
+    "React 19",
+    "Tailwind v4",
+    "Lucide Icons"
+  ],
+  "componentsUsed": [],
+  "features": [
+    "Timeframe Switcher (24H/7D/30D)",
+    "Interactive SVG Area Chart",
+    "Filterable Event Stream",
+    "KPI Summary Cards"
+  ],
+  "gitRepo": "",
+  "sections": [
+    {
+      "id": "navbar",
+      "label": "Telemetry Header",
+      "file": "src/components/Header.tsx",
+      "summary": "Sticky observability navigation with stream indicator pill."
+    },
+    {
+      "id": "hero",
+      "label": "Dashboard Hero",
+      "file": "src/components/RangeHero.tsx",
+      "summary": "Title band paired with interactive 24H / 7D / 30D timeframe switcher."
+    },
+    {
+      "id": "kpis",
+      "label": "KPI Strip",
+      "file": "src/components/KpiGrid.tsx",
+      "summary": "Four-column responsive telemetry summary cards."
+    },
+    {
+      "id": "chart",
+      "label": "Throughput Chart",
+      "file": "src/components/ThroughputChart.tsx",
+      "summary": "Zero-dependency SVG area chart driven by active window data."
+    },
+    {
+      "id": "logs",
+      "label": "Event Stream",
+      "file": "src/components/EventTable.tsx",
+      "summary": "Interactive log stream table with status level and region filtering."
+    },
+    {
+      "id": "footer",
+      "label": "Telemetry Footer",
+      "file": "src/components/Footer.tsx",
+      "summary": "Compact footer with sample data disclaimer."
+    }
+  ]
+}

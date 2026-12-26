@@ -1,0 +1,144 @@
+{
+  "slug": "chronicle-docs",
+  "name": "Chronicle Developer Docs",
+  "tagline": "Versioned developer documentation portal with interactive API sandbox",
+  "category": "Developer Docs",
+  "description": "Deep-navy documentation starter featuring a sticky sidebar, version dropdown, multi-language SDK snippet switcher (TypeScript / cURL / Python), mock response tester, and release changelog.",
+  "accent": "#38bdf8",
+  "theme": "dark",
+  "license": "MIT",
+  "stack": [
+    "Next.js 16",
+    "React 19",
+    "Tailwind v4",
+    "Lucide Icons"
+  ],
+  "features": [
+    "Version Switcher (v2.4/v2.3/v1.9)",
+    "SDK Code Tabs (TS/cURL/Python)",
+    "Interactive Sample Runner",
+    "Release Changelog"
+  ],
+  "componentsUsed": [],
+  "gitPath": "websites/chronicle-docs",
+  "gitRepo": "",
+  "fileCount": 17,
+  "zipSizeBytes": 8099,
+  "downloadUrl": "https://pixel-kit.pages.dev/downloads/chronicle-docs.zip",
+  "cloneCommands": {
+    "degit": "npx degit siiyad/Pixel-Kit/websites/chronicle-docs chronicle-docs",
+    "gitSparseBash": "git clone --filter=blob:none --no-checkout https://github.com/siiyad/Pixel-Kit.git chronicle-docs && cd chronicle-docs && git sparse-checkout set --no-cone /websites/chronicle-docs && git checkout",
+    "gitSparsePowerShell": "git clone --filter=blob:none --no-checkout https://github.com/siiyad/Pixel-Kit.git chronicle-docs; Set-Location chronicle-docs; git sparse-checkout set --no-cone /websites/chronicle-docs; git checkout",
+    "curlZip": "curl -L https://pixel-kit.pages.dev/downloads/chronicle-docs.zip -o chronicle-docs.zip && unzip chronicle-docs.zip -d chronicle-docs",
+    "gitUrl": "https://github.com/siiyad/Pixel-Kit.git",
+    "gitBranchUrl": "https://github.com/siiyad/Pixel-Kit/tree/main/websites/chronicle-docs"
+  },
+  "sections": [
+    {
+      "id": "navbar",
+      "label": "Docs Header",
+      "file": "src/components/DocsHeader.tsx",
+      "summary": "Sticky documentation header with version switcher dropdown."
+    },
+    {
+      "id": "sidebar",
+      "label": "Sidebar Nav",
+      "file": "src/components/Sidebar.tsx",
+      "summary": "Grouped documentation rail for guides and CLI commands."
+    },
+    {
+      "id": "hero",
+      "label": "Endpoint Guide",
+      "file": "src/components/EndpointGuide.tsx",
+      "summary": "Structured endpoint introduction synced to active version."
+    },
+    {
+      "id": "sandbox",
+      "label": "API Sandbox",
+      "file": "src/components/ApiSandbox.tsx",
+      "summary": "Interactive SDK snippet switcher with mock JSON response tester."
+    },
+    {
+      "id": "changelog",
+      "label": "Release Timeline",
+      "file": "src/components/Changelog.tsx",
+      "summary": "Clean versioned changelog timeline with semantic tags."
+    },
+    {
+      "id": "footer",
+      "label": "Docs Footer",
+      "file": "src/components/Footer.tsx",
+      "summary": "Compact MIT open-source footer."
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 35
+    },
+    {
+      "path": "components.json",
+      "size": 191
+    },
+    {
+      "path": "next.config.ts",
+      "size": 158
+    },
+    {
+      "path": "package.json",
+      "size": 572
+    },
+    {
+      "path": "postcss.config.mjs",
+      "size": 70
+    },
+    {
+      "path": "README.md",
+      "size": 995
+    },
+    {
+      "path": "src/app/globals.css",
+      "size": 154
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "size": 824
+    },
+    {
+      "path": "src/app/page.tsx",
+      "size": 880
+    },
+    {
+      "path": "src/components/ApiSandbox.tsx",
+      "size": 2146
+    },
+    {
+      "path": "src/components/Changelog.tsx",
+      "size": 1258
+    },
+    {
+      "path": "src/components/DocsHeader.tsx",
+      "size": 1123
+    },
+    {
+      "path": "src/components/EndpointGuide.tsx",
+      "size": 492
+    },
+    {
+      "path": "src/components/Footer.tsx",
+      "size": 275
+    },
+    {
+      "path": "src/components/Sidebar.tsx",
+      "size": 544
+    },
+    {
+      "path": "tsconfig.json",
+      "size": 671
+    },
+    {
+      "path": "website.json",
+      "size": 1885
+    }
+  ]
+}

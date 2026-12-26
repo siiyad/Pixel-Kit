@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ScrambledRevealHeadline-TS-TW",
+  "type": "registry:component",
+  "title": "Scrambled Reveal Headline (TS-TW)",
+  "description": "Multi-pass glyph decoder reveal with directional sweep (left, center, random), custom charset, and accessible label.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/ScrambledRevealHeadline.tsx",
+      "content": "'use client';\n\nimport { useReducedMotion } from 'motion/react';\nimport { useEffect, useMemo, useRef } from 'react';\n\nexport interface ScrambledRevealHeadlineProps {\n  text?: string;\n  sweep?: 'left' | 'center' | 'random';\n  charset?: string;\n  speed?: number;\n  accentColor?: string;\n  loop?: boolean;\n  className?: string;\n}\n\nexport function ScrambledRevealHeadline({\n  text = 'DECODE THE SIGNAL',\n  sweep = 'left',\n  charset = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*',\n  speed = 1.0,\n  accentColor = '#38bdf8',\n  loop = true,\n  className = '',\n}: ScrambledRevealHeadlineProps) {\n  const glyphRefs = useRef<(HTMLSpanElement | null)[]>([]);\n  const prefersReduced = useReducedMotion();\n\n  const chars = useMemo(() => Array.from(text), [text]);\n  const pool = useMemo(() => (charset.length > 0 ? Array.from(charset) : ['#', '*', '0', '1']), [charset]);\n\n  const order = useMemo(() => {\n    const len = chars.length;\n    const indices = Array.from({ length: len }, (_, i) => i);\n    if (sweep === 'center') {\n      const mid = (len - 1) / 2;\n      return indices.sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid));\n    }\n    if (sweep === 'random') {\n      // Deterministic hash shuffle so SSR and client match cleanly\n      return indices.sort((a, b) => ((a * 37 + 13) % len) - ((b * 37 + 13) % len));\n    }\n    return indices;\n  }, [chars.length, sweep]);\n\n  useEffect(() => {\n    if (prefersReduced) {\n      chars.forEach((ch, idx) => {\n        const el = glyphRefs.current[idx];\n        if (el) {\n          el.textContent = ch === ' ' ? '\\u00A0' : ch;\n          el.style.color = '#ffffff';\n        }\n      });\n      return;\n    }\n\n    const rank = new Int32Array(chars.length);\n    order.forEach((charIdx, r) => {\n      rank[charIdx] = r;\n    });\n\n    let rafId = 0;\n    let start = performance.now();\n    let lastNoiseAt = 0;\n    const revealDuration = Math.max(600, (chars.length * 95) / Math.max(speed, 0.3));\n    const pauseDuration = 1600;\n\n    const tick = (now: number) => {\n      const elapsed = now - start;\n      const progress = Math.min(1, elapsed / revealDuration);\n      const settledCount = progress * chars.length;\n      const updateNoise = now - lastNoiseAt > Math.max(28, 52 / Math.max(speed, 0.3));\n      if (updateNoise) lastNoiseAt = now;\n\n      for (let i = 0; i < chars.length; i++) {\n        const el = glyphRefs.current[i];\n        if (!el) continue;\n        const ch = chars[i];\n        if (ch === ' ') {\n          el.textContent = '\\u00A0';\n          continue;\n        }\n        if (rank[i] < settledCount) {\n          el.textContent = ch;\n          el.style.color = '#ffffff';\n          el.style.opacity = '1';\n        } else if (updateNoise || elapsed < 60) {\n          const rnd = pool[Math.floor(Math.random() * pool.length)];\n          el.textContent = rnd;\n          el.style.color = accentColor;\n          el.style.opacity = '0.82';\n        }\n      }\n\n      if (progress < 1) {\n        rafId = window.requestAnimationFrame(tick);\n      } else if (loop && elapsed < revealDuration + pauseDuration) {\n        rafId = window.requestAnimationFrame(tick);\n      } else if (loop) {\n        start = now;\n        lastNoiseAt = 0;\n        rafId = window.requestAnimationFrame(tick);\n      }\n    };\n\n    rafId = window.requestAnimationFrame(tick);\n    return () => window.cancelAnimationFrame(rafId);\n  }, [chars, order, pool, speed, accentColor, loop, prefersReduced]);\n\n  return (\n    <div\n      className={`flex min-h-[120px] w-full items-center justify-center px-4 py-6 ${className}`}\n      aria-label={text}\n    >\n      <p\n        className=\"flex flex-wrap items-center justify-center text-center font-mono text-2xl font-bold tracking-[0.08em] text-white sm:text-4xl lg:text-5xl\"\n        aria-hidden=\"true\"\n      >\n        {chars.map((ch, idx) => (\n          <span\n            key={`${idx}-${ch}`}\n            ref={(el) => {\n              glyphRefs.current[idx] = el;\n            }}\n            className=\"inline-block min-w-[0.55em] text-center transition-colors duration-150\"\n          >\n            {ch === ' ' ? '\\u00A0' : ch}\n          </span>\n        ))}\n      </p>\n    </div>\n  );\n}\n\nexport default ScrambledRevealHeadline;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/ScrambledRevealHeadline.tsx"
+    }
+  ],
+  "meta": {
+    "category": "text-animations",
+    "slug": "scrambled-reveal-headline",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/text-animations/scrambled-reveal-headline"
+  }
+}

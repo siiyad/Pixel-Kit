@@ -1,0 +1,75 @@
+.pk-pixel-dissolve {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pk-pixel-dissolve-frame {
+  position: relative;
+  height: 240px;
+  width: 100%;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0b0718;
+}
+
+.pk-pixel-dissolve-pane {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+}
+
+.pk-pixel-dissolve-art {
+  width: 7rem;
+  height: 2.25rem;
+}
+
+.pk-pixel-dissolve-tag {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  color: #c4b5fd;
+}
+
+.pk-pixel-dissolve-title {
+  margin: 0.25rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pk-pixel-dissolve-sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  color: #a19cb8;
+}
+
+.pk-pixel-dissolve-grid {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+
+.pk-pixel-dissolve-btn {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+}

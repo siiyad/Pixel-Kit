@@ -1,0 +1,71 @@
+{
+  "slug": "velvet-grid",
+  "name": "Velvet Grid",
+  "tagline": "Monochrome DevTools SaaS landing template composed with Pixel-Kit shaders and modular X-Ray sections.",
+  "category": "DevTools",
+  "description": "Monochrome DevTools SaaS multi-section template combining VelvetAurora, SplitText, MagicBento, SpotlightCard, CopyCommandPill with responsive Bento features, interactive terminal showcase, and tiered pricing.",
+  "accent": "#38bdf8",
+  "theme": "dark",
+  "license": "MIT",
+  "stack": [
+    "Next.js 16",
+    "React 19",
+    "Tailwind v4",
+    "Motion",
+    "OGL WebGL"
+  ],
+  "componentsUsed": [
+    "VelvetAurora"
+  ],
+  "features": [
+    "WebGL VelvetAurora Hero",
+    "Logo Compatibility Strip",
+    "Interactive Pipeline Showcase",
+    "Tiered Pricing Toggle"
+  ],
+  "gitRepo": "",
+  "sections": [
+    {
+      "id": "navbar",
+      "label": "Navbar",
+      "file": "src/components/Navbar.tsx",
+      "summary": "Floating responsive navigation bar with clean brand glyph, section links, and primary action."
+    },
+    {
+      "id": "hero",
+      "label": "Hero",
+      "file": "src/components/Hero.tsx",
+      "summary": "Full-bleed VelvetAurora backdrop behind animated display headline and dual CTAs."
+    },
+    {
+      "id": "logos",
+      "label": "LogoStrip",
+      "file": "src/components/LogoStrip.tsx",
+      "summary": "Minimal geometric wordmark strip showcasing platform compatibility."
+    },
+    {
+      "id": "features",
+      "label": "BentoFeatures",
+      "file": "src/components/BentoFeatures.tsx",
+      "summary": "Asymmetric responsive bento feature grid with crisp inline SVG diagrams."
+    },
+    {
+      "id": "showcase",
+      "label": "InteractiveShowcase",
+      "file": "src/components/InteractiveShowcase.tsx",
+      "summary": "Interactive tab switcher with inline SVG pipeline diagram and code preview."
+    },
+    {
+      "id": "pricing",
+      "label": "Pricing",
+      "file": "src/components/Pricing.tsx",
+      "summary": "Three-column responsive pricing grid with billing cycle toggle."
+    },
+    {
+      "id": "footer",
+      "label": "Footer",
+      "file": "src/components/Footer.tsx",
+      "summary": "Compact responsive footer with contact identifier and registry attribution."
+    }
+  ]
+}

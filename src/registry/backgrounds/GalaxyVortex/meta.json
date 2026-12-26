@@ -1,0 +1,37 @@
+{
+  "name": "GalaxyVortex",
+  "slug": "galaxy-vortex",
+  "category": "backgrounds",
+  "title": "Galaxy Vortex",
+  "description": "OGL GPU spiral starfield vortex with logarithmic nebula arms, multi-depth parallax drift, and subtle cursor gravitational lensing.",
+  "dependencies": ["ogl"],
+  "stageHint": "fill",
+  "featured": true,
+  "defaults": {
+    "coreColor": "#f5f3ff",
+    "armColor": "#7c3aed",
+    "dustColor": "#38bdf8",
+    "speed": 0.9,
+    "starDensity": 1.1,
+    "lensStrength": 0.75
+  },
+  "controls": [
+    { "key": "coreColor", "label": "Galactic Core", "type": "color" },
+    { "key": "armColor", "label": "Spiral Arms", "type": "color" },
+    { "key": "dustColor", "label": "Nebula Dust", "type": "color" },
+    { "key": "speed", "label": "Spin Speed", "type": "range", "min": 0.1, "max": 2.4, "step": 0.05 },
+    { "key": "starDensity", "label": "Star Density", "type": "range", "min": 0.4, "max": 1.8, "step": 0.05 },
+    { "key": "lensStrength", "label": "Gravity Lens", "type": "range", "min": 0, "max": 1.5, "step": 0.05 }
+  ],
+  "props": [
+    { "name": "coreColor", "type": "string", "defaultValue": "\"#f5f3ff\"", "description": "Luminance tint of the central bulge and Einstein ring." },
+    { "name": "armColor", "type": "string", "defaultValue": "\"#7c3aed\"", "description": "Primary logarithmic spiral arm nebula color." },
+    { "name": "dustColor", "type": "string", "defaultValue": "\"#38bdf8\"", "description": "Outer scattering dust lane and distant star tint." },
+    { "name": "speed", "type": "number", "defaultValue": "0.9", "description": "Differential Keplerian orbital rotation speed." },
+    { "name": "starDensity", "type": "number", "defaultValue": "1.1", "description": "Population multiplier across the three parallax star layers." },
+    { "name": "lensStrength", "type": "number", "defaultValue": "0.75", "description": "Gravitational deflection strength around the cursor." },
+    { "name": "interactive", "type": "boolean", "defaultValue": "true", "description": "Moves parallax camera drift and lensing center with pointer." }
+  ],
+  "usageTemplate": "import { GalaxyVortex } from '@/components/pixel-kit/GalaxyVortex';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[420px] w-full overflow-hidden rounded-3xl\">\n      <GalaxyVortex\n        coreColor={{coreColor}}\n        armColor={{armColor}}\n        dustColor={{dustColor}}\n        speed={{{speed}}}\n        starDensity={{{starDensity}}}\n        lensStrength={{{lensStrength}}}\n      />\n    </div>\n  );\n}",
+  "promptNotes": "Logarithmic spiral nebula combined with 3 depth-layered procedural starfield grids and cursor gravitational lensing + subtle Einstein ring shimmer."
+}

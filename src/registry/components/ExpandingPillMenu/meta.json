@@ -1,0 +1,30 @@
+{
+  "name": "ExpandingPillMenu",
+  "slug": "expanding-pill-menu",
+  "category": "components",
+  "title": "Expanding Pill Menu",
+  "description": "Fluid morphing navigation pill that expands smoothly into a multi-link drawer panel with staggered entrances and Escape dismiss.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "label": "Explore",
+    "accentColor": "#8b5cf6",
+    "expandedWidth": 320,
+    "defaultOpen": false
+  },
+  "controls": [
+    { "key": "label", "label": "Trigger Label", "type": "text" },
+    { "key": "accentColor", "label": "Accent Color", "type": "color" },
+    { "key": "expandedWidth", "label": "Drawer Width", "type": "range", "min": 240, "max": 420, "step": 10, "unit": "px" },
+    { "key": "defaultOpen", "label": "Start Open", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "label", "type": "string", "defaultValue": "\"Explore\"", "description": "Label text on the collapsed pill trigger." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Indicator dot and open border accent." },
+    { "name": "expandedWidth", "type": "number", "defaultValue": "320", "description": "Width in pixels when expanded." },
+    { "name": "defaultOpen", "type": "boolean", "defaultValue": "false", "description": "Controls initial open state." }
+  ],
+  "usageTemplate": "import { ExpandingPillMenu } from '@/components/pixel-kit/ExpandingPillMenu';\n\nexport function Example() {\n  return (\n    <ExpandingPillMenu\n      label={{label}}\n      accentColor={{accentColor}}\n      expandedWidth={{{expandedWidth}}}\n      defaultOpen={{{defaultOpen}}}\n    />\n  );\n}",
+  "promptNotes": "Uses motion/react layout spring morphing paired with AnimatePresence height reveal, staggered list items, and Escape key closing."
+}

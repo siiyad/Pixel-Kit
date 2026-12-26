@@ -71,7 +71,7 @@ export default async function McpDocsPage() {
 
       <section className="space-y-3">
         <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">3. Variant naming &amp; machine-readable endpoints</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-3">
           <a href="/llms.txt" className="pk-glass-card flex items-center justify-between rounded-2xl p-4">
             <div>
               <div className="font-mono text-sm font-semibold text-white">/llms.txt</div>
@@ -82,7 +82,14 @@ export default async function McpDocsPage() {
           <a href="/r/registry.json" className="pk-glass-card flex items-center justify-between rounded-2xl p-4">
             <div>
               <div className="font-mono text-sm font-semibold text-white">/r/registry.json</div>
-              <div className="text-xs text-[#a19cb8]">Master shadcn registry manifest</div>
+              <div className="text-xs text-[#a19cb8]">Master component registry</div>
+            </div>
+            <ExternalLink className="h-4 w-4 text-[#a78bfa]" />
+          </a>
+          <a href="/websites/index.json" className="pk-glass-card flex items-center justify-between rounded-2xl p-4">
+            <div>
+              <div className="font-mono text-sm font-semibold text-white">/websites/index.json</div>
+              <div className="text-xs text-[#a19cb8]">Git-ready websites catalog</div>
             </div>
             <ExternalLink className="h-4 w-4 text-[#a78bfa]" />
           </a>

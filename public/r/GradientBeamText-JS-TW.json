@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "GradientBeamText-JS-TW",
+  "type": "registry:component",
+  "title": "Gradient Beam Text (JS-TW)",
+  "description": "Specular metallic and iridescent light sweep gliding smoothly across bold display typography with adjustable angle, width, and speed.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/GradientBeamText.jsx",
+      "content": "'use client';\n\nimport { useReducedMotion } from 'motion/react';\nimport { useEffect, useRef } from 'react';\n\nexport function GradientBeamText({\n  text = 'Optical Chrome Precision',\n  baseColor = '#645c82',\n  beamColor = '#ffffff',\n  accentColor = '#a78bfa',\n  angle = 112,\n  speed = 1.0,\n  beamWidth = 22,\n  className = '',\n}) {\n  const spanRef = useRef(null);\n  const prefersReduced = useReducedMotion();\n\n  useEffect(() => {\n    const el = spanRef.current;\n    if (!el || prefersReduced) return;\n\n    let rafId = 0;\n    const start = performance.now();\n\n    const step = (now) => {\n      const elapsed = (now - start) * 0.001 * speed;\n      const cycle = (elapsed * 0.36) % 1;\n      const pos = -40 + cycle * 180;\n      el.style.backgroundImage = `linear-gradient(${angle}deg, ${baseColor} 0%, ${baseColor} ${Math.max(0, pos - beamWidth)}%, ${accentColor} ${pos - beamWidth * 0.45}%, ${beamColor} ${pos}%, ${accentColor} ${pos + beamWidth * 0.45}%, ${baseColor} ${Math.min(100, pos + beamWidth)}%, ${baseColor} 100%)`;\n      rafId = window.requestAnimationFrame(step);\n    };\n\n    rafId = window.requestAnimationFrame(step);\n    return () => window.cancelAnimationFrame(rafId);\n  }, [baseColor, beamColor, accentColor, angle, speed, beamWidth, prefersReduced]);\n\n  return (\n    <div className={`flex min-h-[120px] w-full items-center justify-center px-4 py-6 ${className}`}>\n      <span\n        ref={spanRef}\n        className=\"inline-block bg-clip-text text-center font-[family-name:var(--font-display)] text-4xl font-extrabold leading-tight tracking-[-0.03em] text-transparent sm:text-6xl\"\n        style={{\n          backgroundImage: `linear-gradient(${angle}deg, ${baseColor} 0%, ${accentColor} 45%, ${beamColor} 50%, ${accentColor} 55%, ${baseColor} 100%)`,\n          WebkitBackgroundClip: 'text',\n        }}\n      >\n        {text}\n      </span>\n    </div>\n  );\n}\n\nexport default GradientBeamText;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/GradientBeamText.jsx"
+    }
+  ],
+  "meta": {
+    "category": "text-animations",
+    "slug": "gradient-beam-text",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/text-animations/gradient-beam-text"
+  }
+}

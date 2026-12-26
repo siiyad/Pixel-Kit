@@ -1,0 +1,36 @@
+{
+  "name": "FallingWordPhysics",
+  "slug": "falling-word-physics",
+  "category": "text-animations",
+  "title": "Falling Word Physics",
+  "description": "Click-to-shatter headline where words detach and fall, spin, and bounce inside the container using 2D gravity and elastic wall physics.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": true,
+  "defaults": {
+    "text": "Break gravity with kinetic typography",
+    "gravity": 1.0,
+    "bounciness": 0.68,
+    "accentColor": "#8b5cf6",
+    "trigger": "click",
+    "fontSize": 30
+  },
+  "controls": [
+    { "key": "text", "label": "Headline Text", "type": "text" },
+    { "key": "gravity", "label": "Gravity", "type": "range", "min": 0.2, "max": 2, "step": 0.1 },
+    { "key": "bounciness", "label": "Restitution", "type": "range", "min": 0.2, "max": 0.95, "step": 0.05 },
+    { "key": "accentColor", "label": "Accent Color", "type": "color" },
+    { "key": "trigger", "label": "Trigger Mode", "type": "select", "options": ["click", "hover", "auto"] },
+    { "key": "fontSize", "label": "Font Size", "type": "range", "min": 20, "max": 44, "step": 2, "unit": "px" }
+  ],
+  "props": [
+    { "name": "text", "type": "string", "defaultValue": "\"Break gravity with kinetic typography\"", "description": "Sentence split into physics-driven word chips." },
+    { "name": "gravity", "type": "number", "defaultValue": "1.0", "description": "Downward acceleration multiplier." },
+    { "name": "bounciness", "type": "number", "defaultValue": "0.68", "description": "Elastic bounce restitution on floor and wall impacts." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Border and highlight tint for alternating words." },
+    { "name": "trigger", "type": "\"click\" | \"hover\" | \"auto\"", "defaultValue": "\"click\"", "description": "Event that releases the words into gravity." },
+    { "name": "fontSize", "type": "number", "defaultValue": "30", "description": "Display font size in pixels." }
+  ],
+  "usageTemplate": "import { FallingWordPhysics } from '@/components/pixel-kit/FallingWordPhysics';\n\nexport function Example() {\n  return (\n    <FallingWordPhysics\n      text={{text}}\n      gravity={{{gravity}}}\n      bounciness={{{bounciness}}}\n      accentColor={{accentColor}}\n      trigger={{trigger}}\n      fontSize={{{fontSize}}}\n    />\n  );\n}",
+  "promptNotes": "Pure zero-dependency 2D rigid-body loop using DOM transforms on refs (zero per-frame React re-renders), elastic wall/floor restitution, repeat-click upward impulses, and a clean reset button."
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "HoldToConfirmButton-TS-CSS",
+  "type": "registry:component",
+  "title": "Hold To Confirm Button (TS-CSS)",
+  "description": "Tactile press-and-hold action button with smooth progress fill, scale-down tension, and spring morph into a confirmed state.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/HoldToConfirmButton.tsx",
+      "content": "'use client';\n\nimport { Check, Lock } from 'lucide-react';\nimport { motion } from 'motion/react';\nimport { useCallback, useEffect, useRef, useState } from 'react';\nimport './HoldToConfirmButton.css';\n\nexport interface HoldToConfirmButtonProps {\n  label?: string;\n  confirmedLabel?: string;\n  holdMs?: number;\n  accentColor?: string;\n  successColor?: string;\n  className?: string;\n}\n\nexport function HoldToConfirmButton({\n  label = 'Hold to Deploy',\n  confirmedLabel = 'Deployed',\n  holdMs = 1100,\n  accentColor = '#8b5cf6',\n  successColor = '#10b981',\n  className = '',\n}: HoldToConfirmButtonProps) {\n  const [holding, setHolding] = useState(false);\n  const [confirmed, setConfirmed] = useState(false);\n  const [progress, setProgress] = useState(0);\n  const rafRef = useRef(0);\n  const startRef = useRef(0);\n\n  const stopHold = useCallback(() => {\n    window.cancelAnimationFrame(rafRef.current);\n    setHolding(false);\n    setProgress(0);\n  }, []);\n\n  const beginHold = useCallback(() => {\n    if (confirmed) {\n      setConfirmed(false);\n      setProgress(0);\n      return;\n    }\n    setHolding(true);\n    startRef.current = performance.now();\n\n    const tick = (now: number) => {\n      const pct = Math.min(1, (now - startRef.current) / Math.max(300, holdMs));\n      setProgress(pct);\n      if (pct >= 1) {\n        setHolding(false);\n        setConfirmed(true);\n      } else {\n        rafRef.current = window.requestAnimationFrame(tick);\n      }\n    };\n    rafRef.current = window.requestAnimationFrame(tick);\n  }, [confirmed, holdMs]);\n\n  useEffect(() => () => window.cancelAnimationFrame(rafRef.current), []);\n\n  return (\n    <motion.button\n      type=\"button\"\n      onPointerDown={beginHold}\n      onPointerUp={() => {\n        if (!confirmed) stopHold();\n      }}\n      onPointerLeave={() => {\n        if (holding) stopHold();\n      }}\n      onKeyDown={(e) => {\n        if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) beginHold();\n      }}\n      onKeyUp={(e) => {\n        if ((e.key === ' ' || e.key === 'Enter') && !confirmed) stopHold();\n      }}\n      animate={{ scale: holding ? 0.95 : 1 }}\n      transition={{ type: 'spring', stiffness: 420, damping: 26 }}\n      style={{ borderColor: confirmed ? `${successColor}aa` : holding ? `${accentColor}aa` : 'rgba(255,255,255,0.16)' }}\n      className={`pk-hold-btn ${className}`}\n    >\n      <span\n        aria-hidden=\"true\"\n        className=\"pk-hold-progress\"\n        style={{\n          backgroundColor: confirmed ? successColor : accentColor,\n          transform: `scaleX(${confirmed ? 1 : progress})`,\n          opacity: confirmed ? 0.28 : 0.42,\n        }}\n      />\n      <span className=\"pk-hold-label\">\n        {confirmed ? (\n          <>\n            <Check size={16} style={{ color: successColor }} />\n            <span>{confirmedLabel}</span>\n          </>\n        ) : (\n          <>\n            <Lock size={16} style={{ color: accentColor }} />\n            <span>{holding ? `${Math.round(progress * 100)}%` : label}</span>\n          </>\n        )}\n      </span>\n    </motion.button>\n  );\n}\n\nexport default HoldToConfirmButton;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/HoldToConfirmButton.tsx"
+    },
+    {
+      "path": "components/pixel-kit/HoldToConfirmButton.css",
+      "content": ".pk-hold-btn {\n  position: relative;\n  display: inline-flex;\n  min-width: 210px;\n  align-items: center;\n  justify-content: center;\n  overflow: hidden;\n  border-radius: 9999px;\n  border: 1px solid rgba(255, 255, 255, 0.16);\n  background: #0e091e;\n  padding: 0.875rem 1.75rem;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: #ffffff;\n  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);\n  cursor: pointer;\n  user-select: none;\n}\n\n.pk-hold-progress {\n  pointer-events: none;\n  position: absolute;\n  inset: 0;\n  transform-origin: left center;\n  transition: opacity 200ms ease;\n}\n\n.pk-hold-label {\n  position: relative;\n  z-index: 2;\n  display: inline-flex;\n  align-items: center;\n  gap: 0.5rem;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/HoldToConfirmButton.css"
+    }
+  ],
+  "meta": {
+    "category": "micro",
+    "slug": "hold-to-confirm-button",
+    "flavor": "TS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/micro/hold-to-confirm-button"
+  }
+}

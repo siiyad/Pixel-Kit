@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "StickerPeelCard-JS-CSS",
+  "type": "registry:component",
+  "title": "Sticker Peel Card (JS-CSS)",
+  "description": "Interactive peel-back sticker card where hovering or clicking curls the top-right corner with dynamic clip-path, sheen, and shadow physics.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/StickerPeelCard.jsx",
+      "content": "'use client';\n\nimport { useReducedMotion } from 'motion/react';\nimport { useState } from 'react';\nimport './StickerPeelCard.css';\n\nexport function StickerPeelCard({\n  title = 'LIMITED EDITION',\n  subtitle = 'Hover or click to peel surface back',\n  accentColor = '#8b5cf6',\n  peelAmount = 104,\n  sheenIntensity = 0.55,\n  className = '',\n}) {\n  const [peeled, setPeeled] = useState(false);\n  const [hovered, setHovered] = useState(false);\n  const prefersReduced = useReducedMotion();\n\n  const curlPx = peeled ? peelAmount : hovered ? Math.round(peelAmount * 0.82) : 28;\n  const clipPoly = `polygon(0 0, calc(100% - ${curlPx}px) 0, 100% ${curlPx}px, 100% 100%, 0 100%)`;\n  const transition = prefersReduced\n    ? 'none'\n    : 'clip-path 420ms cubic-bezier(0.22, 1, 0.36, 1), width 420ms cubic-bezier(0.22, 1, 0.36, 1), height 420ms cubic-bezier(0.22, 1, 0.36, 1)';\n\n  return (\n    <div\n      className={`pk-sticker-peel ${className}`}\n      onPointerEnter={() => setHovered(true)}\n      onPointerLeave={() => setHovered(false)}\n      onClick={() => setPeeled((p) => !p)}\n      role=\"button\"\n      tabIndex={0}\n      onKeyDown={(e) => {\n        if (e.key === 'Enter' || e.key === ' ') {\n          e.preventDefault();\n          setPeeled((p) => !p);\n        }\n      }}\n      aria-label={`${title}. ${subtitle}`}\n    >\n      <div className=\"pk-sticker-back\">\n        <span className=\"pk-sticker-back-tag\">Adhesive Back</span>\n        <div className=\"pk-sticker-back-status\">\n          <span className=\"pk-sticker-dot\" style={{ backgroundColor: accentColor }} />\n          <span>{peeled ? 'Locked open — click to reseal' : 'Underneath surface revealed'}</span>\n        </div>\n      </div>\n\n      <div style={{ clipPath: clipPoly, transition }} className=\"pk-sticker-face\">\n        <div\n          className=\"pk-sticker-sheen\"\n          style={{\n            background: `linear-gradient(125deg, ${accentColor}38 0%, transparent 45%, rgba(255,255,255,${sheenIntensity * 0.28}) 100%)`,\n          }}\n          aria-hidden=\"true\"\n        />\n        <span\n          className=\"pk-sticker-badge\"\n          style={{ backgroundColor: `${accentColor}44`, borderColor: `${accentColor}88` }}\n        >\n          {peeled ? 'PEELED' : 'PEEL'}\n        </span>\n        <div>\n          <h3 className=\"pk-sticker-title\">{title}</h3>\n          <p className=\"pk-sticker-sub\">{subtitle}</p>\n        </div>\n      </div>\n\n      <div style={{ width: `${curlPx}px`, height: `${curlPx}px`, transition }} className=\"pk-sticker-flap-wrap\" aria-hidden=\"true\">\n        <div\n          className=\"pk-sticker-flap\"\n          style={{\n            opacity: Math.min(1, sheenIntensity + 0.2),\n            background: `linear-gradient(225deg, rgba(255,255,255,0.92) 0%, ${accentColor} 56%, #1e133a 100%)`,\n          }}\n        />\n      </div>\n    </div>\n  );\n}\n\nexport default StickerPeelCard;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/StickerPeelCard.jsx"
+    },
+    {
+      "path": "components/pixel-kit/StickerPeelCard.css",
+      "content": ".pk-sticker-peel {\n  position: relative;\n  height: 220px;\n  width: 100%;\n  max-width: 360px;\n  cursor: pointer;\n  user-select: none;\n}\n\n.pk-sticker-back {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  border-radius: 1.5rem;\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  background: #080412;\n  padding: 1.5rem;\n}\n\n.pk-sticker-back-tag {\n  text-align: right;\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n  font-size: 11px;\n  text-transform: uppercase;\n  letter-spacing: 0.12em;\n  color: #7c7696;\n}\n\n.pk-sticker-back-status {\n  display: flex;\n  align-items: center;\n  gap: 0.5rem;\n  font-size: 0.75rem;\n  color: #a19cb8;\n}\n\n.pk-sticker-dot {\n  width: 0.5rem;\n  height: 0.5rem;\n  border-radius: 9999px;\n}\n\n.pk-sticker-face {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  border-radius: 1.5rem;\n  border: 1px solid rgba(255, 255, 255, 0.2);\n  background: linear-gradient(135deg, #1b1236, #100a21 55%, #0a0616);\n  padding: 1.75rem;\n  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);\n}\n\n.pk-sticker-sheen {\n  pointer-events: none;\n  position: absolute;\n  inset: 0;\n  border-radius: 1.5rem;\n}\n\n.pk-sticker-badge {\n  position: relative;\n  z-index: 2;\n  align-self: flex-start;\n  border-radius: 9999px;\n  border: 1px solid;\n  padding: 0.2rem 0.75rem;\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n  font-size: 11px;\n  font-weight: 600;\n  color: #ffffff;\n}\n\n.pk-sticker-title {\n  position: relative;\n  z-index: 2;\n  margin: 0;\n  font-size: 1.5rem;\n  font-weight: 800;\n  letter-spacing: -0.02em;\n  color: #ffffff;\n}\n\n.pk-sticker-sub {\n  position: relative;\n  z-index: 2;\n  margin: 0.35rem 0 0;\n  font-size: 0.75rem;\n  color: #c4b5fd;\n}\n\n.pk-sticker-flap-wrap {\n  pointer-events: none;\n  position: absolute;\n  top: 0;\n  right: 0;\n  overflow: hidden;\n}\n\n.pk-sticker-flap {\n  width: 100%;\n  height: 100%;\n  border-bottom-left-radius: 0.75rem;\n  clip-path: polygon(0 0, 100% 100%, 0 100%);\n  box-shadow: -10px 12px 28px rgba(0, 0, 0, 0.65);\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/StickerPeelCard.css"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "sticker-peel-card",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/sticker-peel-card"
+  }
+}

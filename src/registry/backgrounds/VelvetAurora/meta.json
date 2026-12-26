@@ -1,0 +1,117 @@
+{
+  "name": "VelvetAurora",
+  "slug": "velvet-aurora",
+  "category": "backgrounds",
+  "title": "Velvet Aurora",
+  "description": "OGL WebGL2 domain-warped silk aurora ribbons with specular iridescence, micro film-grain, and mouse-reactive currents",
+  "dependencies": [
+    "ogl"
+  ],
+  "stageHint": "fill",
+  "defaults": {
+    "colorA": "#4c1d95",
+    "colorB": "#7c3aed",
+    "colorC": "#38bdf8",
+    "speed": 1,
+    "scale": 1.35,
+    "noiseIntensity": 0.18,
+    "interactive": true
+  },
+  "controls": [
+    {
+      "key": "colorA",
+      "label": "Deep Fold Color",
+      "type": "color"
+    },
+    {
+      "key": "colorB",
+      "label": "Aurora Ribbon",
+      "type": "color"
+    },
+    {
+      "key": "colorC",
+      "label": "Specular Highlight",
+      "type": "color"
+    },
+    {
+      "key": "speed",
+      "label": "Flow Speed",
+      "type": "range",
+      "min": 0.2,
+      "max": 2.8,
+      "step": 0.1
+    },
+    {
+      "key": "scale",
+      "label": "Wave Scale",
+      "type": "range",
+      "min": 0.6,
+      "max": 2.6,
+      "step": 0.05
+    },
+    {
+      "key": "noiseIntensity",
+      "label": "Film Grain",
+      "type": "range",
+      "min": 0,
+      "max": 0.6,
+      "step": 0.02
+    },
+    {
+      "key": "interactive",
+      "label": "Mouse Currents",
+      "type": "boolean"
+    }
+  ],
+  "props": [
+    {
+      "name": "colorA",
+      "type": "string",
+      "defaultValue": "\"#4c1d95\"",
+      "description": "Base silk ribbon color."
+    },
+    {
+      "name": "colorB",
+      "type": "string",
+      "defaultValue": "\"#7c3aed\"",
+      "description": "Secondary polar aurora band color."
+    },
+    {
+      "name": "colorC",
+      "type": "string",
+      "defaultValue": "\"#38bdf8\"",
+      "description": "Specular crest and pointer halo accent."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "defaultValue": "1.0",
+      "description": "Shader drift velocity multiplier."
+    },
+    {
+      "name": "scale",
+      "type": "number",
+      "defaultValue": "1.35",
+      "description": "Spatial frequency of the domain warp field."
+    },
+    {
+      "name": "noiseIntensity",
+      "type": "number",
+      "defaultValue": "0.18",
+      "description": "Fine anti-banding film grain amount."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Smoothly bends shader flow around pointer movement."
+    }
+  ],
+  "usageTemplate": "import { VelvetAurora } from '@/components/pixel-kit/VelvetAurora';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[420px] w-full overflow-hidden rounded-3xl\">\n      <VelvetAurora\n        colorA={{colorA}}\n        colorB={{colorB}}\n        colorC={{colorC}}\n        speed={{{speed}}}\n        scale={{{scale}}}\n        noiseIntensity={{{noiseIntensity}}}\n        interactive={{{interactive}}}\n      />\n    </div>\n  );\n}",
+  "promptNotes": "Uses real OGL WebGL2 Triangle + Program + Mesh with domain-warped FBM GLSL fragment shader, DPR scaling capped at 2, ResizeObserver, smoothed uMouse uniform, prefers-reduced-motion respect, and full GPU resource + context disposal on unmount.",
+  "source": {
+    "mode": "create",
+    "generator": "local-procedural",
+    "createdAt": "2026-12-23T09:58:59.249Z"
+  }
+}

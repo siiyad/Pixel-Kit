@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ScrollVelocityTicker-JS-TW",
+  "type": "registry:component",
+  "title": "Scroll Velocity Ticker (JS-TW)",
+  "description": "Dual opposing typography marquee rows driven dynamically by scroll velocity with smooth spring decay and directional skew.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/ScrollVelocityTicker.jsx",
+      "content": "'use client';\n\nimport {\n  useAnimationFrame,\n  useMotionValue,\n  useReducedMotion,\n  useScroll,\n  useSpring,\n  useVelocity,\n} from 'motion/react';\nimport { useRef } from 'react';\n\nexport function ScrollVelocityTicker({\n  topText = 'MOTION SYSTEMS  •  PIXEL-KIT  •  ',\n  bottomText = 'WEBGL SHADERS  •  REACT PHYSICS  •  ',\n  baseVelocity = 5.5,\n  velocityFactor = 4.5,\n  accentColor = '#a78bfa',\n  skewAmount = 4,\n  className = '',\n}) {\n  const prefersReduced = useReducedMotion();\n  const { scrollY } = useScroll();\n  const scrollVelocity = useVelocity(scrollY);\n  const smoothVelocity = useSpring(scrollVelocity, { damping: 45, stiffness: 360 });\n  const topTrackRef = useRef(null);\n  const bottomTrackRef = useRef(null);\n  const topOffset = useMotionValue(0);\n  const bottomOffset = useMotionValue(0);\n  const directionRef = useRef(1);\n\n  useAnimationFrame((_, delta) => {\n    if (prefersReduced) return;\n    const dt = Math.min(delta * 0.001, 0.05);\n    const v = smoothVelocity.get();\n    if (v < -40) directionRef.current = -1;\n    else if (v > 40) directionRef.current = 1;\n\n    const boost = (Math.abs(v) / 600) * velocityFactor;\n    const move = (baseVelocity + boost) * dt * directionRef.current;\n\n    let nextTop = (topOffset.get() - move) % 50;\n    if (nextTop > 0) nextTop -= 50;\n    if (nextTop <= -50) nextTop += 50;\n\n    let nextBottom = (bottomOffset.get() + move) % 50;\n    if (nextBottom > 0) nextBottom -= 50;\n    if (nextBottom <= -50) nextBottom += 50;\n\n    topOffset.set(nextTop);\n    bottomOffset.set(nextBottom);\n\n    const skew = Math.max(-skewAmount * 2.5, Math.min(skewAmount * 2.5, (v / 500) * skewAmount));\n    if (topTrackRef.current) {\n      topTrackRef.current.style.transform = `translate3d(${nextTop.toFixed(3)}%, 0, 0) skewX(${(-skew).toFixed(2)}deg)`;\n    }\n    if (bottomTrackRef.current) {\n      bottomTrackRef.current.style.transform = `translate3d(${nextBottom.toFixed(3)}%, 0, 0) skewX(${skew.toFixed(2)}deg)`;\n    }\n  });\n\n  const repeatedTop = topText.repeat(6);\n  const repeatedBottom = bottomText.repeat(6);\n\n  return (\n    <div\n      className={`relative flex w-full flex-col justify-center gap-3 overflow-hidden py-6 select-none ${className}`}\n      aria-label={`${topText} ${bottomText}`}\n    >\n      <div className=\"pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#090612] to-transparent\" />\n      <div className=\"pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#090612] to-transparent\" />\n\n      <div className=\"overflow-hidden whitespace-nowrap\" aria-hidden=\"true\">\n        <div\n          ref={topTrackRef}\n          className=\"inline-flex whitespace-nowrap font-[family-name:var(--font-display)] text-4xl font-extrabold uppercase tracking-[-0.03em] text-white will-change-transform sm:text-6xl\"\n        >\n          <span>{repeatedTop}</span>\n          <span>{repeatedTop}</span>\n        </div>\n      </div>\n\n      <div className=\"overflow-hidden whitespace-nowrap\" aria-hidden=\"true\">\n        <div\n          ref={bottomTrackRef}\n          className=\"inline-flex whitespace-nowrap font-[family-name:var(--font-display)] text-4xl font-extrabold uppercase tracking-[-0.03em] will-change-transform sm:text-6xl\"\n          style={{\n            color: 'transparent',\n            WebkitTextStroke: `1.5px ${accentColor}`,\n          }}\n        >\n          <span>{repeatedBottom}</span>\n          <span>{repeatedBottom}</span>\n        </div>\n      </div>\n    </div>\n  );\n}\n\nexport default ScrollVelocityTicker;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/ScrollVelocityTicker.jsx"
+    }
+  ],
+  "meta": {
+    "category": "text-animations",
+    "slug": "scroll-velocity-ticker",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/text-animations/scroll-velocity-ticker"
+  }
+}

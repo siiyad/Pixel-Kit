@@ -1,0 +1,162 @@
+name: Pixel-Kit Automated Content Bots
+
+on:
+  schedule:
+    # Weekly discovery run every Monday at 09:00 UTC
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+    inputs:
+      bot:
+        description: 'Which automation pipeline to run'
+        required: true
+        type: choice
+        default: component-discover
+        options:
+          - component-discover
+          - component-create
+          - component-mit
+          - site-create
+          - site-mit-import
+      category:
+        description: 'Component category (for component-create / component-mit)'
+        required: false
+        type: choice
+        default: Backgrounds
+        options:
+          - Backgrounds
+          - Text
+          - Animations
+          - Components
+          - Micro
+      concept_or_style:
+        description: 'Component concept OR website aesthetic style'
+        required: false
+        type: string
+        default: ''
+      slug_or_name:
+        description: 'Optional PascalCase component name or kebab-case template slug'
+        required: false
+        type: string
+        default: ''
+      reference_url:
+        description: 'Optional public inspiration URL (site-create only)'
+        required: false
+        type: string
+        default: ''
+      github_repo:
+        description: 'GitHub repo owner/repo (for MIT modes)'
+        required: false
+        type: string
+        default: ''
+      github_path:
+        description: 'File path inside repo (for component-mit)'
+        required: false
+        type: string
+        default: ''
+      limit:
+        description: 'Discovery count limit (for component-discover)'
+        required: false
+        type: string
+        default: '2'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pixel-bots-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: gemini-2.5-flash
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPO: ${{ github.repository }}
+      BOT_MODE: ${{ inputs.bot || 'component-discover' }}
+      BOT_CATEGORY: ${{ inputs.category || 'Backgrounds' }}
+      BOT_CONCEPT_OR_STYLE: ${{ inputs.concept_or_style || '' }}
+      BOT_SLUG_OR_NAME: ${{ inputs.slug_or_name || '' }}
+      BOT_REF_URL: ${{ inputs.reference_url || '' }}
+      BOT_GH_REPO: ${{ inputs.github_repo || '' }}
+      BOT_GH_PATH: ${{ inputs.github_path || '' }}
+      BOT_LIMIT: ${{ inputs.limit || '2' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Configure git author
+        run: |
+          git config user.name "pixel-kit-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Run selected Pixel-Kit bot
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${GEMINI_API_KEY}" ]; then
+            echo "::error::GEMINI_API_KEY secret is required in GitHub repository secrets."
+            exit 1
+          fi
+
+          case "${BOT_MODE}" in
+            component-discover)
+              npm run bot:component -- --mode discover --limit "${BOT_LIMIT}"
+              ;;
+            component-create)
+              ARGS=(--mode create --category "${BOT_CATEGORY}" --concept "${BOT_CONCEPT_OR_STYLE}")
+              if [ -n "${BOT_SLUG_OR_NAME}" ]; then ARGS+=(--name "${BOT_SLUG_OR_NAME}"); fi
+              npm run bot:component -- "${ARGS[@]}"
+              ;;
+            component-mit)
+              ARGS=(--mode mit --repo "${BOT_GH_REPO}" --category "${BOT_CATEGORY}")
+              if [ -n "${BOT_GH_PATH}" ]; then ARGS+=(--path "${BOT_GH_PATH}"); fi
+              if [ -n "${BOT_CONCEPT_OR_STYLE}" ]; then ARGS+=(--concept "${BOT_CONCEPT_OR_STYLE}"); fi
+              if [ -n "${BOT_SLUG_OR_NAME}" ]; then ARGS+=(--name "${BOT_SLUG_OR_NAME}"); fi
+              npm run bot:component -- "${ARGS[@]}"
+              ;;
+            site-create)
+              ARGS=(--name "${BOT_SLUG_OR_NAME:-pulse-site}" --style "${BOT_CONCEPT_OR_STYLE:-Monochrome DevTools SaaS}")
+              if [ -n "${BOT_REF_URL}" ]; then ARGS+=(--ref "${BOT_REF_URL}"); fi
+              npm run bot:site -- "${ARGS[@]}"
+              ;;
+            site-mit-import)
+              ARGS=(--mode mit-import --repo "${BOT_GH_REPO}")
+              if [ -n "${BOT_SLUG_OR_NAME}" ]; then ARGS+=(--name "${BOT_SLUG_OR_NAME}"); fi
+              if [ -n "${BOT_CONCEPT_OR_STYLE}" ]; then ARGS+=(--style "${BOT_CONCEPT_OR_STYLE}"); fi
+              npm run bot:site -- "${ARGS[@]}"
+              ;;
+            *)
+              echo "::error::Unknown bot mode: ${BOT_MODE}"
+              exit 1
+              ;;
+          esac
+
+      - name: Upload Playwright screenshots and draft manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pixel-bot-previews-${{ github.run_id }}
+          path: |
+            public/bot-previews/
+            public/bot-drafts.json
+          if-no-files-found: ignore
+          retention-days: 14

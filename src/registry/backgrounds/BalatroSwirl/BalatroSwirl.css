@@ -1,0 +1,13 @@
+.pk-balatro-swirl {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #060010;
+}
+
+.pk-balatro-swirl canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

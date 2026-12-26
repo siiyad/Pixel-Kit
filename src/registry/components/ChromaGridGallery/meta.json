@@ -1,0 +1,30 @@
+{
+  "name": "ChromaGridGallery",
+  "slug": "chroma-grid-gallery",
+  "category": "components",
+  "title": "Chroma Grid Gallery",
+  "description": "Multi-card showcase grid with a soft circular cursor spotlight mask revealing vibrant full color over a desaturated monochrome grid.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": true,
+  "defaults": {
+    "spotlightRadius": 210,
+    "columns": 3,
+    "borderGlow": "#a78bfa",
+    "dimOpacity": 0.45
+  },
+  "controls": [
+    { "key": "spotlightRadius", "label": "Lens Radius", "type": "range", "min": 100, "max": 360, "step": 10, "unit": "px" },
+    { "key": "columns", "label": "Columns", "type": "range", "min": 2, "max": 3, "step": 1 },
+    { "key": "borderGlow", "label": "Edge Highlight", "type": "color" },
+    { "key": "dimOpacity", "label": "Base Opacity", "type": "range", "min": 0.2, "max": 0.9, "step": 0.05 }
+  ],
+  "props": [
+    { "name": "spotlightRadius", "type": "number", "defaultValue": "210", "description": "Radius of the circular chromatic reveal mask in pixels." },
+    { "name": "columns", "type": "number", "defaultValue": "3", "description": "Number of grid columns on desktop." },
+    { "name": "borderGlow", "type": "string", "defaultValue": "\"#a78bfa\"", "description": "Border tint applied to illuminated cards." },
+    { "name": "dimOpacity", "type": "number", "defaultValue": "0.45", "description": "Resting opacity of the monochrome background grid." }
+  ],
+  "usageTemplate": "import { ChromaGridGallery } from '@/components/pixel-kit/ChromaGridGallery';\n\nexport function Example() {\n  return (\n    <ChromaGridGallery\n      spotlightRadius={{{spotlightRadius}}}\n      columns={{{columns}}}\n      borderGlow={{borderGlow}}\n      dimOpacity={{{dimOpacity}}}\n    />\n  );\n}",
+  "promptNotes": "Uses dual stacked grids where the top vibrant layer is clipped by a spring-damped radial-gradient CSS mask-image synchronized to cursor coordinates."
+}

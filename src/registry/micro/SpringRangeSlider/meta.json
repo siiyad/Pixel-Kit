@@ -1,0 +1,37 @@
+{
+  "name": "SpringRangeSlider",
+  "slug": "spring-range-slider",
+  "category": "micro",
+  "title": "Spring Range Slider",
+  "description": "Tactile elastic range slider that rubber-bands past its track edges when over-dragged and snaps back with damped spring physics.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "label": "Shader Intensity",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "accentColor": "#8b5cf6",
+    "elasticity": 1.2
+  },
+  "controls": [
+    { "key": "label", "label": "Label", "type": "text" },
+    { "key": "min", "label": "Min", "type": "range", "min": 0, "max": 50, "step": 5 },
+    { "key": "max", "label": "Max", "type": "range", "min": 50, "max": 200, "step": 10 },
+    { "key": "step", "label": "Step", "type": "range", "min": 1, "max": 10, "step": 1 },
+    { "key": "accentColor", "label": "Accent Color", "type": "color" },
+    { "key": "elasticity", "label": "Elasticity", "type": "range", "min": 0.4, "max": 2, "step": 0.1 }
+  ],
+  "props": [
+    { "name": "label", "type": "string", "defaultValue": "\"Shader Intensity\"", "description": "Accessible label displayed above the slider." },
+    { "name": "min", "type": "number", "defaultValue": "0", "description": "Minimum slider value." },
+    { "name": "max", "type": "number", "defaultValue": "100", "description": "Maximum slider value." },
+    { "name": "step", "type": "number", "defaultValue": "1", "description": "Increment size for pointer and keyboard adjustments." },
+    { "name": "defaultValue", "type": "number", "defaultValue": "62", "description": "Initial slider value." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Progress fill, glow, and thumb ring color." },
+    { "name": "elasticity", "type": "number", "defaultValue": "1.2", "description": "Multiplier controlling track rubber-band stretch past edges." }
+  ],
+  "usageTemplate": "import { SpringRangeSlider } from '@/components/pixel-kit/SpringRangeSlider';\n\nexport function Example() {\n  return (\n    <SpringRangeSlider\n      label={{label}}\n      min={{{min}}}\n      max={{{max}}}\n      step={{{step}}}\n      accentColor={{accentColor}}\n      elasticity={{{elasticity}}}\n    />\n  );\n}",
+  "promptNotes": "Uses pointer capture to measure unconstrained ratios past 0 and 1, applying tanh-damped scaleX and x spring motion anchored at the opposite track edge."
+}

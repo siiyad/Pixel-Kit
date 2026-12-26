@@ -1,0 +1,75 @@
+.pk-electric-wrap {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  max-width: 380px;
+  padding: 4px;
+}
+
+.pk-electric-defs {
+  pointer-events: none;
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.pk-electric-ring {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.pk-electric-body {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(11, 7, 24, 0.92);
+  padding: 1.75rem;
+  text-align: left;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+}
+
+.pk-electric-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pk-electric-icon {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.pk-electric-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pk-electric-desc {
+  margin: 0.375rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #a19cb8;
+}
+
+.pk-electric-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 0.75rem;
+  font-size: 0.75rem;
+  color: #a19cb8;
+}

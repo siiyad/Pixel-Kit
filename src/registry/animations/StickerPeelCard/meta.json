@@ -1,0 +1,33 @@
+{
+  "name": "StickerPeelCard",
+  "slug": "sticker-peel-card",
+  "category": "animations",
+  "title": "Sticker Peel Card",
+  "description": "Interactive peel-back sticker card where hovering or clicking curls the top-right corner with dynamic clip-path, sheen, and shadow physics.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "title": "LIMITED EDITION",
+    "subtitle": "Hover or click to peel surface back",
+    "accentColor": "#8b5cf6",
+    "peelAmount": 88,
+    "sheenIntensity": 0.45
+  },
+  "controls": [
+    { "key": "title", "label": "Card Title", "type": "text" },
+    { "key": "subtitle", "label": "Subtitle", "type": "text" },
+    { "key": "accentColor", "label": "Foil Color", "type": "color" },
+    { "key": "peelAmount", "label": "Peel Depth", "type": "range", "min": 40, "max": 140, "step": 4, "unit": "px" },
+    { "key": "sheenIntensity", "label": "Foil Sheen", "type": "range", "min": 0.15, "max": 1, "step": 0.05 }
+  ],
+  "props": [
+    { "name": "title", "type": "string", "defaultValue": "\"LIMITED EDITION\"", "description": "Primary sticker headline." },
+    { "name": "subtitle", "type": "string", "defaultValue": "\"Hover or click to peel surface back\"", "description": "Helper label shown below the headline." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Metallic foil accent on the curled flap underside." },
+    { "name": "peelAmount", "type": "number", "defaultValue": "88", "description": "Corner peel depth in pixels on hover or lock." },
+    { "name": "sheenIntensity", "type": "number", "defaultValue": "0.45", "description": "Gloss highlight and curled flap opacity." }
+  ],
+  "usageTemplate": "import { StickerPeelCard } from '@/components/pixel-kit/StickerPeelCard';\n\nexport function Example() {\n  return (\n    <StickerPeelCard\n      title={{title}}\n      subtitle={{subtitle}}\n      accentColor={{accentColor}}\n      peelAmount={{{peelAmount}}}\n      sheenIntensity={{{sheenIntensity}}}\n    />\n  );\n}",
+  "promptNotes": "Pairs motion/react spring-smoothed clip-path polygon cutting with a synchronized metallic underside triangle flap and click-to-lock interaction."
+}

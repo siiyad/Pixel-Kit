@@ -1,0 +1,30 @@
+{
+  "name": "InfiniteMasonryWall",
+  "slug": "infinite-masonry-wall",
+  "category": "components",
+  "title": "Infinite Masonry Wall",
+  "description": "Responsive animated masonry showcase with staggered Motion reveals, hover sibling-dimming, and crisp card elevation.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "accentColor": "#8b5cf6",
+    "dimSiblings": true,
+    "gap": 12,
+    "hoverScale": 1.03
+  },
+  "controls": [
+    { "key": "accentColor", "label": "Highlight Accent", "type": "color" },
+    { "key": "dimSiblings", "label": "Dim Siblings", "type": "boolean" },
+    { "key": "gap", "label": "Column Gap", "type": "range", "min": 6, "max": 24, "step": 2, "unit": "px" },
+    { "key": "hoverScale", "label": "Hover Scale", "type": "range", "min": 1, "max": 1.1, "step": 0.01 }
+  ],
+  "props": [
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Active border glow and indicator dot color." },
+    { "name": "dimSiblings", "type": "boolean", "defaultValue": "true", "description": "Dims non-hovered tiles to focus attention." },
+    { "name": "gap", "type": "number", "defaultValue": "12", "description": "Spacing between masonry tiles in pixels." },
+    { "name": "hoverScale", "type": "number", "defaultValue": "1.03", "description": "Spring scale applied to the active tile." }
+  ],
+  "usageTemplate": "import { InfiniteMasonryWall } from '@/components/pixel-kit/InfiniteMasonryWall';\n\nexport function Example() {\n  return (\n    <InfiniteMasonryWall\n      accentColor={{accentColor}}\n      dimSiblings={{{dimSiblings}}}\n      gap={{{gap}}}\n      hoverScale={{{hoverScale}}}\n    />\n  );\n}",
+  "promptNotes": "Pure CSS multi-column masonry layout paired with staggered motion/react entrance animations and hover sibling focus dimming."
+}

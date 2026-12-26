@@ -1,0 +1,33 @@
+{
+  "name": "CrosshairFocusGuide",
+  "slug": "crosshair-focus-guide",
+  "category": "animations",
+  "title": "Crosshair Focus Guide",
+  "description": "Precision architectural X/Y full-container crosshair tracker with live coordinate HUD and damped spring follow.",
+  "dependencies": ["motion"],
+  "stageHint": "fill",
+  "featured": false,
+  "defaults": {
+    "lineColor": "#38bdf8",
+    "stiffness": 320,
+    "damping": 30,
+    "showCoords": true,
+    "lineStyle": "dashed"
+  },
+  "controls": [
+    { "key": "lineColor", "label": "Guide Color", "type": "color" },
+    { "key": "stiffness", "label": "Spring Stiffness", "type": "range", "min": 120, "max": 600, "step": 20 },
+    { "key": "damping", "label": "Spring Damping", "type": "range", "min": 12, "max": 60, "step": 2 },
+    { "key": "showCoords", "label": "Coordinate HUD", "type": "boolean" },
+    { "key": "lineStyle", "label": "Line Style", "type": "select", "options": ["dashed", "solid"] }
+  ],
+  "props": [
+    { "name": "lineColor", "type": "string", "defaultValue": "\"#38bdf8\"", "description": "Color of the axes, intersection reticle, and HUD readout." },
+    { "name": "stiffness", "type": "number", "defaultValue": "320", "description": "Spring stiffness following pointer coordinates." },
+    { "name": "damping", "type": "number", "defaultValue": "30", "description": "Spring damping ratio to prevent oscillation." },
+    { "name": "showCoords", "type": "boolean", "defaultValue": "true", "description": "Displays the live X/Y coordinate pill HUD." },
+    { "name": "lineStyle", "type": "\"solid\" | \"dashed\"", "defaultValue": "\"dashed\"", "description": "Stroke style for the horizontal and vertical guide axes." }
+  ],
+  "usageTemplate": "import { CrosshairFocusGuide } from '@/components/pixel-kit/CrosshairFocusGuide';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[360px] w-full overflow-hidden rounded-3xl\">\n      <CrosshairFocusGuide\n        lineColor={{lineColor}}\n        stiffness={{{stiffness}}}\n        damping={{{damping}}}\n        showCoords={{{showCoords}}}\n        lineStyle={{lineStyle}}\n      />\n    </div>\n  );\n}",
+  "promptNotes": "Spring-smoothed motion/react useMotionValue coordinates translate X/Y axes and central reticle ring with zero per-frame React re-renders."
+}

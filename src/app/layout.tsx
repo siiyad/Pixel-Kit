@@ -25,9 +25,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Pixel-Kit — Animated React Components, Studios & AI Registry',
+  title: 'Pixel-Kit — Open-Source React Components & Website Marketplace',
   description:
-    'A dark-glass animated React component library, live browser studios, website templates, and 4-variant shadcn-compatible registry built for humans and AI agents.',
+    '100% free MIT open-source animated React components, interactive browser studios, Git-ready standalone websites, and a 4-variant shadcn-compatible AI registry.',
   metadataBase: new URL('https://pixel-kit.pages.dev'),
 };
 

@@ -1,0 +1,33 @@
+{
+  "name": "LiquidFillButton",
+  "slug": "liquid-fill-button",
+  "category": "micro",
+  "title": "Liquid Fill Button",
+  "description": "Direction-aware tactile button where an organic circular liquid fill expands radially from the exact cursor entry edge.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "label": "Explore Registry",
+    "fillColor": "#8b5cf6",
+    "textColor": "#ffffff",
+    "hoverTextColor": "#ffffff",
+    "duration": 0.42
+  },
+  "controls": [
+    { "key": "label", "label": "Label", "type": "text" },
+    { "key": "fillColor", "label": "Liquid Color", "type": "color" },
+    { "key": "textColor", "label": "Idle Text", "type": "color" },
+    { "key": "hoverTextColor", "label": "Hover Text", "type": "color" },
+    { "key": "duration", "label": "Fill Duration", "type": "range", "min": 0.2, "max": 0.9, "step": 0.04, "unit": "s" }
+  ],
+  "props": [
+    { "name": "label", "type": "string", "defaultValue": "\"Explore Registry\"", "description": "Button label copy." },
+    { "name": "fillColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Expanding radial liquid fill color." },
+    { "name": "textColor", "type": "string", "defaultValue": "\"#ffffff\"", "description": "Resting text color." },
+    { "name": "hoverTextColor", "type": "string", "defaultValue": "\"#ffffff\"", "description": "Text color when filled on hover." },
+    { "name": "duration", "type": "number", "defaultValue": "0.42", "description": "Liquid expansion duration in seconds." }
+  ],
+  "usageTemplate": "import { LiquidFillButton } from '@/components/pixel-kit/LiquidFillButton';\n\nexport function Example() {\n  return (\n    <LiquidFillButton\n      label={{label}}\n      fillColor={{fillColor}}\n      textColor={{textColor}}\n      hoverTextColor={{hoverTextColor}}\n      duration={{{duration}}}\n    />\n  );\n}",
+  "promptNotes": "Tracks pointer entry/exit percentage relative to the button bounds and scales an oversized circular fill node radially from that origin."
+}

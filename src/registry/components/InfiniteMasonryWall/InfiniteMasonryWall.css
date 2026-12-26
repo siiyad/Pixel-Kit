@@ -1,0 +1,48 @@
+.pk-masonry {
+  width: 100%;
+  max-width: 640px;
+  columns: 2;
+}
+
+@media (min-width: 640px) {
+  .pk-masonry {
+    columns: 3;
+  }
+}
+
+.pk-masonry-tile {
+  break-inside: avoid;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  cursor: pointer;
+}
+
+.pk-masonry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pk-masonry-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+}
+
+.pk-masonry-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.pk-masonry-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+}

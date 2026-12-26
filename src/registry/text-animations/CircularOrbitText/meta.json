@@ -1,0 +1,36 @@
+{
+  "name": "CircularOrbitText",
+  "slug": "circular-orbit-text",
+  "category": "text-animations",
+  "title": "Circular Orbit Text",
+  "description": "Continuously orbiting circular SVG badge typography that smoothly accelerates, slows, or reverses direction on hover.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "text": "PIXEL-KIT • CRAFTED IN MOTION • ",
+    "radius": 84,
+    "speed": 1.0,
+    "hoverBehavior": "reverse",
+    "accentColor": "#8b5cf6",
+    "showCenterIcon": true
+  },
+  "controls": [
+    { "key": "text", "label": "Orbit Text", "type": "text" },
+    { "key": "radius", "label": "Orbit Radius", "type": "range", "min": 60, "max": 100, "step": 2, "unit": "px" },
+    { "key": "speed", "label": "Spin Speed", "type": "range", "min": 0.2, "max": 3, "step": 0.1 },
+    { "key": "hoverBehavior", "label": "On Hover", "type": "select", "options": ["slow", "boost", "reverse"] },
+    { "key": "accentColor", "label": "Core Glow", "type": "color" },
+    { "key": "showCenterIcon", "label": "Center Emblem", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "text", "type": "string", "defaultValue": "\"PIXEL-KIT • CRAFTED IN MOTION • \"", "description": "Repeating badge string orbiting the circle." },
+    { "name": "radius", "type": "number", "defaultValue": "84", "description": "Circular SVG path radius." },
+    { "name": "speed", "type": "number", "defaultValue": "1.0", "description": "Baseline angular velocity multiplier." },
+    { "name": "hoverBehavior", "type": "\"slow\" | \"boost\" | \"reverse\"", "defaultValue": "\"reverse\"", "description": "Smooth velocity easing response while hovered." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Glow and center icon tint." },
+    { "name": "showCenterIcon", "type": "boolean", "defaultValue": "true", "description": "Shows the frosted emblem badge at center." }
+  ],
+  "usageTemplate": "import { CircularOrbitText } from '@/components/pixel-kit/CircularOrbitText';\n\nexport function Example() {\n  return (\n    <CircularOrbitText\n      text={{text}}\n      radius={{{radius}}}\n      speed={{{speed}}}\n      hoverBehavior={{hoverBehavior}}\n      accentColor={{accentColor}}\n      showCenterIcon={{{showCenterIcon}}}\n    />\n  );\n}",
+  "promptNotes": "Interpolates angular velocity smoothly on hover using exponential damping inside requestAnimationFrame with SSR-safe useId() SVG path references."
+}

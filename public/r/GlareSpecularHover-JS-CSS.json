@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "GlareSpecularHover-JS-CSS",
+  "type": "registry:component",
+  "title": "Glare Specular Hover (JS-CSS)",
+  "description": "Physically-inspired 3D perspective tilt card with directional specular glass glare synchronized to normalized cursor coordinates.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/GlareSpecularHover.jsx",
+      "content": "'use client';\n\nimport { ShieldCheck } from 'lucide-react';\nimport { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from 'motion/react';\nimport { useRef } from 'react';\nimport './GlareSpecularHover.css';\n\nexport function GlareSpecularHover({\n  maxTilt = 14,\n  glareOpacity = 0.34,\n  glareColor = '#d8b4fe',\n  perspective = 950,\n  scale = 1.03,\n  children,\n  className = '',\n}) {\n  const cardRef = useRef(null);\n  const prefersReduced = useReducedMotion();\n\n  const rotX = useMotionValue(0);\n  const rotY = useMotionValue(0);\n  const glareX = useMotionValue(50);\n  const glareY = useMotionValue(30);\n  const hoverScale = useMotionValue(1);\n  const glareAlpha = useMotionValue(0.14);\n\n  const springX = useSpring(rotX, { stiffness: 260, damping: 24 });\n  const springY = useSpring(rotY, { stiffness: 260, damping: 24 });\n  const springScale = useSpring(hoverScale, { stiffness: 280, damping: 22 });\n  const springGlareX = useSpring(glareX, { stiffness: 240, damping: 28 });\n  const springGlareY = useSpring(glareY, { stiffness: 240, damping: 28 });\n  const springAlpha = useSpring(glareAlpha, { stiffness: 220, damping: 26 });\n\n  const glareBg = useMotionTemplate`radial-gradient(circle at ${springGlareX}% ${springGlareY}%, ${glareColor} 0%, rgba(255,255,255,0.18) 22%, transparent 66%)`;\n\n  const handleMove = (e) => {\n    if (prefersReduced) return;\n    const el = cardRef.current;\n    if (!el) return;\n    const rect = el.getBoundingClientRect();\n    const nx = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));\n    const ny = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));\n    rotY.set((nx - 0.5) * maxTilt * 2);\n    rotX.set((0.5 - ny) * maxTilt * 2);\n    glareX.set(nx * 100);\n    glareY.set(ny * 100);\n    glareAlpha.set(glareOpacity);\n    hoverScale.set(scale);\n  };\n\n  const handleLeave = () => {\n    rotX.set(0);\n    rotY.set(0);\n    glareX.set(50);\n    glareY.set(30);\n    glareAlpha.set(0.14);\n    hoverScale.set(1);\n  };\n\n  return (\n    <div style={{ perspective: `${perspective}px` }} className={`pk-glare-wrap ${className}`}>\n      <motion.div\n        ref={cardRef}\n        onPointerMove={handleMove}\n        onPointerLeave={handleLeave}\n        style={{ rotateX: springX, rotateY: springY, scale: springScale, transformStyle: 'preserve-3d' }}\n        className=\"pk-glare-card\"\n      >\n        <motion.div\n          className=\"pk-glare-sheen\"\n          style={{ background: glareBg, opacity: springAlpha }}\n          aria-hidden=\"true\"\n        />\n        <div className=\"pk-glare-content\">\n          {children ?? (\n            <div className=\"pk-glare-demo\">\n              <div className=\"pk-glare-head\">\n                <div className=\"pk-glare-icon\">\n                  <ShieldCheck size={20} />\n                </div>\n                <span className=\"pk-glare-tag\">01 / SPECULAR</span>\n              </div>\n              <div>\n                <h3 className=\"pk-glare-title\">Optical Glass Card</h3>\n                <p className=\"pk-glare-desc\">\n                  Physical spring tilt synchronized with a cursor-steered directional specular reflection layer.\n                </p>\n              </div>\n              <div className=\"pk-glare-divider\" />\n              <div className=\"pk-glare-foot\">\n                <span>Max Tilt</span>\n                <span className=\"pk-glare-val\">±{maxTilt}°</span>\n              </div>\n            </div>\n          )}\n        </div>\n      </motion.div>\n    </div>\n  );\n}\n\nexport default GlareSpecularHover;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/GlareSpecularHover.jsx"
+    },
+    {
+      "path": "components/pixel-kit/GlareSpecularHover.css",
+      "content": ".pk-glare-wrap {\n  display: inline-flex;\n  width: 100%;\n  max-width: 360px;\n  justify-content: center;\n}\n\n.pk-glare-card {\n  position: relative;\n  width: 100%;\n  overflow: hidden;\n  border-radius: 1.5rem;\n  border: 1px solid rgba(255, 255, 255, 0.14);\n  background: linear-gradient(135deg, #161028 0%, #0d0819 52%, #080412 100%);\n  padding: 1.75rem;\n  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.52);\n}\n\n.pk-glare-sheen {\n  pointer-events: none;\n  position: absolute;\n  inset: 0;\n  mix-blend-mode: screen;\n}\n\n.pk-glare-content {\n  position: relative;\n  z-index: 2;\n  transform: translateZ(24px);\n}\n\n.pk-glare-demo {\n  display: flex;\n  flex-direction: column;\n  gap: 1.25rem;\n}\n\n.pk-glare-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n\n.pk-glare-icon {\n  display: flex;\n  width: 2.75rem;\n  height: 2.75rem;\n  align-items: center;\n  justify-content: center;\n  border-radius: 1rem;\n  border: 1px solid rgba(255, 255, 255, 0.15);\n  background: rgba(255, 255, 255, 0.06);\n  color: #c4b5fd;\n}\n\n.pk-glare-tag {\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n  font-size: 0.75rem;\n  color: #a19cb8;\n}\n\n.pk-glare-title {\n  margin: 0;\n  font-size: 1.25rem;\n  font-weight: 700;\n  color: #ffffff;\n}\n\n.pk-glare-desc {\n  margin: 0.5rem 0 0;\n  font-size: 0.875rem;\n  line-height: 1.55;\n  color: #a19cb8;\n}\n\n.pk-glare-divider {\n  height: 1px;\n  width: 100%;\n  background: linear-gradient(90deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05), transparent);\n}\n\n.pk-glare-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  font-size: 0.75rem;\n  color: #d7d2ec;\n}\n\n.pk-glare-val {\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n  color: #c4b5fd;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/GlareSpecularHover.css"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "glare-specular-hover",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/glare-specular-hover"
+  }
+}

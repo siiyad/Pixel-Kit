@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-23T09:59:46.655Z",
+  "drafts": [
+    {
+      "id": "template-velvet-grid",
+      "kind": "template",
+      "name": "Velvet Grid",
+      "slug": "velvet-grid",
+      "category": "Monochrome DevTools SaaS",
+      "branch": "bot/template-velvet-grid",
+      "previewUrl": "/preview/templates/velvet-grid",
+      "downloadUrl": "/downloads/velvet-grid.zip",
+      "craftScore": null,
+      "craftEvaluator": "skipped-no-api-key",
+      "generator": "local-procedural",
+      "verified": true,
+      "status": "local-manifest",
+      "screenshots": [
+        "/bot-previews/template-velvet-grid-desktop.png",
+        "/bot-previews/template-velvet-grid-mobile.png"
+      ],
+      "metrics": {
+        "desktopOverflow": false,
+        "mobileOverflow": false,
+        "desktopScrollWidth": 1440,
+        "mobileScrollWidth": 390,
+        "consoleErrors": 0,
+        "zipBytes": 15491
+      },
+      "createdAt": "2026-12-23T09:59:46.653Z",
+      "summary": "Monochrome DevTools SaaS multi-section template combining VelvetAurora, SplitText, MagicBento, SpotlightCard, CopyCommandPill with responsive Bento features, interactive terminal showcase, and tiered pricing."
+    },
+    {
+      "id": "component-velvet-aurora",
+      "kind": "component",
+      "name": "VelvetAurora",
+      "slug": "velvet-aurora",
+      "category": "backgrounds",
+      "branch": "bot/component-velvet-aurora",
+      "previewUrl": "/docs/backgrounds/velvet-aurora",
+      "craftScore": null,
+      "craftEvaluator": "skipped-no-api-key",
+      "generator": "local-procedural",
+      "verified": true,
+      "status": "local-manifest",
+      "screenshots": [
+        "/bot-previews/component-velvet-aurora-t100.png",
+        "/bot-previews/component-velvet-aurora-t900.png",
+        "/bot-previews/component-velvet-aurora-hover.png"
+      ],
+      "metrics": {
+        "t100VsT900DiffPercent": 81.4,
+        "t900VsHoverDiffPercent": 75.39,
+        "nonBlankVariance": 954.2,
+        "consoleErrors": 0
+      },
+      "createdAt": "2026-12-23T09:59:19.430Z",
+      "summary": "OGL WebGL2 domain-warped silk aurora ribbons with specular iridescence, micro film-grain, and mouse-reactive currents"
+    }
+  ]
+}

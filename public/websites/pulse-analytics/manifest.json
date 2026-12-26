@@ -1,0 +1,148 @@
+{
+  "slug": "pulse-analytics",
+  "name": "Pulse Analytics",
+  "tagline": "Real-time observability dashboard with interactive charts and event filters",
+  "category": "Analytics",
+  "description": "High-contrast emerald-and-obsidian telemetry dashboard featuring timeframe switching, responsive SVG throughput graphs, KPI telemetry strips, and live region/status log filtering.",
+  "accent": "#10b981",
+  "theme": "dark",
+  "license": "MIT",
+  "stack": [
+    "Next.js 16",
+    "React 19",
+    "Tailwind v4",
+    "Lucide Icons"
+  ],
+  "features": [
+    "Timeframe Switcher (24H/7D/30D)",
+    "Interactive SVG Area Chart",
+    "Filterable Event Stream",
+    "KPI Summary Cards"
+  ],
+  "componentsUsed": [],
+  "gitPath": "websites/pulse-analytics",
+  "gitRepo": "",
+  "fileCount": 18,
+  "zipSizeBytes": 9529,
+  "downloadUrl": "https://pixel-kit.pages.dev/downloads/pulse-analytics.zip",
+  "cloneCommands": {
+    "degit": "npx degit siiyad/Pixel-Kit/websites/pulse-analytics pulse-analytics",
+    "gitSparseBash": "git clone --filter=blob:none --no-checkout https://github.com/siiyad/Pixel-Kit.git pulse-analytics && cd pulse-analytics && git sparse-checkout set --no-cone /websites/pulse-analytics && git checkout",
+    "gitSparsePowerShell": "git clone --filter=blob:none --no-checkout https://github.com/siiyad/Pixel-Kit.git pulse-analytics; Set-Location pulse-analytics; git sparse-checkout set --no-cone /websites/pulse-analytics; git checkout",
+    "curlZip": "curl -L https://pixel-kit.pages.dev/downloads/pulse-analytics.zip -o pulse-analytics.zip && unzip pulse-analytics.zip -d pulse-analytics",
+    "gitUrl": "https://github.com/siiyad/Pixel-Kit.git",
+    "gitBranchUrl": "https://github.com/siiyad/Pixel-Kit/tree/main/websites/pulse-analytics"
+  },
+  "sections": [
+    {
+      "id": "navbar",
+      "label": "Telemetry Header",
+      "file": "src/components/Header.tsx",
+      "summary": "Sticky observability navigation with stream indicator pill."
+    },
+    {
+      "id": "hero",
+      "label": "Dashboard Hero",
+      "file": "src/components/RangeHero.tsx",
+      "summary": "Title band paired with interactive 24H / 7D / 30D timeframe switcher."
+    },
+    {
+      "id": "kpis",
+      "label": "KPI Strip",
+      "file": "src/components/KpiGrid.tsx",
+      "summary": "Four-column responsive telemetry summary cards."
+    },
+    {
+      "id": "chart",
+      "label": "Throughput Chart",
+      "file": "src/components/ThroughputChart.tsx",
+      "summary": "Zero-dependency SVG area chart driven by active window data."
+    },
+    {
+      "id": "logs",
+      "label": "Event Stream",
+      "file": "src/components/EventTable.tsx",
+      "summary": "Interactive log stream table with status level and region filtering."
+    },
+    {
+      "id": "footer",
+      "label": "Telemetry Footer",
+      "file": "src/components/Footer.tsx",
+      "summary": "Compact footer with sample data disclaimer."
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 35
+    },
+    {
+      "path": "components.json",
+      "size": 191
+    },
+    {
+      "path": "next.config.ts",
+      "size": 158
+    },
+    {
+      "path": "package.json",
+      "size": 573
+    },
+    {
+      "path": "postcss.config.mjs",
+      "size": 70
+    },
+    {
+      "path": "README.md",
+      "size": 1003
+    },
+    {
+      "path": "src/app/globals.css",
+      "size": 154
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "size": 835
+    },
+    {
+      "path": "src/app/page.tsx",
+      "size": 970
+    },
+    {
+      "path": "src/components/EventTable.tsx",
+      "size": 2678
+    },
+    {
+      "path": "src/components/Footer.tsx",
+      "size": 287
+    },
+    {
+      "path": "src/components/Header.tsx",
+      "size": 943
+    },
+    {
+      "path": "src/components/KpiGrid.tsx",
+      "size": 1325
+    },
+    {
+      "path": "src/components/RangeHero.tsx",
+      "size": 1030
+    },
+    {
+      "path": "src/components/ThroughputChart.tsx",
+      "size": 1609
+    },
+    {
+      "path": "src/lib/data.ts",
+      "size": 1498
+    },
+    {
+      "path": "tsconfig.json",
+      "size": 671
+    },
+    {
+      "path": "website.json",
+      "size": 1883
+    }
+  ]
+}

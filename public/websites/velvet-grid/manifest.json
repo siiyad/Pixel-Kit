@@ -1,0 +1,161 @@
+{
+  "slug": "velvet-grid",
+  "name": "Velvet Grid",
+  "tagline": "Monochrome DevTools SaaS landing template composed with Pixel-Kit shaders and modular X-Ray sections.",
+  "category": "DevTools",
+  "description": "Monochrome DevTools SaaS multi-section template combining VelvetAurora, SplitText, MagicBento, SpotlightCard, CopyCommandPill with responsive Bento features, interactive terminal showcase, and tiered pricing.",
+  "accent": "#38bdf8",
+  "theme": "dark",
+  "license": "MIT",
+  "stack": [
+    "Next.js 16",
+    "React 19",
+    "Tailwind v4",
+    "Motion",
+    "OGL WebGL"
+  ],
+  "features": [
+    "WebGL VelvetAurora Hero",
+    "Logo Compatibility Strip",
+    "Interactive Pipeline Showcase",
+    "Tiered Pricing Toggle"
+  ],
+  "componentsUsed": [
+    "VelvetAurora"
+  ],
+  "gitPath": "websites/velvet-grid",
+  "gitRepo": "",
+  "fileCount": 19,
+  "zipSizeBytes": 18125,
+  "downloadUrl": "https://pixel-kit.pages.dev/downloads/velvet-grid.zip",
+  "cloneCommands": {
+    "degit": "npx degit siiyad/Pixel-Kit/websites/velvet-grid velvet-grid",
+    "gitSparseBash": "git clone --filter=blob:none --no-checkout https://github.com/siiyad/Pixel-Kit.git velvet-grid && cd velvet-grid && git sparse-checkout set --no-cone /websites/velvet-grid && git checkout",
+    "gitSparsePowerShell": "git clone --filter=blob:none --no-checkout https://github.com/siiyad/Pixel-Kit.git velvet-grid; Set-Location velvet-grid; git sparse-checkout set --no-cone /websites/velvet-grid; git checkout",
+    "curlZip": "curl -L https://pixel-kit.pages.dev/downloads/velvet-grid.zip -o velvet-grid.zip && unzip velvet-grid.zip -d velvet-grid",
+    "gitUrl": "https://github.com/siiyad/Pixel-Kit.git",
+    "gitBranchUrl": "https://github.com/siiyad/Pixel-Kit/tree/main/websites/velvet-grid"
+  },
+  "sections": [
+    {
+      "id": "navbar",
+      "label": "Navbar",
+      "file": "src/components/Navbar.tsx",
+      "summary": "Floating responsive navigation bar with clean brand glyph, section links, and primary action."
+    },
+    {
+      "id": "hero",
+      "label": "Hero",
+      "file": "src/components/Hero.tsx",
+      "summary": "Full-bleed VelvetAurora backdrop behind animated display headline and dual CTAs."
+    },
+    {
+      "id": "logos",
+      "label": "LogoStrip",
+      "file": "src/components/LogoStrip.tsx",
+      "summary": "Minimal geometric wordmark strip showcasing platform compatibility."
+    },
+    {
+      "id": "features",
+      "label": "BentoFeatures",
+      "file": "src/components/BentoFeatures.tsx",
+      "summary": "Asymmetric responsive bento feature grid with crisp inline SVG diagrams."
+    },
+    {
+      "id": "showcase",
+      "label": "InteractiveShowcase",
+      "file": "src/components/InteractiveShowcase.tsx",
+      "summary": "Interactive tab switcher with inline SVG pipeline diagram and code preview."
+    },
+    {
+      "id": "pricing",
+      "label": "Pricing",
+      "file": "src/components/Pricing.tsx",
+      "summary": "Three-column responsive pricing grid with billing cycle toggle."
+    },
+    {
+      "id": "footer",
+      "label": "Footer",
+      "file": "src/components/Footer.tsx",
+      "summary": "Compact responsive footer with contact identifier and registry attribution."
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 35
+    },
+    {
+      "path": "components.json",
+      "size": 191
+    },
+    {
+      "path": "next.config.ts",
+      "size": 158
+    },
+    {
+      "path": "package.json",
+      "size": 591
+    },
+    {
+      "path": "postcss.config.mjs",
+      "size": 70
+    },
+    {
+      "path": "README.md",
+      "size": 1008
+    },
+    {
+      "path": "src/app/globals.css",
+      "size": 154
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "size": 886
+    },
+    {
+      "path": "src/app/page.tsx",
+      "size": 832
+    },
+    {
+      "path": "src/components/BentoFeatures.tsx",
+      "size": 4097
+    },
+    {
+      "path": "src/components/Footer.tsx",
+      "size": 1418
+    },
+    {
+      "path": "src/components/Hero.tsx",
+      "size": 3810
+    },
+    {
+      "path": "src/components/InteractiveShowcase.tsx",
+      "size": 5674
+    },
+    {
+      "path": "src/components/LogoStrip.tsx",
+      "size": 1960
+    },
+    {
+      "path": "src/components/Navbar.tsx",
+      "size": 2384
+    },
+    {
+      "path": "src/components/pixel-kit/VelvetAurora.tsx",
+      "size": 7587
+    },
+    {
+      "path": "src/components/Pricing.tsx",
+      "size": 4590
+    },
+    {
+      "path": "tsconfig.json",
+      "size": 671
+    },
+    {
+      "path": "website.json",
+      "size": 2253
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "ScrambledRevealHeadline",
+  "slug": "scrambled-reveal-headline",
+  "category": "text-animations",
+  "title": "Scrambled Reveal Headline",
+  "description": "Multi-pass glyph decoder reveal with directional sweep (left, center, random), custom charset, and accessible label.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "text": "DECODE THE SIGNAL",
+    "sweep": "left",
+    "charset": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*",
+    "speed": 1.0,
+    "accentColor": "#38bdf8",
+    "loop": true
+  },
+  "controls": [
+    { "key": "text", "label": "Headline Text", "type": "text" },
+    { "key": "sweep", "label": "Sweep Pattern", "type": "select", "options": ["left", "center", "random"] },
+    { "key": "charset", "label": "Cipher Charset", "type": "text" },
+    { "key": "speed", "label": "Decode Speed", "type": "range", "min": 0.3, "max": 2.4, "step": 0.1 },
+    { "key": "accentColor", "label": "Cipher Color", "type": "color" },
+    { "key": "loop", "label": "Repeat Loop", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "text", "type": "string", "defaultValue": "\"DECODE THE SIGNAL\"", "description": "Target headline revealed from cipher glyphs." },
+    { "name": "sweep", "type": "\"left\" | \"center\" | \"random\"", "defaultValue": "\"left\"", "description": "Directional order in which glyphs lock in." },
+    { "name": "charset", "type": "string", "defaultValue": "\"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*\"", "description": "Characters sampled while decoding." },
+    { "name": "speed", "type": "number", "defaultValue": "1.0", "description": "Decode sweep speed multiplier." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#38bdf8\"", "description": "Color applied to unsettled cipher glyphs." },
+    { "name": "loop", "type": "boolean", "defaultValue": "true", "description": "Re-runs the decode pass after a short pause." }
+  ],
+  "usageTemplate": "import { ScrambledRevealHeadline } from '@/components/pixel-kit/ScrambledRevealHeadline';\n\nexport function Example() {\n  return (\n    <ScrambledRevealHeadline\n      text={{text}}\n      sweep={{sweep}}\n      charset={{charset}}\n      speed={{{speed}}}\n      accentColor={{accentColor}}\n      loop={{{loop}}}\n    />\n  );\n}",
+  "promptNotes": "Mutates glyph text nodes directly via refs inside requestAnimationFrame for zero per-frame React re-renders while preserving accessible aria-label text and zero hydration mismatch."
+}

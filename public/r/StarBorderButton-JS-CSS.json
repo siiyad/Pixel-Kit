@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "StarBorderButton-JS-CSS",
+  "type": "registry:component",
+  "title": "Star Border Button (JS-CSS)",
+  "description": "High-craft dark pill button with dual luminous star-beams orbiting smoothly along its crisp rounded border.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/StarBorderButton.jsx",
+      "content": "'use client';\n\nimport { Sparkles } from 'lucide-react';\nimport { motion } from 'motion/react';\nimport './StarBorderButton.css';\n\nexport function StarBorderButton({\n  label = 'Launch Studio',\n  colorA = '#a78bfa',\n  colorB = '#38bdf8',\n  speed = 4,\n  borderWidth = 1.5,\n  onClick,\n  className = '',\n}) {\n  return (\n    <motion.button\n      type=\"button\"\n      onClick={onClick}\n      whileHover={{ scale: 1.03 }}\n      whileTap={{ scale: 0.97 }}\n      style={{ padding: `${borderWidth}px` }}\n      className={`pk-star-border ${className}`}\n    >\n      <motion.span\n        animate={{ rotate: 360 }}\n        transition={{ duration: Math.max(1.2, speed), repeat: Infinity, ease: 'linear' }}\n        style={{\n          background: `conic-gradient(from 0deg, transparent 0deg, ${colorA} 42deg, transparent 90deg, transparent 180deg, ${colorB} 222deg, transparent 270deg)`,\n        }}\n        className=\"pk-star-border-beam\"\n        aria-hidden=\"true\"\n      />\n      <span className=\"pk-star-border-inner\">\n        <Sparkles size={16} style={{ color: colorA }} />\n        <span>{label}</span>\n      </span>\n    </motion.button>\n  );\n}\n\nexport default StarBorderButton;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/StarBorderButton.jsx"
+    },
+    {
+      "path": "components/pixel-kit/StarBorderButton.css",
+      "content": ".pk-star-border {\n  position: relative;\n  display: inline-flex;\n  overflow: hidden;\n  border: 0;\n  border-radius: 9999px;\n  background: rgba(255, 255, 255, 0.1);\n  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);\n  cursor: pointer;\n}\n\n.pk-star-border-beam {\n  pointer-events: none;\n  position: absolute;\n  inset: -120%;\n  opacity: 0.9;\n}\n\n.pk-star-border-inner {\n  position: relative;\n  z-index: 2;\n  display: inline-flex;\n  align-items: center;\n  gap: 0.625rem;\n  border-radius: 9999px;\n  background: #0a0616;\n  padding: 0.75rem 1.75rem;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: #ffffff;\n  transition: background-color 180ms ease;\n}\n\n.pk-star-border:hover .pk-star-border-inner {\n  background: #100a22;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/StarBorderButton.css"
+    }
+  ],
+  "meta": {
+    "category": "micro",
+    "slug": "star-border-button",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/micro/star-border-button"
+  }
+}

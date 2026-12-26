@@ -1,0 +1,37 @@
+{
+  "name": "PixelBlast",
+  "slug": "pixel-blast",
+  "category": "backgrounds",
+  "title": "Pixel Blast",
+  "description": "Interactive OGL pixel-matrix background that detonates crisp expanding ripple shockwaves on click and pointer drag.",
+  "dependencies": ["ogl"],
+  "stageHint": "fill",
+  "featured": true,
+  "defaults": {
+    "baseColor": "#31107a",
+    "blastColor": "#38bdf8",
+    "accentColor": "#8b5cf6",
+    "pixelSize": 18,
+    "speed": 1.0,
+    "blastRadius": 1.1
+  },
+  "controls": [
+    { "key": "baseColor", "label": "Idle Tile Color", "type": "color" },
+    { "key": "accentColor", "label": "Pulse Color", "type": "color" },
+    { "key": "blastColor", "label": "Shockwave Color", "type": "color" },
+    { "key": "pixelSize", "label": "Cell Size", "type": "range", "min": 8, "max": 36, "step": 2, "unit": "px" },
+    { "key": "speed", "label": "Pulse Speed", "type": "range", "min": 0.2, "max": 2.4, "step": 0.05 },
+    { "key": "blastRadius", "label": "Blast Reach", "type": "range", "min": 0.5, "max": 2, "step": 0.05 }
+  ],
+  "props": [
+    { "name": "baseColor", "type": "string", "defaultValue": "\"#31107a\"", "description": "Resting tone of the pixel matrix tiles." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Hover glow and ambient breathing wave tint." },
+    { "name": "blastColor", "type": "string", "defaultValue": "\"#38bdf8\"", "description": "Shockwave ring emission color on click or drag." },
+    { "name": "pixelSize", "type": "number", "defaultValue": "18", "description": "Target pixel cell pitch in CSS pixels." },
+    { "name": "speed", "type": "number", "defaultValue": "1.0", "description": "Ambient tile shimmer speed." },
+    { "name": "blastRadius", "type": "number", "defaultValue": "1.1", "description": "Expansion speed and reach multiplier for shockwaves." },
+    { "name": "interactive", "type": "boolean", "defaultValue": "true", "description": "Detonates ripple waves on click and pointer sweep." }
+  ],
+  "usageTemplate": "import { PixelBlast } from '@/components/pixel-kit/PixelBlast';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[420px] w-full overflow-hidden rounded-3xl\">\n      <PixelBlast\n        baseColor={{baseColor}}\n        accentColor={{accentColor}}\n        blastColor={{blastColor}}\n        pixelSize={{{pixelSize}}}\n        speed={{{speed}}}\n        blastRadius={{{blastRadius}}}\n      />\n    </div>\n  );\n}",
+  "promptNotes": "GPU-rendered rounded-square SDF matrix driven by a 6-slot expanding shockwave uniform ring buffer with ambient autonomous pulses and zero DOM node overhead."
+}

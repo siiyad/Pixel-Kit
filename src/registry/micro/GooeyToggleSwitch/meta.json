@@ -1,0 +1,33 @@
+{
+  "name": "GooeyToggleSwitch",
+  "slug": "gooey-toggle-switch",
+  "category": "micro",
+  "title": "Gooey Toggle Switch",
+  "description": "SVG metaball gooey toggle switch with organic liquid droplet stretch driven by staggered spring physics during state transitions.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "label": "Ambient Bloom",
+    "activeColor": "#8b5cf6",
+    "inactiveColor": "#52525b",
+    "gooStrength": 6,
+    "defaultChecked": true
+  },
+  "controls": [
+    { "key": "label", "label": "Label", "type": "text" },
+    { "key": "activeColor", "label": "Active Color", "type": "color" },
+    { "key": "inactiveColor", "label": "Inactive Color", "type": "color" },
+    { "key": "gooStrength", "label": "Goo Blur", "type": "range", "min": 3, "max": 10, "step": 0.5, "unit": "px" },
+    { "key": "defaultChecked", "label": "Initial On", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "label", "type": "string", "defaultValue": "\"Ambient Bloom\"", "description": "Accessible switch label shown beneath the capsule." },
+    { "name": "activeColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Droplet and ambient glow color when active." },
+    { "name": "inactiveColor", "type": "string", "defaultValue": "\"#52525b\"", "description": "Droplet color in standby state." },
+    { "name": "gooStrength", "type": "number", "defaultValue": "6", "description": "SVG Gaussian blur stdDeviation controlling liquid neck viscosity." },
+    { "name": "defaultChecked", "type": "boolean", "defaultValue": "true", "description": "Initial checked state of the switch." }
+  ],
+  "usageTemplate": "import { GooeyToggleSwitch } from '@/components/pixel-kit/GooeyToggleSwitch';\n\nexport function Example() {\n  return (\n    <GooeyToggleSwitch\n      label={{label}}\n      activeColor={{activeColor}}\n      inactiveColor={{inactiveColor}}\n      gooStrength={{{gooStrength}}}\n      defaultChecked={{{defaultChecked}}}\n    />\n  );\n}",
+  "promptNotes": "Pairs two SVG circles inside a tight feGaussianBlur + feColorMatrix alpha-threshold filter using staggered lead/trail springs for realistic metaball stretching."
+}

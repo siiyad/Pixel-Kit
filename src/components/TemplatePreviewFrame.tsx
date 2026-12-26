@@ -2,6 +2,10 @@
 
 import { ArrowRight, Check } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { GENERATED_TEMPLATE_PAGES } from '@/generated/templates-index';
+import { ChronicleDocsPreview } from './previews/ChronicleDocsPreview';
+import { LumenCommercePreview } from './previews/LumenCommercePreview';
+import { PulseAnalyticsPreview } from './previews/PulseAnalyticsPreview';
 import { RegistryPreview } from './RegistryPreview';
 
 interface TemplatePreviewProps {
@@ -53,6 +57,29 @@ export function TemplatePreviewFrame({ slug }: TemplatePreviewProps) {
         {label} ({id})
       </span>
     ) : null;
+
+  if (slug === 'pulse-analytics') {
+    return <PulseAnalyticsPreview xray={xray} selectedId={selectedId} onSelectSection={pickSection} />;
+  }
+
+  if (slug === 'lumen-commerce') {
+    return <LumenCommercePreview xray={xray} selectedId={selectedId} onSelectSection={pickSection} />;
+  }
+
+  if (slug === 'chronicle-docs') {
+    return <ChronicleDocsPreview xray={xray} selectedId={selectedId} onSelectSection={pickSection} />;
+  }
+
+  const GeneratedPage = GENERATED_TEMPLATE_PAGES[slug];
+  if (GeneratedPage) {
+    return (
+      <GeneratedPage
+        xray={xray}
+        selectedId={selectedId}
+        onSelectSection={pickSection}
+      />
+    );
+  }
 
   if (slug === 'kinetix-studio') {
     return (

@@ -1,0 +1,33 @@
+{
+  "name": "InteractiveCardSwap",
+  "slug": "interactive-card-swap",
+  "category": "components",
+  "title": "Interactive Card Swap",
+  "description": "3D stacked card deck where cards cycle automatically or on click with spring depth reordering and fan rotation.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "autoPlay": true,
+    "intervalMs": 2600,
+    "accentColor": "#8b5cf6",
+    "stackSpread": 22,
+    "tiltAngle": 4
+  },
+  "controls": [
+    { "key": "autoPlay", "label": "Auto Cycle", "type": "boolean" },
+    { "key": "intervalMs", "label": "Interval", "type": "range", "min": 1000, "max": 5000, "step": 200, "unit": "ms" },
+    { "key": "accentColor", "label": "Front Glow", "type": "color" },
+    { "key": "stackSpread", "label": "Stack Offset", "type": "range", "min": 10, "max": 40, "step": 2, "unit": "px" },
+    { "key": "tiltAngle", "label": "Fan Angle", "type": "range", "min": 0, "max": 12, "step": 1, "unit": "°" }
+  ],
+  "props": [
+    { "name": "autoPlay", "type": "boolean", "defaultValue": "true", "description": "Automatically cycles the front card to the back." },
+    { "name": "intervalMs", "type": "number", "defaultValue": "2600", "description": "Delay between automatic swaps in milliseconds." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Active front card border and icon tint." },
+    { "name": "stackSpread", "type": "number", "defaultValue": "22", "description": "Vertical and horizontal spacing per stacked card." },
+    { "name": "tiltAngle", "type": "number", "defaultValue": "4", "description": "Rotation step in degrees for background cards." }
+  ],
+  "usageTemplate": "import { InteractiveCardSwap } from '@/components/pixel-kit/InteractiveCardSwap';\n\nexport function Example() {\n  return (\n    <InteractiveCardSwap\n      autoPlay={{{autoPlay}}}\n      intervalMs={{{intervalMs}}}\n      accentColor={{accentColor}}\n      stackSpread={{{stackSpread}}}\n      tiltAngle={{{tiltAngle}}}\n    />\n  );\n}",
+  "promptNotes": "Reorders the index queue on click or interval while motion/react spring animations interpolate position, scale, rotation, opacity, and zIndex smoothly."
+}

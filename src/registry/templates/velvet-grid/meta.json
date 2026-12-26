@@ -1,0 +1,76 @@
+{
+  "slug": "velvet-grid",
+  "name": "Velvet Grid",
+  "tagline": "Monochrome DevTools SaaS landing template composed with Pixel-Kit shaders and modular X-Ray sections.",
+  "category": "Monochrome DevTools SaaS",
+  "description": "Monochrome DevTools SaaS multi-section template combining VelvetAurora, SplitText, MagicBento, SpotlightCard, CopyCommandPill with responsive Bento features, interactive terminal showcase, and tiered pricing.",
+  "accent": "#e4e4e7",
+  "palette": {
+    "background": "#09090b",
+    "surface": "#111114",
+    "surfaceAlt": "#18181c",
+    "border": "rgba(255,255,255,0.10)",
+    "textPrimary": "#fafafa",
+    "textMuted": "#a1a1aa",
+    "accent": "#e4e4e7",
+    "accentSecondary": "#38bdf8"
+  },
+  "fonts": {
+    "display": "Plus Jakarta Sans",
+    "body": "Inter",
+    "mono": "JetBrains Mono"
+  },
+  "componentsUsed": [
+    "VelvetAurora",
+    "SplitText",
+    "MagicBento",
+    "SpotlightCard",
+    "CopyCommandPill"
+  ],
+  "generator": "local-procedural",
+  "createdAt": "2026-12-23T09:59:21.394Z",
+  "sections": [
+    {
+      "id": "navbar",
+      "label": "Navbar",
+      "file": "sections/Navbar.tsx",
+      "summary": "Floating responsive navigation bar with clean brand glyph, section links, and primary action."
+    },
+    {
+      "id": "hero",
+      "label": "Hero",
+      "file": "sections/Hero.tsx",
+      "summary": "Full-bleed VelvetAurora backdrop behind animated display headline and dual CTAs."
+    },
+    {
+      "id": "logos",
+      "label": "LogoStrip",
+      "file": "sections/LogoStrip.tsx",
+      "summary": "Minimal geometric wordmark strip showcasing platform compatibility."
+    },
+    {
+      "id": "features",
+      "label": "BentoFeatures",
+      "file": "sections/BentoFeatures.tsx",
+      "summary": "Asymmetric responsive bento feature grid with crisp inline SVG diagrams."
+    },
+    {
+      "id": "showcase",
+      "label": "InteractiveShowcase",
+      "file": "sections/InteractiveShowcase.tsx",
+      "summary": "Interactive tab switcher with inline SVG pipeline diagram and code preview."
+    },
+    {
+      "id": "pricing",
+      "label": "Pricing",
+      "file": "sections/Pricing.tsx",
+      "summary": "Three-column responsive pricing grid with billing cycle toggle."
+    },
+    {
+      "id": "footer",
+      "label": "Footer",
+      "file": "sections/Footer.tsx",
+      "summary": "Compact responsive footer with contact identifier and registry attribution."
+    }
+  ]
+}

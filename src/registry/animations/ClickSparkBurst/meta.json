@@ -1,0 +1,37 @@
+{
+  "name": "ClickSparkBurst",
+  "slug": "click-spark-burst",
+  "category": "animations",
+  "title": "Click Spark Burst",
+  "description": "Ultra-crisp radial HTML5 Canvas spark burst triggered at exact click coordinates with configurable spark count, radius, and easing.",
+  "dependencies": ["motion"],
+  "stageHint": "fill",
+  "featured": false,
+  "defaults": {
+    "sparkColor": "#a78bfa",
+    "sparkCount": 12,
+    "sparkRadius": 56,
+    "sparkSize": 14,
+    "duration": 520,
+    "easing": "ease-out"
+  },
+  "controls": [
+    { "key": "sparkColor", "label": "Spark Color", "type": "color" },
+    { "key": "sparkCount", "label": "Spark Count", "type": "range", "min": 6, "max": 28, "step": 2 },
+    { "key": "sparkRadius", "label": "Burst Radius", "type": "range", "min": 24, "max": 120, "step": 4, "unit": "px" },
+    { "key": "sparkSize", "label": "Spark Length", "type": "range", "min": 6, "max": 28, "step": 2, "unit": "px" },
+    { "key": "duration", "label": "Duration", "type": "range", "min": 240, "max": 1100, "step": 40, "unit": "ms" },
+    { "key": "easing", "label": "Easing Curve", "type": "select", "options": ["ease-out", "cubic", "linear"] }
+  ],
+  "props": [
+    { "name": "sparkColor", "type": "string", "defaultValue": "\"#a78bfa\"", "description": "Stroke color of the radial burst lines." },
+    { "name": "sparkCount", "type": "number", "defaultValue": "12", "description": "Number of sparks emitted per click." },
+    { "name": "sparkRadius", "type": "number", "defaultValue": "56", "description": "Outer travel radius in pixels." },
+    { "name": "sparkSize", "type": "number", "defaultValue": "14", "description": "Initial spark line length in pixels." },
+    { "name": "duration", "type": "number", "defaultValue": "520", "description": "Lifetime of each burst in milliseconds." },
+    { "name": "easing", "type": "\"ease-out\" | \"cubic\" | \"linear\"", "defaultValue": "\"ease-out\"", "description": "Deceleration curve applied to spark travel." },
+    { "name": "children", "type": "React.ReactNode", "defaultValue": "demo card", "description": "Optional interactive child content wrapped by the spark stage." }
+  ],
+  "usageTemplate": "import { ClickSparkBurst } from '@/components/pixel-kit/ClickSparkBurst';\n\nexport function Example() {\n  return (\n    <ClickSparkBurst\n      sparkColor={{sparkColor}}\n      sparkCount={{{sparkCount}}}\n      sparkRadius={{{sparkRadius}}}\n      sparkSize={{{sparkSize}}}\n      duration={{{duration}}}\n      easing={{easing}}\n    />\n  );\n}",
+  "promptNotes": "Overlays a DPR-capped pointer-events-none HTML5 Canvas atop any children and spawns radial spark arrays at exact click coordinates."
+}

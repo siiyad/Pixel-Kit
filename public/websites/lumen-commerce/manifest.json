@@ -1,0 +1,132 @@
+{
+  "slug": "lumen-commerce",
+  "name": "Lumen Hardware Store",
+  "tagline": "Editorial light-theme storefront with finish swatches and slide-over bag",
+  "category": "E-Commerce",
+  "description": "Warm-stone industrial design storefront showcasing a near-field speaker with interactive finish switching, quantity controls, working slide-over cart drawer, and hairline spec sheet.",
+  "accent": "#b45309",
+  "theme": "light",
+  "license": "MIT",
+  "stack": [
+    "Next.js 16",
+    "React 19",
+    "Tailwind v4",
+    "Lucide Icons"
+  ],
+  "features": [
+    "Light Editorial Palette",
+    "Interactive Finish Picker",
+    "Working Slide-Over Bag Drawer",
+    "Technical Spec Table"
+  ],
+  "componentsUsed": [],
+  "gitPath": "websites/lumen-commerce",
+  "gitRepo": "",
+  "fileCount": 17,
+  "zipSizeBytes": 8548,
+  "downloadUrl": "https://pixel-kit.pages.dev/downloads/lumen-commerce.zip",
+  "cloneCommands": {
+    "degit": "npx degit siiyad/Pixel-Kit/websites/lumen-commerce lumen-commerce",
+    "gitSparseBash": "git clone --filter=blob:none --no-checkout https://github.com/siiyad/Pixel-Kit.git lumen-commerce && cd lumen-commerce && git sparse-checkout set --no-cone /websites/lumen-commerce && git checkout",
+    "gitSparsePowerShell": "git clone --filter=blob:none --no-checkout https://github.com/siiyad/Pixel-Kit.git lumen-commerce; Set-Location lumen-commerce; git sparse-checkout set --no-cone /websites/lumen-commerce; git checkout",
+    "curlZip": "curl -L https://pixel-kit.pages.dev/downloads/lumen-commerce.zip -o lumen-commerce.zip && unzip lumen-commerce.zip -d lumen-commerce",
+    "gitUrl": "https://github.com/siiyad/Pixel-Kit.git",
+    "gitBranchUrl": "https://github.com/siiyad/Pixel-Kit/tree/main/websites/lumen-commerce"
+  },
+  "sections": [
+    {
+      "id": "navbar",
+      "label": "Store Header",
+      "file": "src/components/Navbar.tsx",
+      "summary": "Minimal light-mode store header with live bag counter button."
+    },
+    {
+      "id": "hero",
+      "label": "Product Showcase",
+      "file": "src/components/ProductHero.tsx",
+      "summary": "Two-column sculptural hardware showcase with finish swatches and add-to-bag."
+    },
+    {
+      "id": "specs",
+      "label": "Specifications",
+      "file": "src/components/Specs.tsx",
+      "summary": "Clean hairline-divided technical specification table."
+    },
+    {
+      "id": "footer",
+      "label": "Store Footer",
+      "file": "src/components/Footer.tsx",
+      "summary": "Minimal colophon and demo checkout attribution."
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 35
+    },
+    {
+      "path": "components.json",
+      "size": 191
+    },
+    {
+      "path": "next.config.ts",
+      "size": 158
+    },
+    {
+      "path": "package.json",
+      "size": 572
+    },
+    {
+      "path": "postcss.config.mjs",
+      "size": 70
+    },
+    {
+      "path": "README.md",
+      "size": 994
+    },
+    {
+      "path": "src/app/globals.css",
+      "size": 124
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "size": 845
+    },
+    {
+      "path": "src/app/page.tsx",
+      "size": 1468
+    },
+    {
+      "path": "src/components/CartDrawer.tsx",
+      "size": 1533
+    },
+    {
+      "path": "src/components/Footer.tsx",
+      "size": 275
+    },
+    {
+      "path": "src/components/Navbar.tsx",
+      "size": 755
+    },
+    {
+      "path": "src/components/ProductHero.tsx",
+      "size": 3114
+    },
+    {
+      "path": "src/components/Specs.tsx",
+      "size": 833
+    },
+    {
+      "path": "src/lib/products.ts",
+      "size": 460
+    },
+    {
+      "path": "tsconfig.json",
+      "size": 671
+    },
+    {
+      "path": "website.json",
+      "size": 1508
+    }
+  ]
+}

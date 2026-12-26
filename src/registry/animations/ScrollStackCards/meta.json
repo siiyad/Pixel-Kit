@@ -1,0 +1,33 @@
+{
+  "name": "ScrollStackCards",
+  "slug": "scroll-stack-cards",
+  "category": "animations",
+  "title": "Scroll Stack Cards",
+  "description": "Sticky progressive vertical card stack where scrolling smoothly scales, offsets, and dims underlying cards into a layered deck.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "accentColor": "#8b5cf6",
+    "scaleStep": 0.055,
+    "offsetStep": 14,
+    "dimStrength": 0.16,
+    "cardHeight": 190
+  },
+  "controls": [
+    { "key": "accentColor", "label": "Accent Color", "type": "color" },
+    { "key": "scaleStep", "label": "Scale Depth", "type": "range", "min": 0.02, "max": 0.1, "step": 0.005 },
+    { "key": "offsetStep", "label": "Stack Offset", "type": "range", "min": 6, "max": 28, "step": 2, "unit": "px" },
+    { "key": "dimStrength", "label": "Depth Dim", "type": "range", "min": 0, "max": 0.35, "step": 0.02 },
+    { "key": "cardHeight", "label": "Card Height", "type": "range", "min": 150, "max": 240, "step": 10, "unit": "px" }
+  ],
+  "props": [
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Icon and active layer pill highlight color." },
+    { "name": "scaleStep", "type": "number", "defaultValue": "0.055", "description": "Scale reduction applied per underlying card." },
+    { "name": "offsetStep", "type": "number", "defaultValue": "14", "description": "Vertical sticky top offset between stacked layers in pixels." },
+    { "name": "dimStrength", "type": "number", "defaultValue": "0.16", "description": "Opacity dimming applied per underlying card." },
+    { "name": "cardHeight", "type": "number", "defaultValue": "190", "description": "Minimum height of each stacked card in pixels." }
+  ],
+  "usageTemplate": "import { ScrollStackCards } from '@/components/pixel-kit/ScrollStackCards';\n\nexport function Example() {\n  return (\n    <ScrollStackCards\n      accentColor={{accentColor}}\n      scaleStep={{{scaleStep}}}\n      offsetStep={{{offsetStep}}}\n      dimStrength={{{dimStrength}}}\n      cardHeight={{{cardHeight}}}\n    />\n  );\n}",
+  "promptNotes": "Sticky layered deck inside a self-contained scroll container with ref-driven scale/opacity transforms and quick-jump index pills."
+}

@@ -1,0 +1,36 @@
+{
+  "name": "KineticVariableText",
+  "slug": "kinetic-variable-text",
+  "category": "text-animations",
+  "title": "Kinetic Variable Text",
+  "description": "Proximity-reactive typography wave where individual glyph weight, scale, vertical lift, and tracking morph smoothly near the cursor.",
+  "dependencies": ["motion"],
+  "stageHint": "default",
+  "featured": true,
+  "defaults": {
+    "text": "Move across the letters",
+    "accentColor": "#a78bfa",
+    "radius": 150,
+    "maxScale": 1.42,
+    "weightBoost": 850,
+    "idlePulse": true
+  },
+  "controls": [
+    { "key": "text", "label": "Headline Text", "type": "text" },
+    { "key": "accentColor", "label": "Glow Accent", "type": "color" },
+    { "key": "radius", "label": "Cursor Radius", "type": "range", "min": 60, "max": 320, "step": 10, "unit": "px" },
+    { "key": "maxScale", "label": "Peak Scale", "type": "range", "min": 1.05, "max": 1.9, "step": 0.05 },
+    { "key": "weightBoost", "label": "Peak Weight", "type": "range", "min": 500, "max": 900, "step": 50 },
+    { "key": "idlePulse", "label": "Ambient Wave", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "text", "type": "string", "defaultValue": "\"Move across the letters\"", "description": "Display text rendered as individually animated glyphs." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#a78bfa\"", "description": "Highlight color mixed into glyphs near the cursor." },
+    { "name": "radius", "type": "number", "defaultValue": "150", "description": "Proximity falloff radius in pixels." },
+    { "name": "maxScale", "type": "number", "defaultValue": "1.42", "description": "Peak glyph scale at zero distance." },
+    { "name": "weightBoost", "type": "number", "defaultValue": "850", "description": "Target font weight at peak influence." },
+    { "name": "idlePulse", "type": "boolean", "defaultValue": "true", "description": "Runs a gentle traveling wave while the cursor is outside." }
+  ],
+  "usageTemplate": "import { KineticVariableText } from '@/components/pixel-kit/KineticVariableText';\n\nexport function Example() {\n  return (\n    <KineticVariableText\n      text={{text}}\n      accentColor={{accentColor}}\n      radius={{{radius}}}\n      maxScale={{{maxScale}}}\n      weightBoost={{{weightBoost}}}\n      idlePulse={{{idlePulse}}}\n    />\n  );\n}",
+  "promptNotes": "Drives glyph transforms directly via refs inside requestAnimationFrame with smooth exponential interpolation (zero React re-renders per frame) and honors prefers-reduced-motion."
+}

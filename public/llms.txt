@@ -1,10 +1,14 @@
 # Pixel-Kit
 
-> Animated React components, interactive browser studios, website templates, and an AI-ready 4-variant shadcn-compatible registry.
+> 100% open-source (MIT) animated React components, interactive browser studios, standalone website marketplace with Git download commands, and an AI-ready 4-variant shadcn-compatible registry.
 
 Homepage: https://pixel-kit.pages.dev
+Components Marketplace: https://pixel-kit.pages.dev/components
+Websites Marketplace: https://pixel-kit.pages.dev/templates
 Master Registry JSON: https://pixel-kit.pages.dev/r/registry.json
+Websites Manifest JSON: https://pixel-kit.pages.dev/websites/index.json
 Search Index JSON: https://pixel-kit.pages.dev/search-index.json
+GitHub Repository: https://github.com/siiyad/Pixel-Kit
 
 ## Registry Configuration (components.json)
 ```json
@@ -22,12 +26,16 @@ Search Index JSON: https://pixel-kit.pages.dev/search-index.json
 - `JS-TW` — JavaScript + Tailwind CSS v4
 - `JS-CSS` — JavaScript + standalone CSS stylesheet
 
-## Tools & Templates
+## Tools & Standalone Websites (Git Downloadable)
 - Background Studio: https://pixel-kit.pages.dev/tools/background-studio
 - Center Stage (3D Screenshot Mockups): https://pixel-kit.pages.dev/tools/center-stage
 - Visual Landing Builder: https://pixel-kit.pages.dev/builder
-- Obsidian AI SaaS Template: https://pixel-kit.pages.dev/templates/obsidian-ai (https://pixel-kit.pages.dev/downloads/obsidian-ai.zip)
-- Kinetix Creative Studio Template: https://pixel-kit.pages.dev/templates/kinetix-studio (https://pixel-kit.pages.dev/downloads/kinetix-studio.zip)
+- Chronicle Developer Docs (Developer Docs): https://pixel-kit.pages.dev/templates/chronicle-docs | degit: `npx degit siiyad/Pixel-Kit/websites/chronicle-docs chronicle-docs` | ZIP: https://pixel-kit.pages.dev/downloads/chronicle-docs.zip
+- Kinetix Creative Studio (Creative Agency): https://pixel-kit.pages.dev/templates/kinetix-studio | degit: `npx degit siiyad/Pixel-Kit/websites/kinetix-studio kinetix-studio` | ZIP: https://pixel-kit.pages.dev/downloads/kinetix-studio.zip
+- Lumen Hardware Store (E-Commerce): https://pixel-kit.pages.dev/templates/lumen-commerce | degit: `npx degit siiyad/Pixel-Kit/websites/lumen-commerce lumen-commerce` | ZIP: https://pixel-kit.pages.dev/downloads/lumen-commerce.zip
+- Obsidian AI SaaS (AI / SaaS): https://pixel-kit.pages.dev/templates/obsidian-ai | degit: `npx degit siiyad/Pixel-Kit/websites/obsidian-ai obsidian-ai` | ZIP: https://pixel-kit.pages.dev/downloads/obsidian-ai.zip
+- Pulse Analytics (Analytics): https://pixel-kit.pages.dev/templates/pulse-analytics | degit: `npx degit siiyad/Pixel-Kit/websites/pulse-analytics pulse-analytics` | ZIP: https://pixel-kit.pages.dev/downloads/pulse-analytics.zip
+- Velvet Grid (DevTools): https://pixel-kit.pages.dev/templates/velvet-grid | degit: `npx degit siiyad/Pixel-Kit/websites/velvet-grid velvet-grid` | ZIP: https://pixel-kit.pages.dev/downloads/velvet-grid.zip
 - MCP & Agent Setup Guide: https://pixel-kit.pages.dev/docs/mcp
 
 ## Components
@@ -41,6 +49,24 @@ Resolves words or letters from a soft optical blur into crisp focus with gentle 
 - Dependencies: motion
 - Props: text: string, animateBy: "words" | "chars", direction: "up" | "down", delay: number, blurAmount: number, className: string
 
+### CircularOrbitText (text-animations)
+Continuously orbiting circular SVG badge typography that smoothly accelerates, slows, or reverses direction on hover.
+- Docs: https://pixel-kit.pages.dev/docs/text-animations/circular-orbit-text
+- Install (shadcn): npx shadcn@latest add @pixel-kit/CircularOrbitText-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/CircularOrbitText-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/CircularOrbitText-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: text: string, radius: number, speed: number, hoverBehavior: "slow" | "boost" | "reverse", accentColor: string, showCenterIcon: boolean
+
+### CurvedLoopMarquee (text-animations)
+Interactive SVG curved-path text marquee with smooth drag-to-scrub inertia and configurable wave curvature.
+- Docs: https://pixel-kit.pages.dev/docs/text-animations/curved-loop-marquee
+- Install (shadcn): npx shadcn@latest add @pixel-kit/CurvedLoopMarquee-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/CurvedLoopMarquee-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/CurvedLoopMarquee-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: text: string, curvature: number, speed: number, direction: "left" | "right", accentColor: string, interactive: boolean
+
 ### DecryptedText (text-animations)
 Scrambles glyphs through a configurable cipher alphabet before locking cleanly onto the target copy.
 - Docs: https://pixel-kit.pages.dev/docs/text-animations/decrypted-text
@@ -50,6 +76,42 @@ Scrambles glyphs through a configurable cipher alphabet before locking cleanly o
 - Dependencies: none
 - Props: text: string, speed: number, sequential: boolean, animateOnHover: boolean, characters: string, className: string
 
+### FallingWordPhysics (text-animations)
+Click-to-shatter headline where words detach and fall, spin, and bounce inside the container using 2D gravity and elastic wall physics.
+- Docs: https://pixel-kit.pages.dev/docs/text-animations/falling-word-physics
+- Install (shadcn): npx shadcn@latest add @pixel-kit/FallingWordPhysics-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/FallingWordPhysics-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/FallingWordPhysics-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: text: string, gravity: number, bounciness: number, accentColor: string, trigger: "click" | "hover" | "auto", fontSize: number
+
+### GlitchMatrixText (text-animations)
+High-craft RGB-split and clip-path slice glitch display text supporting idle, hover, and click-burst trigger modes.
+- Docs: https://pixel-kit.pages.dev/docs/text-animations/glitch-matrix-text
+- Install (shadcn): npx shadcn@latest add @pixel-kit/GlitchMatrixText-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/GlitchMatrixText-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/GlitchMatrixText-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: text: string, mode: "idle" | "hover" | "burst", primaryColor: string, secondaryColor: string, intensity: number, speed: number
+
+### GradientBeamText (text-animations)
+Specular metallic and iridescent light sweep gliding smoothly across bold display typography with adjustable angle, width, and speed.
+- Docs: https://pixel-kit.pages.dev/docs/text-animations/gradient-beam-text
+- Install (shadcn): npx shadcn@latest add @pixel-kit/GradientBeamText-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/GradientBeamText-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/GradientBeamText-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: text: string, baseColor: string, accentColor: string, beamColor: string, angle: number, speed: number, beamWidth: number
+
+### KineticVariableText (text-animations)
+Proximity-reactive typography wave where individual glyph weight, scale, vertical lift, and tracking morph smoothly near the cursor.
+- Docs: https://pixel-kit.pages.dev/docs/text-animations/kinetic-variable-text
+- Install (shadcn): npx shadcn@latest add @pixel-kit/KineticVariableText-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/KineticVariableText-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/KineticVariableText-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: text: string, accentColor: string, radius: number, maxScale: number, weightBoost: number, idlePulse: boolean
+
 ### RotatingText (text-animations)
 Cycles a list of phrases inside a smooth spring-masked slot with zero layout jumping.
 - Docs: https://pixel-kit.pages.dev/docs/text-animations/rotating-text
@@ -58,6 +120,24 @@ Cycles a list of phrases inside a smooth spring-masked slot with zero layout jum
 - JSON Variants: https://pixel-kit.pages.dev/r/RotatingText-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
 - Dependencies: motion
 - Props: texts: string[], prefix: string, interval: number, accentColor: string, pauseOnHover: boolean
+
+### ScrambledRevealHeadline (text-animations)
+Multi-pass glyph decoder reveal with directional sweep (left, center, random), custom charset, and accessible label.
+- Docs: https://pixel-kit.pages.dev/docs/text-animations/scrambled-reveal-headline
+- Install (shadcn): npx shadcn@latest add @pixel-kit/ScrambledRevealHeadline-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/ScrambledRevealHeadline-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/ScrambledRevealHeadline-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: text: string, sweep: "left" | "center" | "random", charset: string, speed: number, accentColor: string, loop: boolean
+
+### ScrollVelocityTicker (text-animations)
+Dual opposing typography marquee rows driven dynamically by scroll velocity with smooth spring decay and directional skew.
+- Docs: https://pixel-kit.pages.dev/docs/text-animations/scroll-velocity-ticker
+- Install (shadcn): npx shadcn@latest add @pixel-kit/ScrollVelocityTicker-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/ScrollVelocityTicker-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/ScrollVelocityTicker-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: topText: string, bottomText: string, baseVelocity: number, velocityFactor: number, accentColor: string, skewAmount: number
 
 ### ShinyText (text-animations)
 Sweeps a soft specular light band across display text or release pills using GPU-composited gradients.
@@ -86,6 +166,42 @@ Directional spring entrance wrapper for sections, cards, and callouts with confi
 - Dependencies: motion
 - Props: children: React.ReactNode, direction: "vertical" | "horizontal", distance: number, duration: number, initialScale: number, reverse: boolean
 
+### ClickSparkBurst (animations)
+Ultra-crisp radial HTML5 Canvas spark burst triggered at exact click coordinates with configurable spark count, radius, and easing.
+- Docs: https://pixel-kit.pages.dev/docs/animations/click-spark-burst
+- Install (shadcn): npx shadcn@latest add @pixel-kit/ClickSparkBurst-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/ClickSparkBurst-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/ClickSparkBurst-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: sparkColor: string, sparkCount: number, sparkRadius: number, sparkSize: number, duration: number, easing: "ease-out" | "cubic" | "linear", children: React.ReactNode
+
+### CrosshairFocusGuide (animations)
+Precision architectural X/Y full-container crosshair tracker with live coordinate HUD and damped spring follow.
+- Docs: https://pixel-kit.pages.dev/docs/animations/crosshair-focus-guide
+- Install (shadcn): npx shadcn@latest add @pixel-kit/CrosshairFocusGuide-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/CrosshairFocusGuide-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/CrosshairFocusGuide-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: lineColor: string, stiffness: number, damping: number, showCoords: boolean, lineStyle: "solid" | "dashed"
+
+### CursorRibbonTrail (animations)
+Smooth Verlet-integrated luminous ribbon trail following pointer movement inside a stage with velocity-based width taper.
+- Docs: https://pixel-kit.pages.dev/docs/animations/cursor-ribbon-trail
+- Install (shadcn): npx shadcn@latest add @pixel-kit/CursorRibbonTrail-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/CursorRibbonTrail-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/CursorRibbonTrail-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: primaryColor: string, secondaryColor: string, thickness: number, segmentCount: number, smoothing: number, idleOrbit: boolean
+
+### ElectricBorderWrapper (animations)
+Animated SVG turbulence plasma arc border tracing smoothly around any rounded card container with adjustable chaos, thickness, and color.
+- Docs: https://pixel-kit.pages.dev/docs/animations/electric-border-wrapper
+- Install (shadcn): npx shadcn@latest add @pixel-kit/ElectricBorderWrapper-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/ElectricBorderWrapper-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/ElectricBorderWrapper-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: color: string, chaos: number, speed: number, thickness: number, radius: number, glow: number, children: React.ReactNode
+
 ### FadeContent (animations)
 Soft opacity and optional optical-blur dissolve tailored for quiet editorial transitions.
 - Docs: https://pixel-kit.pages.dev/docs/animations/fade-content
@@ -94,6 +210,15 @@ Soft opacity and optional optical-blur dissolve tailored for quiet editorial tra
 - JSON Variants: https://pixel-kit.pages.dev/r/FadeContent-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
 - Dependencies: motion
 - Props: children: React.ReactNode, blur: boolean, duration: number, delay: number, initialOpacity: number
+
+### GlareSpecularHover (animations)
+Physically-inspired 3D perspective tilt card with directional specular glass glare synchronized to normalized cursor coordinates.
+- Docs: https://pixel-kit.pages.dev/docs/animations/glare-specular-hover
+- Install (shadcn): npx shadcn@latest add @pixel-kit/GlareSpecularHover-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/GlareSpecularHover-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/GlareSpecularHover-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: maxTilt: number, glareOpacity: number, glareColor: string, perspective: number, scale: number, children: React.ReactNode
 
 ### Magnet (animations)
 Pulls any wrapped element toward the pointer within a configurable proximity radius, snapping back smoothly.
@@ -104,6 +229,24 @@ Pulls any wrapped element toward the pointer within a configurable proximity rad
 - Dependencies: none
 - Props: children: React.ReactNode, padding: number, strength: number, disabled: boolean
 
+### PixelDissolveTransition (animations)
+Stateful card swapper that dissolves cleanly between two rich inline-SVG states using randomized staggered pixel blocks.
+- Docs: https://pixel-kit.pages.dev/docs/animations/pixel-dissolve-transition
+- Install (shadcn): npx shadcn@latest add @pixel-kit/PixelDissolveTransition-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/PixelDissolveTransition-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/PixelDissolveTransition-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: gridSize: number, pixelColor: string, secondaryColor: string, duration: number, autoCycle: boolean
+
+### ScrollStackCards (animations)
+Sticky progressive vertical card stack where scrolling smoothly scales, offsets, and dims underlying cards into a layered deck.
+- Docs: https://pixel-kit.pages.dev/docs/animations/scroll-stack-cards
+- Install (shadcn): npx shadcn@latest add @pixel-kit/ScrollStackCards-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/ScrollStackCards-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/ScrollStackCards-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: accentColor: string, scaleStep: number, offsetStep: number, dimStrength: number, cardHeight: number
+
 ### SpotlightCard (animations)
 Projects a subtle cursor-tracking radial light across a dark translucent glass card surface.
 - Docs: https://pixel-kit.pages.dev/docs/animations/spotlight-card
@@ -112,6 +255,15 @@ Projects a subtle cursor-tracking radial light across a dark translucent glass c
 - JSON Variants: https://pixel-kit.pages.dev/r/SpotlightCard-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
 - Dependencies: none
 - Props: children: React.ReactNode, spotlightColor: string, radius: number, intensity: number, className: string
+
+### StickerPeelCard (animations)
+Interactive peel-back sticker card where hovering or clicking curls the top-right corner with dynamic clip-path, sheen, and shadow physics.
+- Docs: https://pixel-kit.pages.dev/docs/animations/sticker-peel-card
+- Install (shadcn): npx shadcn@latest add @pixel-kit/StickerPeelCard-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/StickerPeelCard-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/StickerPeelCard-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: title: string, subtitle: string, accentColor: string, peelAmount: number, sheenIntensity: number
 
 ### TiltCard (animations)
 Applies physically damped 3D perspective tilt with an optional specular glare layer reacting to pointer angle.
@@ -149,6 +301,15 @@ Keyboard-accessible spring slide carousel with smooth directional transitions, d
 - Dependencies: motion, lucide-react
 - Props: slides: CarouselSlide[], autoplay: boolean, interval: number, loop: boolean
 
+### ChromaGridGallery (components)
+Multi-card showcase grid with a soft circular cursor spotlight mask revealing vibrant full color over a desaturated monochrome grid.
+- Docs: https://pixel-kit.pages.dev/docs/components/chroma-grid-gallery
+- Install (shadcn): npx shadcn@latest add @pixel-kit/ChromaGridGallery-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/ChromaGridGallery-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/ChromaGridGallery-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: spotlightRadius: number, columns: number, borderGlow: string, dimOpacity: number
+
 ### Dock (components)
 Floating glass launcher dock with continuous Gaussian cursor magnification and accessible hover tooltips.
 - Docs: https://pixel-kit.pages.dev/docs/components/dock
@@ -157,6 +318,24 @@ Floating glass launcher dock with continuous Gaussian cursor magnification and a
 - JSON Variants: https://pixel-kit.pages.dev/r/Dock-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
 - Dependencies: motion, lucide-react
 - Props: items: DockItem[], baseItemSize: number, magnification: number, distance: number
+
+### ExpandingPillMenu (components)
+Fluid morphing navigation pill that expands smoothly into a multi-link drawer panel with staggered entrances and Escape dismiss.
+- Docs: https://pixel-kit.pages.dev/docs/components/expanding-pill-menu
+- Install (shadcn): npx shadcn@latest add @pixel-kit/ExpandingPillMenu-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/ExpandingPillMenu-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/ExpandingPillMenu-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: label: string, accentColor: string, expandedWidth: number, defaultOpen: boolean
+
+### FluidGlassNavbar (components)
+Refractive frosted-glass floating pill navbar with spring-animated layoutId active indicator and top specular edge rim.
+- Docs: https://pixel-kit.pages.dev/docs/components/fluid-glass-navbar
+- Install (shadcn): npx shadcn@latest add @pixel-kit/FluidGlassNavbar-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/FluidGlassNavbar-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/FluidGlassNavbar-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: brand: string, accentColor: string, blurAmount: number, showCta: boolean, ctaLabel: string
 
 ### Folder (components)
 Interactive 3D glass folder that fans three inner document sheets open on click or keyboard activation.
@@ -167,6 +346,24 @@ Interactive 3D glass folder that fans three inner document sheets open on click 
 - Dependencies: motion
 - Props: color: string, size: number, label: string
 
+### InfiniteMasonryWall (components)
+Responsive animated masonry showcase with staggered Motion reveals, hover sibling-dimming, and crisp card elevation.
+- Docs: https://pixel-kit.pages.dev/docs/components/infinite-masonry-wall
+- Install (shadcn): npx shadcn@latest add @pixel-kit/InfiniteMasonryWall-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/InfiniteMasonryWall-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/InfiniteMasonryWall-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: accentColor: string, dimSiblings: boolean, gap: number, hoverScale: number
+
+### InteractiveCardSwap (components)
+3D stacked card deck where cards cycle automatically or on click with spring depth reordering and fan rotation.
+- Docs: https://pixel-kit.pages.dev/docs/components/interactive-card-swap
+- Install (shadcn): npx shadcn@latest add @pixel-kit/InteractiveCardSwap-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/InteractiveCardSwap-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/InteractiveCardSwap-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: autoPlay: boolean, intervalMs: number, accentColor: string, stackSpread: number, tiltAngle: number
+
 ### MagicBento (components)
 Responsive dark-glass bento grid featuring shared pointer-tracked border luminescence and subtle surface spotlight.
 - Docs: https://pixel-kit.pages.dev/docs/components/magic-bento
@@ -175,6 +372,33 @@ Responsive dark-glass bento grid featuring shared pointer-tracked border lumines
 - JSON Variants: https://pixel-kit.pages.dev/r/MagicBento-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
 - Dependencies: none
 - Props: items: BentoItem[], glowColor: string, spotlightRadius: number, columns: number
+
+### RadialOrbitMenu (components)
+Floating tactile trigger button that fans action items along a customizable arc with spring overshoot and magnetic hover.
+- Docs: https://pixel-kit.pages.dev/docs/components/radial-orbit-menu
+- Install (shadcn): npx shadcn@latest add @pixel-kit/RadialOrbitMenu-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/RadialOrbitMenu-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/RadialOrbitMenu-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: radius: number, spreadAngle: number, accentColor: string, defaultOpen: boolean
+
+### RollingDigitCounter (components)
+Smooth vertical odometer number roller supporting decimals, prefixes, suffixes, and live animated target transitions.
+- Docs: https://pixel-kit.pages.dev/docs/components/rolling-digit-counter
+- Install (shadcn): npx shadcn@latest add @pixel-kit/RollingDigitCounter-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/RollingDigitCounter-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/RollingDigitCounter-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: value: number, decimals: number, prefix: string, suffix: string, accentColor: string, duration: number, showControls: boolean
+
+### TiltedVinylCard (components)
+3D layered media sleeve card with spinning vinyl disc eject on hover, floating Z-depth caption badge, and spring tilt physics.
+- Docs: https://pixel-kit.pages.dev/docs/components/tilted-vinyl-card
+- Install (shadcn): npx shadcn@latest add @pixel-kit/TiltedVinylCard-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/TiltedVinylCard-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/TiltedVinylCard-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: title: string, artist: string, accentColor: string, maxTilt: number, discSpin: boolean
 
 ### CopyCommandPill (micro)
 Translucent CLI pill with one-click clipboard copy, animated check confirmation, and crisp monospaced layout.
@@ -185,6 +409,15 @@ Translucent CLI pill with one-click clipboard copy, animated check confirmation,
 - Dependencies: lucide-react, motion
 - Props: command: string, prefix: string
 
+### DynamicIslandToast (micro)
+Fluid width-and-height morphing status pill cycling cleanly through idle, loading, success, and error states with spring layout physics.
+- Docs: https://pixel-kit.pages.dev/docs/micro/dynamic-island-toast
+- Install (shadcn): npx shadcn@latest add @pixel-kit/DynamicIslandToast-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/DynamicIslandToast-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/DynamicIslandToast-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: initialState: 'idle' | 'loading' | 'success' | 'error', autoCycle: boolean, cycleMs: number, accentColor: string, successColor: string, errorColor: string
+
 ### ElasticToggle (micro)
 Accessible spring-driven switch with subtle thumb stretch on press and crisp state contrast.
 - Docs: https://pixel-kit.pages.dev/docs/micro/elastic-toggle
@@ -193,6 +426,33 @@ Accessible spring-driven switch with subtle thumb stretch on press and crisp sta
 - JSON Variants: https://pixel-kit.pages.dev/r/ElasticToggle-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
 - Dependencies: motion
 - Props: label: string, defaultChecked: boolean, accentColor: string, onChange: (checked: boolean) => void
+
+### GooeyToggleSwitch (micro)
+SVG metaball gooey toggle switch with organic liquid droplet stretch driven by staggered spring physics during state transitions.
+- Docs: https://pixel-kit.pages.dev/docs/micro/gooey-toggle-switch
+- Install (shadcn): npx shadcn@latest add @pixel-kit/GooeyToggleSwitch-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/GooeyToggleSwitch-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/GooeyToggleSwitch-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: label: string, activeColor: string, inactiveColor: string, gooStrength: number, defaultChecked: boolean
+
+### HoldToConfirmButton (micro)
+Tactile press-and-hold action button with smooth progress fill, scale-down tension, and spring morph into a confirmed state.
+- Docs: https://pixel-kit.pages.dev/docs/micro/hold-to-confirm-button
+- Install (shadcn): npx shadcn@latest add @pixel-kit/HoldToConfirmButton-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/HoldToConfirmButton-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/HoldToConfirmButton-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: label: string, confirmedLabel: string, holdMs: number, accentColor: string, successColor: string
+
+### LiquidFillButton (micro)
+Direction-aware tactile button where an organic circular liquid fill expands radially from the exact cursor entry edge.
+- Docs: https://pixel-kit.pages.dev/docs/micro/liquid-fill-button
+- Install (shadcn): npx shadcn@latest add @pixel-kit/LiquidFillButton-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/LiquidFillButton-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/LiquidFillButton-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: label: string, fillColor: string, textColor: string, hoverTextColor: string, duration: number
 
 ### MagneticButton (micro)
 Primary pill button with spring-damped pointer drift and crisp pressed-state feedback.
@@ -212,6 +472,24 @@ Counter-rotating concentric ring indicator rendered purely with lightweight CSS 
 - Dependencies: none
 - Props: size: number, speed: number, color: string, label: string
 
+### SpringRangeSlider (micro)
+Tactile elastic range slider that rubber-bands past its track edges when over-dragged and snaps back with damped spring physics.
+- Docs: https://pixel-kit.pages.dev/docs/micro/spring-range-slider
+- Install (shadcn): npx shadcn@latest add @pixel-kit/SpringRangeSlider-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/SpringRangeSlider-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/SpringRangeSlider-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion
+- Props: label: string, min: number, max: number, step: number, defaultValue: number, accentColor: string, elasticity: number
+
+### StarBorderButton (micro)
+High-craft dark pill button with dual luminous star-beams orbiting smoothly along its crisp rounded border.
+- Docs: https://pixel-kit.pages.dev/docs/micro/star-border-button
+- Install (shadcn): npx shadcn@latest add @pixel-kit/StarBorderButton-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/StarBorderButton-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/StarBorderButton-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: motion, lucide-react
+- Props: label: string, colorA: string, colorB: string, speed: number, borderWidth: number
+
 ### Aurora (backgrounds)
 Flowing multi-band polar aurora canvas with smooth sinusoidal color curtains tuned for obsidian hero stages.
 - Docs: https://pixel-kit.pages.dev/docs/backgrounds/aurora
@@ -221,6 +499,24 @@ Flowing multi-band polar aurora canvas with smooth sinusoidal color curtains tun
 - Dependencies: none
 - Props: colorA: string, colorB: string, colorC: string, speed: number, amplitude: number
 
+### BalatroSwirl (backgrounds)
+OGL hypnotic ink-in-water vortex swirl shader with spin torque, contrast controls, and smooth tri-color blending.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/balatro-swirl
+- Install (shadcn): npx shadcn@latest add @pixel-kit/BalatroSwirl-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/BalatroSwirl-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/BalatroSwirl-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: ogl
+- Props: colorA: string, colorB: string, colorC: string, speed: number, swirlTorque: number, contrast: number, interactive: boolean
+
+### DitherNoise (backgrounds)
+OGL ordered Bayer-matrix retro dithering shader layered over animated domain-warped waves with crisp palette quantization.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/dither-noise
+- Install (shadcn): npx shadcn@latest add @pixel-kit/DitherNoise-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/DitherNoise-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/DitherNoise-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: ogl
+- Props: darkColor: string, midColor: string, accentColor: string, pixelScale: number, speed: number, colorLevels: number, interactive: boolean
+
 ### DotGrid (backgrounds)
 Precision interactive dot matrix that illuminates and scales smoothly near the cursor position.
 - Docs: https://pixel-kit.pages.dev/docs/backgrounds/dot-grid
@@ -229,6 +525,33 @@ Precision interactive dot matrix that illuminates and scales smoothly near the c
 - JSON Variants: https://pixel-kit.pages.dev/r/DotGrid-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
 - Dependencies: none
 - Props: baseColor: string, activeColor: string, gap: number, dotSize: number, proximity: number
+
+### GalaxyVortex (backgrounds)
+OGL GPU spiral starfield vortex with logarithmic nebula arms, multi-depth parallax drift, and subtle cursor gravitational lensing.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/galaxy-vortex
+- Install (shadcn): npx shadcn@latest add @pixel-kit/GalaxyVortex-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/GalaxyVortex-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/GalaxyVortex-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: ogl
+- Props: coreColor: string, armColor: string, dustColor: string, speed: number, starDensity: number, lensStrength: number, interactive: boolean
+
+### GridScan (backgrounds)
+OGL architectural grid with sweeping volumetric laser scanline, radial depth pulse, and smoothed cursor reticle tracking.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/grid-scan
+- Install (shadcn): npx shadcn@latest add @pixel-kit/GridScan-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/GridScan-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/GridScan-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: ogl
+- Props: gridColor: string, scanColor: string, gridScale: number, scanSpeed: number, glowIntensity: number, showReticle: boolean, interactive: boolean
+
+### HyperspeedGrid (backgrounds)
+OGL 3D perspective infinite cyber-grid highway with smooth road curvature, horizon fog, lane light pulses, and pointer-hold velocity warp.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/hyperspeed-grid
+- Install (shadcn): npx shadcn@latest add @pixel-kit/HyperspeedGrid-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/HyperspeedGrid-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/HyperspeedGrid-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: ogl
+- Props: gridColor: string, accentColor: string, fogColor: string, speed: number, curvature: number, intensity: number, interactive: boolean
 
 ### Iridescence (backgrounds)
 Liquid spectral interference field blending prismatic violet, cyan, and obsidian tones with mouse ripple response.
@@ -248,6 +571,15 @@ Atmospheric volumetric beams fanning slowly from an overhead source with additiv
 - Dependencies: none
 - Props: rayColor: string, rayCount: number, speed: number, spread: number
 
+### LiquidChrome (backgrounds)
+OGL metallic liquid mercury shader using domain-warped FBM normals, studio Fresnel reflections, and interactive pointer ripple impulses.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/liquid-chrome
+- Install (shadcn): npx shadcn@latest add @pixel-kit/LiquidChrome-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/LiquidChrome-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/LiquidChrome-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: ogl
+- Props: baseColor: string, highlightColor: string, accentColor: string, speed: number, viscosity: number, rippleStrength: number, interactive: boolean
+
 ### Particles (backgrounds)
 Drifting constellation particle field with distance-linked hairline edges and smooth ambient motion.
 - Docs: https://pixel-kit.pages.dev/docs/backgrounds/particles
@@ -257,6 +589,33 @@ Drifting constellation particle field with distance-linked hairline edges and sm
 - Dependencies: none
 - Props: count: number, speed: number, particleColor: string, linkDistance: number, showLinks: boolean
 
+### PixelBlast (backgrounds)
+Interactive OGL pixel-matrix background that detonates crisp expanding ripple shockwaves on click and pointer drag.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/pixel-blast
+- Install (shadcn): npx shadcn@latest add @pixel-kit/PixelBlast-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/PixelBlast-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/PixelBlast-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: ogl
+- Props: baseColor: string, accentColor: string, blastColor: string, pixelSize: number, speed: number, blastRadius: number, interactive: boolean
+
+### PlasmaWave (backgrounds)
+OGL volumetric layered plasma ribbons with trigonometric domain warping, customizable 3-color palette, and anti-banding film grain.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/plasma-wave
+- Install (shadcn): npx shadcn@latest add @pixel-kit/PlasmaWave-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/PlasmaWave-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/PlasmaWave-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: ogl
+- Props: colorA: string, colorB: string, colorC: string, speed: number, density: number, intensity: number, interactive: boolean
+
+### PrismRefraction (backgrounds)
+Real-time OGL chromatic dispersion prism light field with mouse-steered refraction angle, spectral split, and soft filmic bloom.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/prism-refraction
+- Install (shadcn): npx shadcn@latest add @pixel-kit/PrismRefraction-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/PrismRefraction-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/PrismRefraction-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: ogl
+- Props: primaryColor: string, secondaryColor: string, accentColor: string, dispersion: number, speed: number, intensity: number, interactive: boolean
+
 ### Silk (backgrounds)
 Layered diagonal liquid-silk wave field with soft specular crests and fine grain sheen.
 - Docs: https://pixel-kit.pages.dev/docs/backgrounds/silk
@@ -265,3 +624,21 @@ Layered diagonal liquid-silk wave field with soft specular crests and fine grain
 - JSON Variants: https://pixel-kit.pages.dev/r/Silk-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
 - Dependencies: none
 - Props: color: string, speed: number, scale: number, noiseIntensity: number
+
+### ThreadsFlow (backgrounds)
+OGL sine-harmonic luminous silk wave threads reacting smoothly to pointer repulsion and amplitude tuning.
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/threads-flow
+- Install (shadcn): npx shadcn@latest add @pixel-kit/ThreadsFlow-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/ThreadsFlow-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/ThreadsFlow-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: ogl
+- Props: primaryColor: string, secondaryColor: string, amplitude: number, frequency: number, speed: number, repulsion: number, interactive: boolean
+
+### VelvetAurora (backgrounds)
+OGL WebGL2 domain-warped silk aurora ribbons with specular iridescence, micro film-grain, and mouse-reactive currents
+- Docs: https://pixel-kit.pages.dev/docs/backgrounds/velvet-aurora
+- Install (shadcn): npx shadcn@latest add @pixel-kit/VelvetAurora-TS-TW
+- Install (jsrepo): npx jsrepo add https://pixel-kit.pages.dev/r/VelvetAurora-TS-TW.json
+- JSON Variants: https://pixel-kit.pages.dev/r/VelvetAurora-TS-TW.json | -TS-CSS.json | -JS-TW.json | -JS-CSS.json
+- Dependencies: ogl
+- Props: colorA: string, colorB: string, colorC: string, speed: number, scale: number, noiseIntensity: number, interactive: boolean

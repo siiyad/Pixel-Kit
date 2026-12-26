@@ -1,0 +1,34 @@
+{
+  "name": "GlareSpecularHover",
+  "slug": "glare-specular-hover",
+  "category": "animations",
+  "title": "Glare Specular Hover",
+  "description": "Physically-inspired 3D perspective tilt card with directional specular glass glare synchronized to normalized cursor coordinates.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "maxTilt": 14,
+    "glareOpacity": 0.34,
+    "glareColor": "#d8b4fe",
+    "perspective": 950,
+    "scale": 1.03
+  },
+  "controls": [
+    { "key": "maxTilt", "label": "Max Tilt Angle", "type": "range", "min": 4, "max": 28, "step": 1, "unit": "°" },
+    { "key": "glareOpacity", "label": "Glare Strength", "type": "range", "min": 0.1, "max": 0.75, "step": 0.02 },
+    { "key": "glareColor", "label": "Specular Tint", "type": "color" },
+    { "key": "perspective", "label": "Perspective", "type": "range", "min": 500, "max": 1600, "step": 50, "unit": "px" },
+    { "key": "scale", "label": "Hover Scale", "type": "range", "min": 1, "max": 1.12, "step": 0.01 }
+  ],
+  "props": [
+    { "name": "maxTilt", "type": "number", "defaultValue": "14", "description": "Maximum pitch and yaw tilt in degrees." },
+    { "name": "glareOpacity", "type": "number", "defaultValue": "0.34", "description": "Peak screen-blended specular highlight opacity." },
+    { "name": "glareColor", "type": "string", "defaultValue": "\"#d8b4fe\"", "description": "Color of the directional glare hotspot." },
+    { "name": "perspective", "type": "number", "defaultValue": "950", "description": "CSS 3D perspective depth in pixels." },
+    { "name": "scale", "type": "number", "defaultValue": "1.03", "description": "Spring scale factor applied on hover." },
+    { "name": "children", "type": "React.ReactNode", "defaultValue": "demo card", "description": "Optional card body elevated along Z." }
+  ],
+  "usageTemplate": "import { GlareSpecularHover } from '@/components/pixel-kit/GlareSpecularHover';\n\nexport function Example() {\n  return (\n    <GlareSpecularHover\n      maxTilt={{{maxTilt}}}\n      glareOpacity={{{glareOpacity}}}\n      glareColor={{glareColor}}\n      perspective={{{perspective}}}\n      scale={{{scale}}}\n    />\n  );\n}",
+  "promptNotes": "Drives 3D rotation and radial-gradient glare position with motion/react useMotionValue + useSpring + useMotionTemplate for zero per-frame React re-renders."
+}

@@ -1,0 +1,34 @@
+{
+  "name": "DynamicIslandToast",
+  "slug": "dynamic-island-toast",
+  "category": "micro",
+  "title": "Dynamic Island Toast",
+  "description": "Fluid width-and-height morphing status pill cycling cleanly through idle, loading, success, and error states with spring layout physics.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "autoCycle": true,
+    "cycleMs": 2400,
+    "accentColor": "#8b5cf6",
+    "successColor": "#10b981",
+    "errorColor": "#f43f5e"
+  },
+  "controls": [
+    { "key": "autoCycle", "label": "Auto Cycle", "type": "boolean" },
+    { "key": "cycleMs", "label": "Cycle Interval", "type": "range", "min": 1400, "max": 5000, "step": 200, "unit": "ms" },
+    { "key": "accentColor", "label": "Accent Color", "type": "color" },
+    { "key": "successColor", "label": "Success Color", "type": "color" },
+    { "key": "errorColor", "label": "Error Color", "type": "color" }
+  ],
+  "props": [
+    { "name": "initialState", "type": "'idle' | 'loading' | 'success' | 'error'", "defaultValue": "\"idle\"", "description": "Initial status state rendered inside the pill." },
+    { "name": "autoCycle", "type": "boolean", "defaultValue": "true", "description": "Automatically cycles across all four status states." },
+    { "name": "cycleMs", "type": "number", "defaultValue": "2400", "description": "Interval duration between automatic status transitions." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Idle and loading state glow and spinner accent." },
+    { "name": "successColor", "type": "string", "defaultValue": "\"#10b981\"", "description": "Success icon and badge highlight color." },
+    { "name": "errorColor", "type": "string", "defaultValue": "\"#f43f5e\"", "description": "Error warning and retry action color." }
+  ],
+  "usageTemplate": "import { DynamicIslandToast } from '@/components/pixel-kit/DynamicIslandToast';\n\nexport function Example() {\n  return (\n    <DynamicIslandToast\n      autoCycle={{{autoCycle}}}\n      cycleMs={{{cycleMs}}}\n      accentColor={{accentColor}}\n      successColor={{successColor}}\n      errorColor={{errorColor}}\n    />\n  );\n}",
+  "promptNotes": "Uses Framer Motion layout springs with AnimatePresence mode='wait' so the pill smoothly reshapes dimensions across idle, loading, success, and error states while pausing on hover."
+}

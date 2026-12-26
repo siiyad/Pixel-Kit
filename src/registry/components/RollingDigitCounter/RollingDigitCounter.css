@@ -1,0 +1,86 @@
+.pk-odometer-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  user-select: none;
+}
+
+.pk-odometer-box {
+  display: inline-flex;
+  align-items: baseline;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(13, 9, 28, 0.9);
+  padding: 1.25rem 2rem;
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: 800;
+  color: #ffffff;
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.48);
+}
+
+.pk-odometer-prefix {
+  margin-right: 0.35rem;
+  font-size: 0.6em;
+  font-weight: 700;
+}
+
+.pk-odometer-digits {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.pk-odometer-col {
+  position: relative;
+  display: inline-block;
+  width: 0.65em;
+  height: 1.15em;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.pk-odometer-strip {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15em;
+}
+
+.pk-odometer-digit {
+  display: block;
+  height: 1.15em;
+  text-align: center;
+}
+
+.pk-odometer-sep {
+  display: inline-block;
+  padding: 0 0.04em;
+}
+
+.pk-odometer-suffix {
+  margin-left: 0.35rem;
+  font-size: 0.48em;
+  font-weight: 600;
+  color: #a19cb8;
+}
+
+.pk-odometer-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pk-odometer-btn {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.375rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #d7d2ec;
+  cursor: pointer;
+}
+
+.pk-odometer-btn.is-accent {
+  color: #ffffff;
+  font-weight: 600;
+}

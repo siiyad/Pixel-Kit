@@ -1,21 +1,21 @@
 import { notFound } from 'next/navigation';
 import { TemplateDetailClient } from '@/components/TemplateDetailClient';
-import { TEMPLATES } from '@/lib/catalog';
+import { getAllTemplates, getTemplateBySlug } from '@/lib/templates';
 
 export function generateStaticParams() {
-  return TEMPLATES.map((t) => ({ slug: t.slug }));
+  return getAllTemplates().map((t) => ({ slug: t.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const tpl = TEMPLATES.find((t) => t.slug === slug);
+  const tpl = getTemplateBySlug(slug);
   if (!tpl) return {};
   return { title: `${tpl.name} Template — Pixel-Kit`, description: tpl.description };
 }
 
 export default async function TemplateDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const tpl = TEMPLATES.find((t) => t.slug === slug);
+  const tpl = getTemplateBySlug(slug);
   if (!tpl) notFound();
   return <TemplateDetailClient template={tpl} />;
 }

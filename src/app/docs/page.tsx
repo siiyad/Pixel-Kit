@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-import { CATEGORIES, REGISTRY_ORDER } from '@/lib/catalog';
+import { CATEGORIES } from '@/lib/catalog';
+import { GENERATED_REGISTRY_ORDER } from '@/generated/registry-index';
 
 export default function DocsIndexPage() {
   return (
@@ -10,12 +11,15 @@ export default function DocsIndexPage() {
           Introduction
         </h1>
         <p className="text-base leading-relaxed text-[#a19cb8]">
-          Pixel-Kit is an animated React component library, interactive browser studio suite, and static-first UI registry engineered for high-contrast dark-glass websites. Every component ships in four clean variants—TypeScript or JavaScript, Tailwind CSS v4 or plain scoped CSS—generated directly from a single source directory.
+          Pixel-Kit is a 100% free, MIT open-source animated React component library, interactive browser studio suite, and Git-downloadable website marketplace. Every component ships in four clean variants—TypeScript or JavaScript, Tailwind CSS v4 or plain scoped CSS—with zero Pro paywalls.
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
-          <Link href="/docs/get-started/installation" className="pk-btn-primary">
-            Installation Guide
+          <Link href="/components" className="pk-btn-primary">
+            Browse Components ({GENERATED_REGISTRY_ORDER.length})
             <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link href="/templates" className="pk-btn-ghost">
+            Websites Marketplace
           </Link>
           <Link href="/docs/mcp" className="pk-btn-ghost">
             MCP &amp; Agent Kit
@@ -25,8 +29,8 @@ export default function DocsIndexPage() {
 
       <section className="grid gap-4 sm:grid-cols-2">
         {CATEGORIES.map((category) => {
-          const count = REGISTRY_ORDER.filter((i) => i.category === category.slug).length;
-          const first = REGISTRY_ORDER.find((i) => i.category === category.slug);
+          const count = GENERATED_REGISTRY_ORDER.filter((i) => i.category === category.slug).length;
+          const first = GENERATED_REGISTRY_ORDER.find((i) => i.category === category.slug);
           return (
             <Link
               key={category.slug}

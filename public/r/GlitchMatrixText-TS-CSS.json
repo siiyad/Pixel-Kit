@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "GlitchMatrixText-TS-CSS",
+  "type": "registry:component",
+  "title": "Glitch Matrix Text (TS-CSS)",
+  "description": "High-craft RGB-split and clip-path slice glitch display text supporting idle, hover, and click-burst trigger modes.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/GlitchMatrixText.tsx",
+      "content": "'use client';\n\nimport { useReducedMotion } from 'motion/react';\nimport { useCallback, useEffect, useRef } from 'react';\nimport './GlitchMatrixText.css';\n\nexport interface GlitchMatrixTextProps {\n  text?: string;\n  mode?: 'idle' | 'hover' | 'burst';\n  primaryColor?: string;\n  secondaryColor?: string;\n  intensity?: number;\n  speed?: number;\n  className?: string;\n}\n\nexport function GlitchMatrixText({\n  text = 'SIGNAL INTERFERENCE',\n  mode = 'idle',\n  primaryColor = '#38bdf8',\n  secondaryColor = '#f472b6',\n  intensity = 1.0,\n  speed = 1.0,\n  className = '',\n}: GlitchMatrixTextProps) {\n  const layerARef = useRef<HTMLSpanElement | null>(null);\n  const layerBRef = useRef<HTMLSpanElement | null>(null);\n  const baseRef = useRef<HTMLSpanElement | null>(null);\n  const hoveredRef = useRef(false);\n  const burstUntilRef = useRef(0);\n  const prefersReduced = useReducedMotion();\n\n  const triggerBurst = useCallback(() => {\n    burstUntilRef.current = performance.now() + 950;\n  }, []);\n\n  useEffect(() => {\n    if (mode === 'burst') triggerBurst();\n  }, [mode, triggerBurst]);\n\n  useEffect(() => {\n    let rafId = 0;\n    let lastSliceAt = 0;\n\n    const resetLayers = () => {\n      if (layerARef.current) {\n        layerARef.current.style.opacity = '0';\n        layerARef.current.style.transform = 'translate3d(0,0,0)';\n      }\n      if (layerBRef.current) {\n        layerBRef.current.style.opacity = '0';\n        layerBRef.current.style.transform = 'translate3d(0,0,0)';\n      }\n      if (baseRef.current) {\n        baseRef.current.style.transform = 'translate3d(0,0,0)';\n      }\n    };\n\n    const tick = (now: number) => {\n      if (prefersReduced) {\n        resetLayers();\n        return;\n      }\n\n      const interval = Math.max(45, 110 / Math.max(speed, 0.3));\n      const bursting = now < burstUntilRef.current;\n      const idleActive = mode === 'idle' && Math.sin(now * 0.0022 * speed) > -0.15;\n      const hoverActive = mode === 'hover' && hoveredRef.current;\n      const shouldGlitch = bursting || idleActive || hoverActive;\n\n      if (!shouldGlitch) {\n        resetLayers();\n      } else if (now - lastSliceAt >= interval) {\n        lastSliceAt = now;\n        const amp = intensity * (bursting ? 1.45 : 1.0);\n        const topA = Math.floor(Math.random() * 64);\n        const bottomA = Math.max(5, 100 - topA - Math.floor(14 + Math.random() * 28));\n        const topB = Math.floor(Math.random() * 72);\n        const bottomB = Math.max(5, 100 - topB - Math.floor(12 + Math.random() * 24));\n        const shiftA = (Math.random() * 14 - 7) * amp;\n        const shiftB = (Math.random() * 14 - 7) * amp;\n        const jitterX = (Math.random() * 4 - 2) * amp;\n\n        if (layerARef.current) {\n          layerARef.current.style.opacity = String(Math.min(0.95, 0.65 * amp));\n          layerARef.current.style.clipPath = `inset(${topA}% 0 ${bottomA}% 0)`;\n          layerARef.current.style.transform = `translate3d(${shiftA.toFixed(1)}px, ${(Math.random() * 2 - 1).toFixed(1)}px, 0)`;\n        }\n        if (layerBRef.current) {\n          layerBRef.current.style.opacity = String(Math.min(0.95, 0.65 * amp));\n          layerBRef.current.style.clipPath = `inset(${topB}% 0 ${bottomB}% 0)`;\n          layerBRef.current.style.transform = `translate3d(${shiftB.toFixed(1)}px, ${(Math.random() * 2 - 1).toFixed(1)}px, 0)`;\n        }\n        if (baseRef.current) {\n          baseRef.current.style.transform = `translate3d(${jitterX.toFixed(1)}px, 0, 0)`;\n        }\n      }\n\n      rafId = window.requestAnimationFrame(tick);\n    };\n\n    rafId = window.requestAnimationFrame(tick);\n    return () => window.cancelAnimationFrame(rafId);\n  }, [mode, intensity, speed, prefersReduced]);\n\n  return (\n    <button\n      type=\"button\"\n      onPointerEnter={() => {\n        hoveredRef.current = true;\n        if (mode === 'hover') triggerBurst();\n      }}\n      onPointerLeave={() => {\n        hoveredRef.current = false;\n      }}\n      onClick={triggerBurst}\n      aria-label={text}\n      className={`pk-glitch-matrix ${className}`}\n    >\n      <span ref={baseRef} className=\"pk-glitch-layer\" aria-hidden=\"true\">\n        {text}\n      </span>\n      <span\n        ref={layerARef}\n        className=\"pk-glitch-layer pk-glitch-split\"\n        style={{ color: primaryColor }}\n        aria-hidden=\"true\"\n      >\n        {text}\n      </span>\n      <span\n        ref={layerBRef}\n        className=\"pk-glitch-layer pk-glitch-split\"\n        style={{ color: secondaryColor }}\n        aria-hidden=\"true\"\n      >\n        {text}\n      </span>\n    </button>\n  );\n}\n\nexport default GlitchMatrixText;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/GlitchMatrixText.tsx"
+    },
+    {
+      "path": "components/pixel-kit/GlitchMatrixText.css",
+      "content": ".pk-glitch-matrix {\n  position: relative;\n  display: inline-grid;\n  place-items: center;\n  padding: 0.75rem 1rem;\n  border: 0;\n  background: transparent;\n  color: #ffffff;\n  font-size: clamp(1.85rem, 4.4vw, 3rem);\n  font-weight: 800;\n  text-transform: uppercase;\n  letter-spacing: 0.06em;\n  text-align: center;\n  cursor: pointer;\n  user-select: none;\n}\n\n.pk-glitch-layer {\n  grid-column: 1;\n  grid-row: 1;\n  will-change: transform;\n}\n\n.pk-glitch-split {\n  pointer-events: none;\n  opacity: 0;\n  mix-blend-mode: screen;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/GlitchMatrixText.css"
+    }
+  ],
+  "meta": {
+    "category": "text-animations",
+    "slug": "glitch-matrix-text",
+    "flavor": "TS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/text-animations/glitch-matrix-text"
+  }
+}

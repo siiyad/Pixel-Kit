@@ -1,0 +1,98 @@
+.pk-scroll-stack {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+}
+
+.pk-scroll-stack-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  color: #a19cb8;
+}
+
+.pk-scroll-stack-pills {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.pk-scroll-stack-pill {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.15rem 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pk-scroll-stack-viewport {
+  position: relative;
+  height: 320px;
+  width: 100%;
+  overflow-y: auto;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 4, 18, 0.8);
+  padding: 1rem 1rem 6rem;
+}
+
+.pk-scroll-stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+.pk-scroll-stack-card {
+  position: sticky;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, #161028, #0b0718);
+  padding: 1.5rem;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.pk-scroll-stack-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pk-scroll-stack-icon {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.pk-scroll-stack-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #a19cb8;
+}
+
+.pk-scroll-stack-copy h3 {
+  margin: 1rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pk-scroll-stack-copy p {
+  margin: 0.375rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: #a19cb8;
+}

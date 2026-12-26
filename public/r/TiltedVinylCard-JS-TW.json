@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "TiltedVinylCard-JS-TW",
+  "type": "registry:component",
+  "title": "Tilted Vinyl Card (JS-TW)",
+  "description": "3D layered media sleeve card with spinning vinyl disc eject on hover, floating Z-depth caption badge, and spring tilt physics.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/TiltedVinylCard.jsx",
+      "content": "'use client';\n\nimport { Disc3 } from 'lucide-react';\nimport { motion, useMotionValue, useSpring } from 'motion/react';\nimport { useRef, useState } from 'react';\n\nexport function TiltedVinylCard({\n  title = 'Midnight Optics',\n  artist = 'Pixel-Kit Editions',\n  accentColor = '#8b5cf6',\n  maxTilt = 12,\n  discSpin = true,\n  className = '',\n}) {\n  const ref = useRef(null);\n  const [hovered, setHovered] = useState(false);\n\n  const rx = useMotionValue(0);\n  const ry = useMotionValue(0);\n  const srx = useSpring(rx, { stiffness: 260, damping: 24 });\n  const sry = useSpring(ry, { stiffness: 260, damping: 24 });\n\n  const handleMove = (e) => {\n    const el = ref.current;\n    if (!el) return;\n    const rect = el.getBoundingClientRect();\n    const nx = (e.clientX - rect.left) / rect.width;\n    const ny = (e.clientY - rect.top) / rect.height;\n    ry.set((nx - 0.5) * maxTilt * 2);\n    rx.set((0.5 - ny) * maxTilt * 2);\n  };\n\n  const handleLeave = () => {\n    setHovered(false);\n    rx.set(0);\n    ry.set(0);\n  };\n\n  return (\n    <div style={{ perspective: '950px' }} className={`inline-flex items-center justify-center py-4 pr-12 ${className}`}>\n      <motion.div\n        ref={ref}\n        onPointerEnter={() => setHovered(true)}\n        onPointerMove={handleMove}\n        onPointerLeave={handleLeave}\n        style={{ rotateX: srx, rotateY: sry, transformStyle: 'preserve-3d' }}\n        className=\"relative h-[220px] w-[220px] cursor-pointer\"\n      >\n        <motion.div\n          animate={{ x: hovered ? 86 : 36, rotate: discSpin ? 360 : 0 }}\n          transition={{\n            x: { type: 'spring', stiffness: 220, damping: 24 },\n            rotate: { duration: 10, repeat: Infinity, ease: 'linear' },\n          }}\n          className=\"absolute inset-y-3 right-0 flex w-[196px] items-center justify-center rounded-full border border-white/15 bg-[repeating-radial-gradient(circle,#14111f_0px,#14111f_4px,#0b0814_5px,#0b0814_8px)] shadow-[0_18px_40px_rgba(0,0,0,0.65)]\"\n          aria-hidden=\"true\"\n        >\n          <div\n            className=\"flex h-16 w-16 items-center justify-center rounded-full border border-white/25\"\n            style={{ background: `radial-gradient(circle at 35% 35%, ${accentColor}, #1e133a)` }}\n          >\n            <div className=\"h-3.5 w-3.5 rounded-full border border-white/40 bg-[#060010]\" />\n          </div>\n        </motion.div>\n\n        <div\n          style={{ background: `linear-gradient(145deg, #1b1236 0%, #0d0819 55%, ${accentColor}38 100%)` }}\n          className=\"relative z-10 flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/18 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.6)]\"\n        >\n          <div className=\"flex items-center justify-between text-[#c4b5fd]\">\n            <Disc3 className=\"h-4 w-4\" style={{ color: accentColor }} />\n            <span className=\"font-mono text-[10px] tracking-widest text-white/60\">LP 04</span>\n          </div>\n          <div style={{ transform: 'translateZ(26px)' }} className=\"space-y-1\">\n            <h3 className=\"font-[family-name:var(--font-display)] text-lg font-bold leading-tight text-white\">{title}</h3>\n            <p className=\"text-xs text-[#a19cb8]\">{artist}</p>\n          </div>\n        </div>\n\n        <div\n          style={{ transform: 'translateZ(42px)', borderColor: `${accentColor}66` }}\n          className=\"pointer-events-none absolute -bottom-3 -left-3 z-20 rounded-full border bg-[#0c0818]/92 px-3 py-1 font-mono text-[10px] text-[#e4ddff] shadow-lg backdrop-blur-md\"\n        >\n          {hovered ? 'NOW SPINNING' : 'HOVER TO EJECT'}\n        </div>\n      </motion.div>\n    </div>\n  );\n}\n\nexport default TiltedVinylCard;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/TiltedVinylCard.jsx"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "tilted-vinyl-card",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/tilted-vinyl-card"
+  }
+}

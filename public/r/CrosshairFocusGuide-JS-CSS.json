@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "CrosshairFocusGuide-JS-CSS",
+  "type": "registry:component",
+  "title": "Crosshair Focus Guide (JS-CSS)",
+  "description": "Precision architectural X/Y full-container crosshair tracker with live coordinate HUD and damped spring follow.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/CrosshairFocusGuide.jsx",
+      "content": "'use client';\n\nimport { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';\nimport { useRef, useState } from 'react';\nimport './CrosshairFocusGuide.css';\n\nexport function CrosshairFocusGuide({\n  lineColor = '#38bdf8',\n  stiffness = 320,\n  damping = 30,\n  showCoords = true,\n  lineStyle = 'dashed',\n  children,\n  className = '',\n}) {\n  const containerRef = useRef(null);\n  const prefersReduced = useReducedMotion();\n  const [coords, setCoords] = useState({ x: 50, y: 50 });\n  const [active, setActive] = useState(false);\n\n  const rawX = useMotionValue(260);\n  const rawY = useMotionValue(180);\n  const smoothX = useSpring(rawX, { stiffness, damping });\n  const smoothY = useSpring(rawY, { stiffness, damping });\n\n  const handleMove = (e) => {\n    const el = containerRef.current;\n    if (!el) return;\n    const rect = el.getBoundingClientRect();\n    const lx = Math.max(0, Math.min(rect.width, e.clientX - rect.left));\n    const ly = Math.max(0, Math.min(rect.height, e.clientY - rect.top));\n    if (prefersReduced) {\n      rawX.jump(lx);\n      rawY.jump(ly);\n    } else {\n      rawX.set(lx);\n      rawY.set(ly);\n    }\n    setCoords({ x: Math.round(lx), y: Math.round(ly) });\n    if (!active) setActive(true);\n  };\n\n  const borderStyle = lineStyle === 'dashed' ? 'dashed' : 'solid';\n\n  return (\n    <div\n      ref={containerRef}\n      onPointerMove={handleMove}\n      onPointerEnter={() => setActive(true)}\n      onPointerLeave={() => setActive(false)}\n      className={`pk-crosshair ${className}`}\n    >\n      <motion.div\n        style={{ x: smoothX, borderLeft: `1px ${borderStyle} ${lineColor}`, opacity: active ? 0.72 : 0.3 }}\n        className=\"pk-crosshair-v\"\n        aria-hidden=\"true\"\n      />\n      <motion.div\n        style={{ y: smoothY, borderTop: `1px ${borderStyle} ${lineColor}`, opacity: active ? 0.72 : 0.3 }}\n        className=\"pk-crosshair-h\"\n        aria-hidden=\"true\"\n      />\n      <motion.div style={{ x: smoothX, y: smoothY, borderColor: lineColor }} className=\"pk-crosshair-ring\" aria-hidden=\"true\">\n        <span className=\"pk-crosshair-dot\" style={{ backgroundColor: lineColor }} />\n      </motion.div>\n      {showCoords && (\n        <div className=\"pk-crosshair-hud\" style={{ borderColor: `${lineColor}44` }}>\n          <span>X <strong style={{ color: lineColor }}>{String(coords.x).padStart(3, '0')}</strong></span>\n          <span className=\"pk-crosshair-sep\">|</span>\n          <span>Y <strong style={{ color: lineColor }}>{String(coords.y).padStart(3, '0')}</strong></span>\n        </div>\n      )}\n      <div className=\"pk-crosshair-content\">\n        {children ?? (\n          <div className=\"pk-crosshair-card\">\n            <p className=\"pk-crosshair-title\">Precision Alignment Field</p>\n            <p className=\"pk-crosshair-sub\">Spring-damped X/Y axis guide with live viewport HUD</p>\n          </div>\n        )}\n      </div>\n    </div>\n  );\n}\n\nexport default CrosshairFocusGuide;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/CrosshairFocusGuide.jsx"
+    },
+    {
+      "path": "components/pixel-kit/CrosshairFocusGuide.css",
+      "content": ".pk-crosshair {\n  position: relative;\n  display: flex;\n  height: 100%;\n  width: 100%;\n  cursor: crosshair;\n  align-items: center;\n  justify-content: center;\n  overflow: hidden;\n  background: rgba(7, 3, 18, 0.85);\n  user-select: none;\n}\n\n.pk-crosshair-v {\n  pointer-events: none;\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 0;\n  width: 0;\n  transition: opacity 200ms ease;\n}\n\n.pk-crosshair-h {\n  pointer-events: none;\n  position: absolute;\n  left: 0;\n  right: 0;\n  top: 0;\n  height: 0;\n  transition: opacity 200ms ease;\n}\n\n.pk-crosshair-ring {\n  pointer-events: none;\n  position: absolute;\n  top: 0;\n  left: 0;\n  margin: -14px 0 0 -14px;\n  width: 28px;\n  height: 28px;\n  border-radius: 9999px;\n  border: 1px solid;\n  box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);\n}\n\n.pk-crosshair-dot {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 6px;\n  height: 6px;\n  border-radius: 9999px;\n  transform: translate(-50%, -50%);\n}\n\n.pk-crosshair-hud {\n  pointer-events: none;\n  position: absolute;\n  right: 1rem;\n  bottom: 1rem;\n  display: flex;\n  align-items: center;\n  gap: 0.75rem;\n  border-radius: 9999px;\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  background: rgba(12, 8, 24, 0.9);\n  padding: 0.35rem 0.85rem;\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n  font-size: 11px;\n  color: #e4ddff;\n  backdrop-filter: blur(12px);\n}\n\n.pk-crosshair-sep {\n  opacity: 0.22;\n}\n\n.pk-crosshair-content {\n  position: relative;\n  z-index: 2;\n  text-align: center;\n}\n\n.pk-crosshair-card {\n  border-radius: 1rem;\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  background: rgba(14, 9, 28, 0.75);\n  padding: 1.25rem 1.75rem;\n  backdrop-filter: blur(12px);\n}\n\n.pk-crosshair-title {\n  margin: 0;\n  font-size: 1.125rem;\n  font-weight: 600;\n  color: #ffffff;\n}\n\n.pk-crosshair-sub {\n  margin: 0.25rem 0 0;\n  font-size: 0.75rem;\n  color: #a19cb8;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/CrosshairFocusGuide.css"
+    }
+  ],
+  "meta": {
+    "category": "animations",
+    "slug": "crosshair-focus-guide",
+    "flavor": "JS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/animations/crosshair-focus-guide"
+  }
+}

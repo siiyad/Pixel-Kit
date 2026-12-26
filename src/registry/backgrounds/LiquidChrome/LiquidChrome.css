@@ -1,0 +1,13 @@
+.pk-liquid-chrome {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #060010;
+}
+
+.pk-liquid-chrome canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

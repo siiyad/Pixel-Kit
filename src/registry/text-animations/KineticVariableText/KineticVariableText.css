@@ -1,0 +1,29 @@
+.pk-kinetic-var-text {
+  display: flex;
+  min-height: 140px;
+  width: 100%;
+  cursor: default;
+  user-select: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.pk-kinetic-var-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.pk-kinetic-var-glyph {
+  display: inline-block;
+  transform-origin: bottom center;
+  will-change: transform;
+}

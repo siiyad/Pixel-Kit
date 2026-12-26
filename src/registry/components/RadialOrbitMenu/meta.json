@@ -1,0 +1,30 @@
+{
+  "name": "RadialOrbitMenu",
+  "slug": "radial-orbit-menu",
+  "category": "components",
+  "title": "Radial Orbit Menu",
+  "description": "Floating tactile trigger button that fans action items along a customizable arc with spring overshoot and magnetic hover.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "radius": 96,
+    "spreadAngle": 220,
+    "accentColor": "#8b5cf6",
+    "defaultOpen": true
+  },
+  "controls": [
+    { "key": "radius", "label": "Orbit Radius", "type": "range", "min": 60, "max": 124, "step": 4, "unit": "px" },
+    { "key": "spreadAngle", "label": "Arc Spread", "type": "range", "min": 90, "max": 300, "step": 10, "unit": "°" },
+    { "key": "accentColor", "label": "Accent Color", "type": "color" },
+    { "key": "defaultOpen", "label": "Start Expanded", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "radius", "type": "number", "defaultValue": "96", "description": "Radial expansion distance in pixels." },
+    { "name": "spreadAngle", "type": "number", "defaultValue": "220", "description": "Angular arc across which actions fan out." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Trigger gradient and satellite border tint." },
+    { "name": "defaultOpen", "type": "boolean", "defaultValue": "true", "description": "Controls whether actions start fanned out." }
+  ],
+  "usageTemplate": "import { RadialOrbitMenu } from '@/components/pixel-kit/RadialOrbitMenu';\n\nexport function Example() {\n  return (\n    <RadialOrbitMenu\n      radius={{{radius}}}\n      spreadAngle={{{spreadAngle}}}\n      accentColor={{accentColor}}\n      defaultOpen={{{defaultOpen}}}\n    />\n  );\n}",
+  "promptNotes": "Computes polar action offsets around a central rotating trigger with spring overshoot delays and accessible aria labels."
+}

@@ -1,0 +1,37 @@
+{
+  "name": "BalatroSwirl",
+  "slug": "balatro-swirl",
+  "category": "backgrounds",
+  "title": "Balatro Swirl",
+  "description": "OGL hypnotic ink-in-water vortex swirl shader with spin torque, contrast controls, and smooth tri-color blending.",
+  "dependencies": ["ogl"],
+  "stageHint": "fill",
+  "featured": true,
+  "defaults": {
+    "colorA": "#7c3aed",
+    "colorB": "#ec4899",
+    "colorC": "#0f0728",
+    "speed": 0.95,
+    "swirlTorque": 1.4,
+    "contrast": 1.65
+  },
+  "controls": [
+    { "key": "colorA", "label": "Primary Ink", "type": "color" },
+    { "key": "colorB", "label": "Secondary Ink", "type": "color" },
+    { "key": "colorC", "label": "Obsidian Base", "type": "color" },
+    { "key": "speed", "label": "Swirl Speed", "type": "range", "min": 0.1, "max": 2.4, "step": 0.05 },
+    { "key": "swirlTorque", "label": "Spin Torque", "type": "range", "min": 0, "max": 3, "step": 0.05 },
+    { "key": "contrast", "label": "Band Contrast", "type": "range", "min": 0.8, "max": 3.2, "step": 0.05 }
+  ],
+  "props": [
+    { "name": "colorA", "type": "string", "defaultValue": "\"#7c3aed\"", "description": "Primary vortex ink hue." },
+    { "name": "colorB", "type": "string", "defaultValue": "\"#ec4899\"", "description": "Counter-swirling highlight ink hue." },
+    { "name": "colorC", "type": "string", "defaultValue": "\"#0f0728\"", "description": "Deep liquid base tint." },
+    { "name": "speed", "type": "number", "defaultValue": "0.95", "description": "Animation drift and rotation multiplier." },
+    { "name": "swirlTorque", "type": "number", "defaultValue": "1.4", "description": "Radial angular twist applied around the vortex eye." },
+    { "name": "contrast", "type": "number", "defaultValue": "1.65", "description": "Sharpness exponent of the ink ribbon bands." },
+    { "name": "interactive", "type": "boolean", "defaultValue": "true", "description": "Drifts the vortex eye gently toward the pointer." }
+  ],
+  "usageTemplate": "import { BalatroSwirl } from '@/components/pixel-kit/BalatroSwirl';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[420px] w-full overflow-hidden rounded-3xl\">\n      <BalatroSwirl\n        colorA={{colorA}}\n        colorB={{colorB}}\n        colorC={{colorC}}\n        speed={{{speed}}}\n        swirlTorque={{{swirlTorque}}}\n        contrast={{{contrast}}}\n      />\n    </div>\n  );\n}",
+  "promptNotes": "Polar vortex twist followed by a 5-iteration trigonometric ink-in-water warp, vein highlights, filmic tone-mapping, and subtle film grain."
+}

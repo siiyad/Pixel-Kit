@@ -1,0 +1,33 @@
+{
+  "name": "StarBorderButton",
+  "slug": "star-border-button",
+  "category": "micro",
+  "title": "Star Border Button",
+  "description": "High-craft dark pill button with dual luminous star-beams orbiting smoothly along its crisp rounded border.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": true,
+  "defaults": {
+    "label": "Launch Studio",
+    "colorA": "#a78bfa",
+    "colorB": "#38bdf8",
+    "speed": 4,
+    "borderWidth": 1.5
+  },
+  "controls": [
+    { "key": "label", "label": "Button Label", "type": "text" },
+    { "key": "colorA", "label": "Beam Color A", "type": "color" },
+    { "key": "colorB", "label": "Beam Color B", "type": "color" },
+    { "key": "speed", "label": "Orbit Duration", "type": "range", "min": 1.5, "max": 8, "step": 0.5, "unit": "s" },
+    { "key": "borderWidth", "label": "Border Width", "type": "range", "min": 1, "max": 4, "step": 0.5, "unit": "px" }
+  ],
+  "props": [
+    { "name": "label", "type": "string", "defaultValue": "\"Launch Studio\"", "description": "Button label text." },
+    { "name": "colorA", "type": "string", "defaultValue": "\"#a78bfa\"", "description": "First orbiting star-beam color." },
+    { "name": "colorB", "type": "string", "defaultValue": "\"#38bdf8\"", "description": "Second opposing star-beam color." },
+    { "name": "speed", "type": "number", "defaultValue": "4", "description": "Full orbit period in seconds." },
+    { "name": "borderWidth", "type": "number", "defaultValue": "1.5", "description": "Perimeter beam thickness in pixels." }
+  ],
+  "usageTemplate": "import { StarBorderButton } from '@/components/pixel-kit/StarBorderButton';\n\nexport function Example() {\n  return (\n    <StarBorderButton\n      label={{label}}\n      colorA={{colorA}}\n      colorB={{colorB}}\n      speed={{{speed}}}\n      borderWidth={{{borderWidth}}}\n    />\n  );\n}",
+  "promptNotes": "Rotates a dual-lobe conic-gradient layer behind an inset dark-glass pill surface for crisp GPU-composited orbiting light beams."
+}

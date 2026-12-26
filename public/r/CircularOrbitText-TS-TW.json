@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "CircularOrbitText-TS-TW",
+  "type": "registry:component",
+  "title": "Circular Orbit Text (TS-TW)",
+  "description": "Continuously orbiting circular SVG badge typography that smoothly accelerates, slows, or reverses direction on hover.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/CircularOrbitText.tsx",
+      "content": "'use client';\n\nimport { Sparkles } from 'lucide-react';\nimport { useReducedMotion } from 'motion/react';\nimport { useEffect, useId, useMemo, useRef } from 'react';\n\nexport interface CircularOrbitTextProps {\n  text?: string;\n  radius?: number;\n  speed?: number;\n  hoverBehavior?: 'slow' | 'boost' | 'reverse';\n  accentColor?: string;\n  showCenterIcon?: boolean;\n  className?: string;\n}\n\nexport function CircularOrbitText({\n  text = 'PIXEL-KIT • CRAFTED IN MOTION • ',\n  radius = 84,\n  speed = 1.0,\n  hoverBehavior = 'reverse',\n  accentColor = '#8b5cf6',\n  showCenterIcon = true,\n  className = '',\n}: CircularOrbitTextProps) {\n  const rawId = useId();\n  const pathId = useMemo(() => `pk-orbit-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`, [rawId]);\n  const ringRef = useRef<SVGGElement | null>(null);\n  const hoverRef = useRef(false);\n  const prefersReduced = useReducedMotion();\n\n  useEffect(() => {\n    const ring = ringRef.current;\n    if (!ring || prefersReduced) return;\n\n    let rafId = 0;\n    let angle = 0;\n    let currentVel = speed * 32;\n    let last = performance.now();\n\n    const step = (now: number) => {\n      const dt = Math.min((now - last) * 0.001, 0.05);\n      last = now;\n\n      let targetVel = speed * 32;\n      if (hoverRef.current) {\n        if (hoverBehavior === 'slow') targetVel = speed * 7;\n        else if (hoverBehavior === 'boost') targetVel = speed * 115;\n        else targetVel = -speed * 68;\n      }\n\n      currentVel += (targetVel - currentVel) * 0.08;\n      angle = (angle + currentVel * dt) % 360;\n      ring.setAttribute('transform', `rotate(${angle.toFixed(2)} 120 120)`);\n      rafId = window.requestAnimationFrame(step);\n    };\n\n    rafId = window.requestAnimationFrame(step);\n    return () => window.cancelAnimationFrame(rafId);\n  }, [speed, hoverBehavior, prefersReduced]);\n\n  const d = `M 120, 120 m -${radius}, 0 a ${radius},${radius} 0 1,1 ${radius * 2},0 a ${radius},${radius} 0 1,1 -${radius * 2},0`;\n\n  return (\n    <div\n      className={`relative inline-flex select-none items-center justify-center ${className}`}\n      onPointerEnter={() => {\n        hoverRef.current = true;\n      }}\n      onPointerLeave={() => {\n        hoverRef.current = false;\n      }}\n      aria-label={text}\n    >\n      <svg viewBox=\"0 0 240 240\" className=\"h-[220px] w-[220px] overflow-visible\" aria-hidden=\"true\">\n        <defs>\n          <path id={pathId} d={d} fill=\"none\" />\n          <radialGradient id={`${pathId}-glow`} cx=\"50%\" cy=\"50%\" r=\"50%\">\n            <stop offset=\"0%\" stopColor={accentColor} stopOpacity=\"0.28\" />\n            <stop offset=\"100%\" stopColor={accentColor} stopOpacity=\"0\" />\n          </radialGradient>\n        </defs>\n\n        <circle cx=\"120\" cy=\"120\" r={radius + 18} fill={`url(#${pathId}-glow)`} />\n        <circle cx=\"120\" cy=\"120\" r={radius - 14} fill=\"none\" stroke=\"rgba(255,255,255,0.12)\" strokeWidth=\"1\" />\n\n        <g ref={ringRef}>\n          <text\n            fill=\"#f4f2ff\"\n            className=\"font-[family-name:var(--font-display)] text-[14px] font-semibold uppercase tracking-[0.21em]\"\n          >\n            <textPath href={`#${pathId}`} startOffset=\"0%\">\n              {text}\n            </textPath>\n          </text>\n        </g>\n      </svg>\n\n      {showCenterIcon && (\n        <div\n          className=\"pointer-events-none absolute flex h-14 w-14 items-center justify-center rounded-full border border-white/15 bg-[#0f0a1d]/90 shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-md\"\n          style={{ boxShadow: `0 0 28px ${accentColor}33` }}\n          aria-hidden=\"true\"\n        >\n          <Sparkles className=\"h-5 w-5\" style={{ color: accentColor }} />\n        </div>\n      )}\n    </div>\n  );\n}\n\nexport default CircularOrbitText;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/CircularOrbitText.tsx"
+    }
+  ],
+  "meta": {
+    "category": "text-animations",
+    "slug": "circular-orbit-text",
+    "flavor": "TS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/text-animations/circular-orbit-text"
+  }
+}

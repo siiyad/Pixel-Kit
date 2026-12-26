@@ -1,0 +1,36 @@
+.pk-star-border {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  border: 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.pk-star-border-beam {
+  pointer-events: none;
+  position: absolute;
+  inset: -120%;
+  opacity: 0.9;
+}
+
+.pk-star-border-inner {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 9999px;
+  background: #0a0616;
+  padding: 0.75rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  transition: background-color 180ms ease;
+}
+
+.pk-star-border:hover .pk-star-border-inner {
+  background: #100a22;
+}

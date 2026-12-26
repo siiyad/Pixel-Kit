@@ -1,0 +1,36 @@
+{
+  "name": "CurvedLoopMarquee",
+  "slug": "curved-loop-marquee",
+  "category": "text-animations",
+  "title": "Curved Loop Marquee",
+  "description": "Interactive SVG curved-path text marquee with smooth drag-to-scrub inertia and configurable wave curvature.",
+  "dependencies": ["motion"],
+  "stageHint": "fill",
+  "featured": false,
+  "defaults": {
+    "text": "DESIGNED IN MOTION  ✦  PIXEL-KIT REGISTRY  ✦  ",
+    "curvature": 95,
+    "speed": 1.0,
+    "direction": "left",
+    "accentColor": "#a78bfa",
+    "interactive": true
+  },
+  "controls": [
+    { "key": "text", "label": "Marquee Copy", "type": "text" },
+    { "key": "curvature", "label": "Curve Depth", "type": "range", "min": -120, "max": 120, "step": 5 },
+    { "key": "speed", "label": "Loop Speed", "type": "range", "min": 0.2, "max": 2.8, "step": 0.1 },
+    { "key": "direction", "label": "Direction", "type": "select", "options": ["left", "right"] },
+    { "key": "accentColor", "label": "Guide Stroke", "type": "color" },
+    { "key": "interactive", "label": "Drag to Scrub", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "text", "type": "string", "defaultValue": "\"DESIGNED IN MOTION  ✦  PIXEL-KIT REGISTRY  ✦  \"", "description": "Looping string placed along the SVG Bezier path." },
+    { "name": "curvature", "type": "number", "defaultValue": "95", "description": "Quadratic control point vertical deflection." },
+    { "name": "speed", "type": "number", "defaultValue": "1.0", "description": "Continuous scroll velocity multiplier." },
+    { "name": "direction", "type": "\"left\" | \"right\"", "defaultValue": "\"left\"", "description": "Default travel direction along the arc." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#a78bfa\"", "description": "Color of the subtle dashed Bezier guide line." },
+    { "name": "interactive", "type": "boolean", "defaultValue": "true", "description": "Enables horizontal drag-to-scrub with velocity inertia." }
+  ],
+  "usageTemplate": "import { CurvedLoopMarquee } from '@/components/pixel-kit/CurvedLoopMarquee';\n\nexport function Example() {\n  return (\n    <CurvedLoopMarquee\n      text={{text}}\n      curvature={{{curvature}}}\n      speed={{{speed}}}\n      direction={{direction}}\n      accentColor={{accentColor}}\n      interactive={{{interactive}}}\n    />\n  );\n}",
+  "promptNotes": "Uses SVG <path> + <textPath> with useId() sanitized IDs for safe SSR hydration, measuring loop width via getComputedTextLength() and applying damped drag inertia inside requestAnimationFrame."
+}

@@ -1,0 +1,155 @@
+{
+  "slug": "obsidian-ai",
+  "name": "Obsidian AI SaaS",
+  "tagline": "Dark-glass product launch site for an AI infrastructure platform",
+  "category": "AI / SaaS",
+  "description": "A complete multi-section marketing site combining Aurora shader backdrops, MagicBento capabilities, pipeline workflow steps, interactive billing toggle, and clean registry wiring.",
+  "accent": "#8b5cf6",
+  "theme": "dark",
+  "license": "MIT",
+  "stack": [
+    "Next.js 16",
+    "React 19",
+    "Tailwind v4",
+    "Motion"
+  ],
+  "features": [
+    "Live Canvas Aurora Hero",
+    "Spotlight Bento Grid",
+    "Annual/Monthly Pricing Toggle",
+    "Responsive Pill Navbar"
+  ],
+  "componentsUsed": [
+    "Aurora",
+    "MagicBento"
+  ],
+  "gitPath": "websites/obsidian-ai",
+  "gitRepo": "",
+  "fileCount": 19,
+  "zipSizeBytes": 11161,
+  "downloadUrl": "https://pixel-kit.pages.dev/downloads/obsidian-ai.zip",
+  "cloneCommands": {
+    "degit": "npx degit siiyad/Pixel-Kit/websites/obsidian-ai obsidian-ai",
+    "gitSparseBash": "git clone --filter=blob:none --no-checkout https://github.com/siiyad/Pixel-Kit.git obsidian-ai && cd obsidian-ai && git sparse-checkout set --no-cone /websites/obsidian-ai && git checkout",
+    "gitSparsePowerShell": "git clone --filter=blob:none --no-checkout https://github.com/siiyad/Pixel-Kit.git obsidian-ai; Set-Location obsidian-ai; git sparse-checkout set --no-cone /websites/obsidian-ai; git checkout",
+    "curlZip": "curl -L https://pixel-kit.pages.dev/downloads/obsidian-ai.zip -o obsidian-ai.zip && unzip obsidian-ai.zip -d obsidian-ai",
+    "gitUrl": "https://github.com/siiyad/Pixel-Kit.git",
+    "gitBranchUrl": "https://github.com/siiyad/Pixel-Kit/tree/main/websites/obsidian-ai"
+  },
+  "sections": [
+    {
+      "id": "navbar",
+      "label": "Floating Navbar",
+      "file": "src/components/Navbar.tsx",
+      "summary": "Centered translucent pill header with section anchors and primary action."
+    },
+    {
+      "id": "hero",
+      "label": "Aurora Hero",
+      "file": "src/components/Hero.tsx",
+      "summary": "Full-bleed aurora field with animated display title, release pill, and dual CTAs."
+    },
+    {
+      "id": "bento",
+      "label": "Capability Bento",
+      "file": "src/components/Bento.tsx",
+      "summary": "Four-tile spotlight bento grid with live latency bars and deployment telemetry."
+    },
+    {
+      "id": "workflow",
+      "label": "Pipeline Strip",
+      "file": "src/components/Workflow.tsx",
+      "summary": "Three-stage execution workflow strip with monospaced step indicators."
+    },
+    {
+      "id": "pricing",
+      "label": "Tiered Pricing",
+      "file": "src/components/Pricing.tsx",
+      "summary": "Monthly and annual billing toggle across three transparent plans."
+    },
+    {
+      "id": "footer",
+      "label": "Minimal Footer",
+      "file": "src/components/Footer.tsx",
+      "summary": "Clean footer with brand attribution and open-source link."
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 35
+    },
+    {
+      "path": "components.json",
+      "size": 191
+    },
+    {
+      "path": "next.config.ts",
+      "size": 158
+    },
+    {
+      "path": "package.json",
+      "size": 569
+    },
+    {
+      "path": "postcss.config.mjs",
+      "size": 70
+    },
+    {
+      "path": "README.md",
+      "size": 1033
+    },
+    {
+      "path": "src/app/globals.css",
+      "size": 164
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "size": 871
+    },
+    {
+      "path": "src/app/page.tsx",
+      "size": 506
+    },
+    {
+      "path": "src/components/Bento.tsx",
+      "size": 651
+    },
+    {
+      "path": "src/components/Footer.tsx",
+      "size": 384
+    },
+    {
+      "path": "src/components/Hero.tsx",
+      "size": 1664
+    },
+    {
+      "path": "src/components/Navbar.tsx",
+      "size": 853
+    },
+    {
+      "path": "src/components/pixel-kit/Aurora.tsx",
+      "size": 3735
+    },
+    {
+      "path": "src/components/pixel-kit/MagicBento.tsx",
+      "size": 2668
+    },
+    {
+      "path": "src/components/Pricing.tsx",
+      "size": 2097
+    },
+    {
+      "path": "src/components/Workflow.tsx",
+      "size": 839
+    },
+    {
+      "path": "tsconfig.json",
+      "size": 671
+    },
+    {
+      "path": "website.json",
+      "size": 1963
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "LiquidFillButton-JS-TW",
+  "type": "registry:component",
+  "title": "Liquid Fill Button (JS-TW)",
+  "description": "Direction-aware tactile button where an organic circular liquid fill expands radially from the exact cursor entry edge.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/LiquidFillButton.jsx",
+      "content": "'use client';\n\nimport { ArrowRight } from 'lucide-react';\nimport { motion } from 'motion/react';\nimport { useRef, useState } from 'react';\n\nexport function LiquidFillButton({\n  label = 'Explore Registry',\n  fillColor = '#8b5cf6',\n  textColor = '#ffffff',\n  hoverTextColor = '#ffffff',\n  duration = 0.42,\n  className = '',\n}) {\n  const btnRef = useRef(null);\n  const [origin, setOrigin] = useState({ x: 50, y: 50 });\n  const [hovered, setHovered] = useState(false);\n\n  const measure = (e) => {\n    const el = btnRef.current;\n    if (!el) return;\n    const rect = el.getBoundingClientRect();\n    setOrigin({\n      x: ((e.clientX - rect.left) / rect.width) * 100,\n      y: ((e.clientY - rect.top) / rect.height) * 100,\n    });\n  };\n\n  return (\n    <motion.button\n      ref={btnRef}\n      type=\"button\"\n      onPointerEnter={(e) => {\n        measure(e);\n        setHovered(true);\n      }}\n      onPointerMove={measure}\n      onPointerLeave={(e) => {\n        measure(e);\n        setHovered(false);\n      }}\n      whileTap={{ scale: 0.96 }}\n      style={{ borderColor: hovered ? fillColor : 'rgba(255,255,255,0.18)' }}\n      className={`relative inline-flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-full border bg-[#0e091e] px-8 py-3.5 text-sm font-semibold shadow-[0_14px_38px_rgba(0,0,0,0.45)] transition-colors ${className}`}\n    >\n      <span\n        aria-hidden=\"true\"\n        style={{\n          left: `${origin.x}%`,\n          top: `${origin.y}%`,\n          backgroundColor: fillColor,\n          transform: hovered ? 'translate(-50%, -50%) scale(1)' : 'translate(-50%, -50%) scale(0)',\n          transition: `transform ${duration}s cubic-bezier(0.22, 1, 0.36, 1)`,\n        }}\n        className=\"pointer-events-none absolute h-[320%] w-[180%] rounded-full\"\n      />\n      <span\n        className=\"relative z-10 inline-flex items-center gap-2 transition-colors duration-200\"\n        style={{ color: hovered ? hoverTextColor : textColor }}\n      >\n        <span>{label}</span>\n        <ArrowRight className={`h-4 w-4 transition-transform duration-200 ${hovered ? 'translate-x-1' : ''}`} />\n      </span>\n    </motion.button>\n  );\n}\n\nexport default LiquidFillButton;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/LiquidFillButton.jsx"
+    }
+  ],
+  "meta": {
+    "category": "micro",
+    "slug": "liquid-fill-button",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/micro/liquid-fill-button"
+  }
+}

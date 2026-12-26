@@ -1,0 +1,37 @@
+{
+  "name": "LiquidChrome",
+  "slug": "liquid-chrome",
+  "category": "backgrounds",
+  "title": "Liquid Chrome",
+  "description": "OGL metallic liquid mercury shader using domain-warped FBM normals, studio Fresnel reflections, and interactive pointer ripple impulses.",
+  "dependencies": ["ogl"],
+  "stageHint": "fill",
+  "featured": true,
+  "defaults": {
+    "baseColor": "#120d21",
+    "highlightColor": "#e2def8",
+    "accentColor": "#8b5cf6",
+    "speed": 0.85,
+    "viscosity": 1.25,
+    "rippleStrength": 0.85
+  },
+  "controls": [
+    { "key": "baseColor", "label": "Deep Alloy", "type": "color" },
+    { "key": "highlightColor", "label": "Chrome Specular", "type": "color" },
+    { "key": "accentColor", "label": "Iridescent Tint", "type": "color" },
+    { "key": "speed", "label": "Flow Speed", "type": "range", "min": 0.1, "max": 2.4, "step": 0.05 },
+    { "key": "viscosity", "label": "Viscosity Scale", "type": "range", "min": 0.5, "max": 2.4, "step": 0.05 },
+    { "key": "rippleStrength", "label": "Ripple Impulse", "type": "range", "min": 0, "max": 1.5, "step": 0.05 }
+  ],
+  "props": [
+    { "name": "baseColor", "type": "string", "defaultValue": "\"#120d21\"", "description": "Dark obsidian alloy tone inside shadowed folds." },
+    { "name": "highlightColor", "type": "string", "defaultValue": "\"#e2def8\"", "description": "Specular softbox reflection highlight color." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Secondary studio reflection and ripple aura tint." },
+    { "name": "speed", "type": "number", "defaultValue": "0.85", "description": "Temporal evolution speed of the mercury waves." },
+    { "name": "viscosity", "type": "number", "defaultValue": "1.25", "description": "Spatial smoothing scale for heavier or finer folds." },
+    { "name": "rippleStrength", "type": "number", "defaultValue": "0.85", "description": "Amplitude of interactive click and hover ripple rings." },
+    { "name": "interactive", "type": "boolean", "defaultValue": "true", "description": "Spawns damped concentric ripples on pointer move and click." }
+  ],
+  "usageTemplate": "import { LiquidChrome } from '@/components/pixel-kit/LiquidChrome';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[420px] w-full overflow-hidden rounded-3xl\">\n      <LiquidChrome\n        baseColor={{baseColor}}\n        highlightColor={{highlightColor}}\n        accentColor={{accentColor}}\n        speed={{{speed}}}\n        viscosity={{{viscosity}}}\n        rippleStrength={{{rippleStrength}}}\n      />\n    </div>\n  );\n}",
+  "promptNotes": "Normal-mapped liquid mercury surface computed via central differences over domain-warped FBM plus a 4-slot GPU ripple ring buffer. Includes Schlick Fresnel, softbox environment reflections, thin-film ridge iridescence, and live uniform updates."
+}

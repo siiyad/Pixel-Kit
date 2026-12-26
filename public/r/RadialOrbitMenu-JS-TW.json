@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "RadialOrbitMenu-JS-TW",
+  "type": "registry:component",
+  "title": "Radial Orbit Menu (JS-TW)",
+  "description": "Floating tactile trigger button that fans action items along a customizable arc with spring overshoot and magnetic hover.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/RadialOrbitMenu.jsx",
+      "content": "'use client';\n\nimport { Bookmark, Code2, Copy, Plus, Share2, Sparkles } from 'lucide-react';\nimport { motion } from 'motion/react';\nimport { useState } from 'react';\n\nconst ACTIONS = [\n  { label: 'Spark', icon: Sparkles },\n  { label: 'Copy', icon: Copy },\n  { label: 'Code', icon: Code2 },\n  { label: 'Save', icon: Bookmark },\n  { label: 'Share', icon: Share2 },\n];\n\nexport function RadialOrbitMenu({\n  radius = 96,\n  spreadAngle = 220,\n  accentColor = '#8b5cf6',\n  defaultOpen = true,\n  className = '',\n}) {\n  const [open, setOpen] = useState(defaultOpen);\n  const [selected, setSelected] = useState('Ready');\n\n  const startDeg = -90 - spreadAngle / 2;\n  const stepDeg = ACTIONS.length > 1 ? spreadAngle / (ACTIONS.length - 1) : 0;\n\n  return (\n    <div className={`relative flex h-[240px] w-[260px] flex-col items-center justify-center select-none ${className}`}>\n      <div className=\"relative flex items-center justify-center\">\n        {ACTIONS.map((action, idx) => {\n          const Icon = action.icon;\n          const rad = ((startDeg + idx * stepDeg) * Math.PI) / 180;\n          const tx = open ? Math.cos(rad) * radius : 0;\n          const ty = open ? Math.sin(rad) * radius : 0;\n\n          return (\n            <motion.button\n              key={action.label}\n              type=\"button\"\n              aria-label={action.label}\n              onClick={() => {\n                setSelected(action.label);\n                setOpen(false);\n              }}\n              animate={{ x: tx, y: ty, scale: open ? 1 : 0.4, opacity: open ? 1 : 0 }}\n              whileHover={{ scale: 1.15 }}\n              whileTap={{ scale: 0.94 }}\n              transition={{ type: 'spring', stiffness: 360, damping: 22, delay: open ? idx * 0.03 : 0 }}\n              style={{ borderColor: `${accentColor}66` }}\n              className=\"absolute flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border bg-[#120c24]/95 text-[#e4ddff] shadow-[0_10px_28px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors hover:text-white\"\n            >\n              <Icon className=\"h-4 w-4\" />\n            </motion.button>\n          );\n        })}\n\n        <motion.button\n          type=\"button\"\n          onClick={() => setOpen((o) => !o)}\n          whileTap={{ scale: 0.92 }}\n          aria-expanded={open}\n          aria-label=\"Toggle radial menu\"\n          style={{\n            background: `linear-gradient(135deg, ${accentColor}, #5227ff)`,\n            boxShadow: `0 0 32px ${accentColor}55`,\n          }}\n          className=\"relative z-10 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white\"\n        >\n          <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ type: 'spring', stiffness: 380, damping: 22 }}>\n            <Plus className=\"h-6 w-6\" />\n          </motion.span>\n        </motion.button>\n      </div>\n\n      <span className=\"mt-16 font-mono text-[11px] text-[#a19cb8]\">Last action: {selected}</span>\n    </div>\n  );\n}\n\nexport default RadialOrbitMenu;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/RadialOrbitMenu.jsx"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "radial-orbit-menu",
+    "flavor": "JS-TW",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/radial-orbit-menu"
+  }
+}

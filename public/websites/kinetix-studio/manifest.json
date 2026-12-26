@@ -1,0 +1,155 @@
+{
+  "slug": "kinetix-studio",
+  "name": "Kinetix Creative Studio",
+  "tagline": "Editorial motion showcase for a design and engineering studio",
+  "category": "Creative Agency",
+  "description": "High-contrast studio site built around woven Silk shaders, asymmetric case study cards, interactive discipline rows, and a copyable contact band.",
+  "accent": "#a78bfa",
+  "theme": "dark",
+  "license": "MIT",
+  "stack": [
+    "Next.js 16",
+    "React 19",
+    "Tailwind v4",
+    "Motion"
+  ],
+  "features": [
+    "Fluid Silk Shader Hero",
+    "Selected Work Showcase",
+    "Discipline Index",
+    "One-Click Contact Copy"
+  ],
+  "componentsUsed": [
+    "Silk",
+    "CopyCommandPill"
+  ],
+  "gitPath": "websites/kinetix-studio",
+  "gitRepo": "",
+  "fileCount": 19,
+  "zipSizeBytes": 10576,
+  "downloadUrl": "https://pixel-kit.pages.dev/downloads/kinetix-studio.zip",
+  "cloneCommands": {
+    "degit": "npx degit siiyad/Pixel-Kit/websites/kinetix-studio kinetix-studio",
+    "gitSparseBash": "git clone --filter=blob:none --no-checkout https://github.com/siiyad/Pixel-Kit.git kinetix-studio && cd kinetix-studio && git sparse-checkout set --no-cone /websites/kinetix-studio && git checkout",
+    "gitSparsePowerShell": "git clone --filter=blob:none --no-checkout https://github.com/siiyad/Pixel-Kit.git kinetix-studio; Set-Location kinetix-studio; git sparse-checkout set --no-cone /websites/kinetix-studio; git checkout",
+    "curlZip": "curl -L https://pixel-kit.pages.dev/downloads/kinetix-studio.zip -o kinetix-studio.zip && unzip kinetix-studio.zip -d kinetix-studio",
+    "gitUrl": "https://github.com/siiyad/Pixel-Kit.git",
+    "gitBranchUrl": "https://github.com/siiyad/Pixel-Kit/tree/main/websites/kinetix-studio"
+  },
+  "sections": [
+    {
+      "id": "navbar",
+      "label": "Studio Header",
+      "file": "src/components/Navbar.tsx",
+      "summary": "Minimal sticky wordmark and pill navigation tailored for editorial pacing."
+    },
+    {
+      "id": "hero",
+      "label": "Silk Hero",
+      "file": "src/components/Hero.tsx",
+      "summary": "Fluid diagonal silk canvas behind oversized typography and studio thesis."
+    },
+    {
+      "id": "work",
+      "label": "Selected Work",
+      "file": "src/components/Work.tsx",
+      "summary": "Asymmetric 2-column project gallery with tilt hover states and discipline tags."
+    },
+    {
+      "id": "capabilities",
+      "label": "Discipline Index",
+      "file": "src/components/Disciplines.tsx",
+      "summary": "Hairline-divided interactive capability list with deliverables."
+    },
+    {
+      "id": "cta",
+      "label": "Engagement Band",
+      "file": "src/components/ContactBand.tsx",
+      "summary": "Full-width booking invitation with copyable studio email micro-interaction."
+    },
+    {
+      "id": "footer",
+      "label": "Studio Footer",
+      "file": "src/components/Footer.tsx",
+      "summary": "Compact colophon with template attribution."
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 35
+    },
+    {
+      "path": "components.json",
+      "size": 191
+    },
+    {
+      "path": "next.config.ts",
+      "size": 158
+    },
+    {
+      "path": "package.json",
+      "size": 572
+    },
+    {
+      "path": "postcss.config.mjs",
+      "size": 70
+    },
+    {
+      "path": "README.md",
+      "size": 1076
+    },
+    {
+      "path": "src/app/globals.css",
+      "size": 151
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "size": 846
+    },
+    {
+      "path": "src/app/page.tsx",
+      "size": 524
+    },
+    {
+      "path": "src/components/ContactBand.tsx",
+      "size": 812
+    },
+    {
+      "path": "src/components/Disciplines.tsx",
+      "size": 997
+    },
+    {
+      "path": "src/components/Footer.tsx",
+      "size": 371
+    },
+    {
+      "path": "src/components/Hero.tsx",
+      "size": 1042
+    },
+    {
+      "path": "src/components/Navbar.tsx",
+      "size": 797
+    },
+    {
+      "path": "src/components/pixel-kit/CopyCommandPill.tsx",
+      "size": 2073
+    },
+    {
+      "path": "src/components/pixel-kit/Silk.tsx",
+      "size": 3534
+    },
+    {
+      "path": "src/components/Work.tsx",
+      "size": 1614
+    },
+    {
+      "path": "tsconfig.json",
+      "size": 671
+    },
+    {
+      "path": "website.json",
+      "size": 1916
+    }
+  ]
+}

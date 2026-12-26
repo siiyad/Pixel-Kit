@@ -59,7 +59,27 @@ export function BackgroundStudio({ backgrounds }: BackgroundStudioProps) {
       setSnapshotStatus('No canvas found');
       return;
     }
+    const isOgl = activeMeta.dependencies.includes('ogl');
     try {
+      const probe = document.createElement('canvas');
+      probe.width = 4;
+      probe.height = 4;
+      const pctx = probe.getContext('2d');
+      let blank = false;
+      if (pctx) {
+        pctx.drawImage(canvas, 0, 0, 4, 4);
+        const px = pctx.getImageData(0, 0, 4, 4).data;
+        let sum = 0;
+        for (let i = 0; i < px.length; i += 4) {
+          sum += px[i] + px[i + 1] + px[i + 2] + px[i + 3];
+        }
+        blank = sum === 0;
+      }
+      if (blank && isOgl) {
+        setSnapshotStatus('WebGL buffer cleared — use Canvas 2D or OS capture');
+        window.setTimeout(() => setSnapshotStatus(''), 3200);
+        return;
+      }
       const url = canvas.toDataURL('image/png');
       const link = document.createElement('a');
       link.download = `pixel-kit-${activeMeta.slug}.png`;
@@ -80,7 +100,7 @@ export function BackgroundStudio({ backgrounds }: BackgroundStudioProps) {
             Background Studio
           </h1>
           <p className="mt-1.5 text-sm text-[#a19cb8]">
-            Tune animated canvas shaders live and export React JSX or a high-resolution PNG snapshot.
+            Tune all {backgrounds.length} animated Canvas 2D &amp; WebGL shaders live and export React JSX or PNG snapshots.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
@@ -141,7 +161,7 @@ export function BackgroundStudio({ backgrounds }: BackgroundStudioProps) {
             <RegistryPreview name={activeMeta.name} props={activeValues} />
             <div className="pointer-events-none absolute inset-x-5 bottom-4 flex items-center justify-between text-xs font-mono text-white/75">
               <span>{activeMeta.name}</span>
-              <span>Live Canvas · PNG ready</span>
+              <span>{activeMeta.dependencies.includes('ogl') ? 'WebGL (ogl) · Live Shader' : 'Canvas 2D · PNG ready'}</span>
             </div>
           </div>
 

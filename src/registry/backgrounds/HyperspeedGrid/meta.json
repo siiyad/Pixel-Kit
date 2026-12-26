@@ -1,0 +1,37 @@
+{
+  "name": "HyperspeedGrid",
+  "slug": "hyperspeed-grid",
+  "category": "backgrounds",
+  "title": "Hyperspeed Grid",
+  "description": "OGL 3D perspective infinite cyber-grid highway with smooth road curvature, horizon fog, lane light pulses, and pointer-hold velocity warp.",
+  "dependencies": ["ogl"],
+  "stageHint": "fill",
+  "featured": true,
+  "defaults": {
+    "gridColor": "#8b5cf6",
+    "accentColor": "#38bdf8",
+    "fogColor": "#060010",
+    "speed": 1.15,
+    "curvature": 0.35,
+    "intensity": 1.15
+  },
+  "controls": [
+    { "key": "gridColor", "label": "Grid Color", "type": "color" },
+    { "key": "accentColor", "label": "Rail & Horizon Glow", "type": "color" },
+    { "key": "fogColor", "label": "Atmospheric Fog", "type": "color" },
+    { "key": "speed", "label": "Cruise Speed", "type": "range", "min": 0.2, "max": 3, "step": 0.05 },
+    { "key": "curvature", "label": "Road Curvature", "type": "range", "min": -1, "max": 1, "step": 0.05 },
+    { "key": "intensity", "label": "Beam Intensity", "type": "range", "min": 0.4, "max": 1.8, "step": 0.05 }
+  ],
+  "props": [
+    { "name": "gridColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Primary grid line and ceiling lattice tint." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#38bdf8\"", "description": "Outer rail glow, traffic streaks, and horizon core accent." },
+    { "name": "fogColor", "type": "string", "defaultValue": "\"#060010\"", "description": "Exponential horizon fog and deep sky color." },
+    { "name": "speed", "type": "number", "defaultValue": "1.15", "description": "Forward cruise speed multiplier (hold pointer to warp)." },
+    { "name": "curvature", "type": "number", "defaultValue": "0.35", "description": "Horizontal bend applied to the highway along depth." },
+    { "name": "intensity", "type": "number", "defaultValue": "1.15", "description": "Brightness multiplier applied to grid and streak emissions." },
+    { "name": "interactive", "type": "boolean", "defaultValue": "true", "description": "Steers vanishing horizon on hover and triggers warp boost on hold." }
+  ],
+  "usageTemplate": "import { HyperspeedGrid } from '@/components/pixel-kit/HyperspeedGrid';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[420px] w-full overflow-hidden rounded-3xl\">\n      <HyperspeedGrid\n        gridColor={{gridColor}}\n        accentColor={{accentColor}}\n        fogColor={{fogColor}}\n        speed={{{speed}}}\n        curvature={{{curvature}}}\n        intensity={{{intensity}}}\n      />\n    </div>\n  );\n}",
+  "promptNotes": "Ray-plane perspective highway in GLSL using distance-adapted anti-aliased grid masks (zero fwidth extension dependency), curved Z-axis lane streaks, mirrored sky vault, and smooth velocity warp when holding pointer down."
+}

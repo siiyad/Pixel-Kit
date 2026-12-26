@@ -1,0 +1,33 @@
+{
+  "name": "TiltedVinylCard",
+  "slug": "tilted-vinyl-card",
+  "category": "components",
+  "title": "Tilted Vinyl Card",
+  "description": "3D layered media sleeve card with spinning vinyl disc eject on hover, floating Z-depth caption badge, and spring tilt physics.",
+  "dependencies": ["motion", "lucide-react"],
+  "stageHint": "default",
+  "featured": false,
+  "defaults": {
+    "title": "Midnight Optics",
+    "artist": "Pixel-Kit Editions",
+    "accentColor": "#8b5cf6",
+    "maxTilt": 12,
+    "discSpin": true
+  },
+  "controls": [
+    { "key": "title", "label": "Album Title", "type": "text" },
+    { "key": "artist", "label": "Artist / Label", "type": "text" },
+    { "key": "accentColor", "label": "Record Label", "type": "color" },
+    { "key": "maxTilt", "label": "Max Tilt Angle", "type": "range", "min": 4, "max": 22, "step": 1, "unit": "°" },
+    { "key": "discSpin", "label": "Spin Disc", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "title", "type": "string", "defaultValue": "\"Midnight Optics\"", "description": "Primary sleeve display title." },
+    { "name": "artist", "type": "string", "defaultValue": "\"Pixel-Kit Editions\"", "description": "Artist or collection subtitle." },
+    { "name": "accentColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Vinyl center label and rim highlight color." },
+    { "name": "maxTilt", "type": "number", "defaultValue": "12", "description": "Maximum 3D pitch and yaw angle in degrees." },
+    { "name": "discSpin", "type": "boolean", "defaultValue": "true", "description": "Spins the vinyl record continuously." }
+  ],
+  "usageTemplate": "import { TiltedVinylCard } from '@/components/pixel-kit/TiltedVinylCard';\n\nexport function Example() {\n  return (\n    <TiltedVinylCard\n      title={{title}}\n      artist={{artist}}\n      accentColor={{accentColor}}\n      maxTilt={{{maxTilt}}}\n      discSpin={{{discSpin}}}\n    />\n  );\n}",
+  "promptNotes": "Combines preserve-3d spring tilt, repeating-radial-gradient vinyl grooves, hover spring ejection, and floating translateZ badge depth."
+}

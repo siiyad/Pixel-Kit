@@ -1,0 +1,36 @@
+{
+  "name": "CursorRibbonTrail",
+  "slug": "cursor-ribbon-trail",
+  "category": "animations",
+  "title": "Cursor Ribbon Trail",
+  "description": "Smooth Verlet-integrated luminous ribbon trail following pointer movement inside a stage with velocity-based width taper.",
+  "dependencies": ["motion"],
+  "stageHint": "fill",
+  "featured": true,
+  "defaults": {
+    "primaryColor": "#8b5cf6",
+    "secondaryColor": "#38bdf8",
+    "thickness": 18,
+    "segmentCount": 26,
+    "smoothing": 0.24,
+    "idleOrbit": true
+  },
+  "controls": [
+    { "key": "primaryColor", "label": "Head Color", "type": "color" },
+    { "key": "secondaryColor", "label": "Tail Color", "type": "color" },
+    { "key": "thickness", "label": "Ribbon Width", "type": "range", "min": 6, "max": 36, "step": 2, "unit": "px" },
+    { "key": "segmentCount", "label": "Trail Segments", "type": "range", "min": 10, "max": 44, "step": 2 },
+    { "key": "smoothing", "label": "Damping", "type": "range", "min": 0.08, "max": 0.45, "step": 0.02 },
+    { "key": "idleOrbit", "label": "Idle Figure-8", "type": "boolean" }
+  ],
+  "props": [
+    { "name": "primaryColor", "type": "string", "defaultValue": "\"#8b5cf6\"", "description": "Leading gradient stop color." },
+    { "name": "secondaryColor", "type": "string", "defaultValue": "\"#38bdf8\"", "description": "Trailing gradient stop color." },
+    { "name": "thickness", "type": "number", "defaultValue": "18", "description": "Maximum ribbon core width in pixels." },
+    { "name": "segmentCount", "type": "number", "defaultValue": "26", "description": "Number of Verlet spring chain nodes." },
+    { "name": "smoothing", "type": "number", "defaultValue": "0.24", "description": "Spring stiffness factor between adjacent nodes." },
+    { "name": "idleOrbit", "type": "boolean", "defaultValue": "true", "description": "Guides the ribbon in a soft figure-8 while cursor is idle." }
+  ],
+  "usageTemplate": "import { CursorRibbonTrail } from '@/components/pixel-kit/CursorRibbonTrail';\n\nexport function Example() {\n  return (\n    <div className=\"relative h-[360px] w-full overflow-hidden rounded-3xl\">\n      <CursorRibbonTrail\n        primaryColor={{primaryColor}}\n        secondaryColor={{secondaryColor}}\n        thickness={{{thickness}}}\n        segmentCount={{{segmentCount}}}\n        smoothing={{{smoothing}}}\n        idleOrbit={{{idleOrbit}}}\n      />\n    </div>\n  );\n}",
+  "promptNotes": "DPR-capped HTML5 Canvas Verlet spring chain with dual-pass glow sheath + crisp inner velocity-tapered stroke and ResizeObserver sizing."
+}

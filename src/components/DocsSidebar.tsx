@@ -4,7 +4,8 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { CATEGORIES, GET_STARTED_LINKS, REGISTRY_ORDER } from '@/lib/catalog';
+import { CATEGORIES, GET_STARTED_LINKS } from '@/lib/catalog';
+import { GENERATED_REGISTRY_ORDER } from '@/generated/registry-index';
 
 export function DocsSidebar() {
   const pathname = usePathname();
@@ -15,6 +16,32 @@ export function DocsSidebar() {
       <div>
         <div className="mb-2 px-2.5 text-xs font-semibold text-white">Get Started</div>
         <ul className="space-y-0.5">
+          <li>
+            <Link
+              href="/components"
+              onClick={() => setMobileOpen(false)}
+              className={`block rounded-lg px-2.5 py-1.5 transition ${
+                pathname === '/components'
+                  ? 'bg-[#8b5cf6]/18 font-medium text-white'
+                  : 'text-[#c4b5fd] hover:bg-white/[0.04] hover:text-white'
+              }`}
+            >
+              Browse All Components
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/templates"
+              onClick={() => setMobileOpen(false)}
+              className={`block rounded-lg px-2.5 py-1.5 transition ${
+                pathname.startsWith('/templates')
+                  ? 'bg-[#8b5cf6]/18 font-medium text-white'
+                  : 'text-[#c4b5fd] hover:bg-white/[0.04] hover:text-white'
+              }`}
+            >
+              Websites Marketplace
+            </Link>
+          </li>
           {GET_STARTED_LINKS.map((item) => {
             const active = pathname === item.href || (item.slug === 'introduction' && pathname === '/docs');
             return (
@@ -37,7 +64,7 @@ export function DocsSidebar() {
       </div>
 
       {CATEGORIES.map((category) => {
-        const items = REGISTRY_ORDER.filter((i) => i.category === category.slug);
+        const items = GENERATED_REGISTRY_ORDER.filter((i) => i.category === category.slug);
         return (
           <div key={category.slug}>
             <div className="mb-2 px-2.5 text-xs font-semibold text-white">{category.label}</div>

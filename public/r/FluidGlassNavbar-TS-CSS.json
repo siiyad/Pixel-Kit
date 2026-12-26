@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "FluidGlassNavbar-TS-CSS",
+  "type": "registry:component",
+  "title": "Fluid Glass Navbar (TS-CSS)",
+  "description": "Refractive frosted-glass floating pill navbar with spring-animated layoutId active indicator and top specular edge rim.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pixel-kit/FluidGlassNavbar.tsx",
+      "content": "'use client';\n\nimport { motion } from 'motion/react';\nimport { useId, useState } from 'react';\nimport './FluidGlassNavbar.css';\n\nexport interface FluidGlassNavbarProps {\n  brand?: string;\n  accentColor?: string;\n  blurAmount?: number;\n  showCta?: boolean;\n  ctaLabel?: string;\n  className?: string;\n}\n\nconst LINKS = ['Overview', 'Shaders', 'Motion', 'Docs'];\n\nexport function FluidGlassNavbar({\n  brand = 'pixel-kit',\n  accentColor = '#8b5cf6',\n  blurAmount = 20,\n  showCta = true,\n  ctaLabel = 'Get Started',\n  className = '',\n}: FluidGlassNavbarProps) {\n  const [active, setActive] = useState(0);\n  const id = useId();\n\n  return (\n    <div className={`pk-fluid-nav-wrap ${className}`}>\n      <nav\n        aria-label=\"Primary navigation\"\n        style={{ backdropFilter: `blur(${blurAmount}px)`, WebkitBackdropFilter: `blur(${blurAmount}px)` }}\n        className=\"pk-fluid-nav\"\n      >\n        <div\n          className=\"pk-fluid-nav-rim\"\n          style={{ background: `linear-gradient(90deg, transparent, ${accentColor}, transparent)` }}\n          aria-hidden=\"true\"\n        />\n        <span className=\"pk-fluid-nav-brand\">\n          <span className=\"pk-fluid-nav-dot\" style={{ backgroundColor: accentColor, boxShadow: `0 0 12px ${accentColor}` }} />\n          {brand}\n        </span>\n        <div className=\"pk-fluid-nav-links\" role=\"tablist\">\n          {LINKS.map((label, idx) => {\n            const isActive = active === idx;\n            return (\n              <button\n                key={label}\n                type=\"button\"\n                role=\"tab\"\n                aria-selected={isActive}\n                onClick={() => setActive(idx)}\n                onPointerEnter={() => setActive(idx)}\n                className={`pk-fluid-nav-item ${isActive ? 'is-active' : ''}`}\n              >\n                {isActive && (\n                  <motion.span\n                    layoutId={`pk-glass-pill-${id}`}\n                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}\n                    className=\"pk-fluid-nav-pill\"\n                    style={{ backgroundColor: `${accentColor}40` }}\n                  />\n                )}\n                <span className=\"pk-fluid-nav-label\">{label}</span>\n              </button>\n            );\n          })}\n        </div>\n        {showCta && (\n          <button\n            type=\"button\"\n            onClick={() => setActive(3)}\n            style={{ backgroundColor: accentColor }}\n            className=\"pk-fluid-nav-cta\"\n          >\n            {ctaLabel}\n          </button>\n        )}\n      </nav>\n    </div>\n  );\n}\n\nexport default FluidGlassNavbar;\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/FluidGlassNavbar.tsx"
+    },
+    {
+      "path": "components/pixel-kit/FluidGlassNavbar.css",
+      "content": ".pk-fluid-nav-wrap {\n  display: flex;\n  width: 100%;\n  align-items: center;\n  justify-content: center;\n  padding: 2rem 1rem;\n}\n\n.pk-fluid-nav {\n  position: relative;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 0.75rem;\n  border-radius: 9999px;\n  border: 1px solid rgba(255, 255, 255, 0.15);\n  background: rgba(14, 10, 29, 0.75);\n  padding: 0.5rem 0.75rem;\n  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16);\n}\n\n.pk-fluid-nav-rim {\n  pointer-events: none;\n  position: absolute;\n  left: 2rem;\n  right: 2rem;\n  top: 0;\n  height: 1px;\n  opacity: 0.8;\n}\n\n.pk-fluid-nav-brand {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.5rem;\n  padding: 0 0.25rem 0 0.625rem;\n  font-size: 0.875rem;\n  font-weight: 700;\n  color: #ffffff;\n}\n\n.pk-fluid-nav-dot {\n  width: 10px;\n  height: 10px;\n  border-radius: 9999px;\n}\n\n.pk-fluid-nav-links {\n  display: flex;\n  align-items: center;\n  gap: 0.25rem;\n}\n\n.pk-fluid-nav-item {\n  position: relative;\n  border: 0;\n  border-radius: 9999px;\n  background: transparent;\n  padding: 0.375rem 0.875rem;\n  font-size: 0.75rem;\n  font-weight: 500;\n  color: #a19cb8;\n  cursor: pointer;\n}\n\n.pk-fluid-nav-item.is-active {\n  color: #ffffff;\n}\n\n.pk-fluid-nav-pill {\n  position: absolute;\n  inset: 0;\n  border-radius: 9999px;\n  border: 1px solid rgba(255, 255, 255, 0.15);\n}\n\n.pk-fluid-nav-label {\n  position: relative;\n  z-index: 1;\n}\n\n.pk-fluid-nav-cta {\n  border: 0;\n  border-radius: 9999px;\n  padding: 0.375rem 1rem;\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: #ffffff;\n  cursor: pointer;\n}\n",
+      "type": "registry:component",
+      "target": "components/pixel-kit/FluidGlassNavbar.css"
+    }
+  ],
+  "meta": {
+    "category": "components",
+    "slug": "fluid-glass-navbar",
+    "flavor": "TS-CSS",
+    "docsUrl": "https://pixel-kit.pages.dev/docs/components/fluid-glass-navbar"
+  }
+}

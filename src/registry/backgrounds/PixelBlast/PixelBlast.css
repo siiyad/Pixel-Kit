@@ -1,0 +1,14 @@
+.pk-pixel-blast {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: crosshair;
+  background-color: #060010;
+}
+
+.pk-pixel-blast canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

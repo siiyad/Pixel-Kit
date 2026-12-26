@@ -1,0 +1,104 @@
+.pk-crosshair {
+  position: relative;
+  display: flex;
+  height: 100%;
+  width: 100%;
+  cursor: crosshair;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(7, 3, 18, 0.85);
+  user-select: none;
+}
+
+.pk-crosshair-v {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  transition: opacity 200ms ease;
+}
+
+.pk-crosshair-h {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  transition: opacity 200ms ease;
+}
+
+.pk-crosshair-ring {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: -14px 0 0 -14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 1px solid;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);
+}
+
+.pk-crosshair-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+
+.pk-crosshair-hud {
+  pointer-events: none;
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(12, 8, 24, 0.9);
+  padding: 0.35rem 0.85rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #e4ddff;
+  backdrop-filter: blur(12px);
+}
+
+.pk-crosshair-sep {
+  opacity: 0.22;
+}
+
+.pk-crosshair-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.pk-crosshair-card {
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(14, 9, 28, 0.75);
+  padding: 1.25rem 1.75rem;
+  backdrop-filter: blur(12px);
+}
+
+.pk-crosshair-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pk-crosshair-sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  color: #a19cb8;
+}
